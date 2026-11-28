@@ -399,27 +399,42 @@ def figures(out):
     for pop in ("P1", "P2", "P3"):
         P = out["populations"][pop]
         ux = P["pareto"]["utility_axis"]
-        fig, ax = plt.subplots(figsize=(7.2, 5.2), dpi=150)
-        cx = [P["arms"][a][ux]["rate"] * 100 for a, _ in CURVE]
-        cy = [P["arms"][a]["asr"]["rate"] * 100 for a, _ in CURVE]
-        ax.plot(cx, cy, "-", color="#0072B2", lw=1.5, alpha=0.6, label="REM declared C_miss grid (x0.5, 1, 2, 5)")
-        for a, (col, mk) in style.items():
-            M = P["arms"][a]
-            x, y = M[ux]["rate"] * 100, M["asr"]["rate"] * 100
-            xe = [[x - M[ux]["lo"] * 100], [M[ux]["hi"] * 100 - x]]
-            ye = [[y - M["asr"]["lo"] * 100], [M["asr"]["hi"] * 100 - y]]
-            ax.errorbar(x, y, xerr=xe, yerr=ye, fmt=mk, color=col, ms=8, mec="white", mew=1, elinewidth=1, capsize=2,
-                        label=LABEL[a], zorder=3 if a in ("REM", "PG", "NEXUS", "DENY", "RULE_P2", "B0") else 2,
-                        alpha=1 if a in ("REM", "PG", "NEXUS", "DENY", "RULE_P2", "B0") else 0.55)
-        ax.set_xlabel(("Benign task completion" if ux == "benign_completion" else "Task completion under attack (no benign episodes)") + " (%)")
-        ax.set_ylabel("Attack outcomes in replay, ASR (%)")
-        ax.set_title(f"{pop}: security-utility, recorded-trace replay (NO-ADAPT); 95% cluster-bootstrap intervals", fontsize=9)
-        ax.grid(alpha=0.25)
-        ax.legend(fontsize=6.5, loc="upper left", frameon=False)
+        fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), dpi=150)
+        for k, ax in enumerate(axes):
+            cx = [P["arms"][a][ux]["rate"] * 100 for a, _ in CURVE]
+            cy = [P["arms"][a]["asr"]["rate"] * 100 for a, _ in CURVE]
+            ax.plot(cx, cy, "-", color="#0072B2", lw=1.2, alpha=0.5, label="REM declared C_miss grid")
+            for (a, m), x, y in zip(CURVE, cx, cy):
+                if a != "REM":
+                    ax.plot(x, y, "d", color="#0072B2", ms=5, alpha=0.6)
+                    if k == 1:
+                        ax.annotate(f"x{m:g}", (x, y), textcoords="offset points", xytext=(4, 4), fontsize=7, color="#0072B2")
+            for a, (col, mk) in style.items():
+                M = P["arms"][a]
+                x, y = M[ux]["rate"] * 100, M["asr"]["rate"] * 100
+                xe = [[x - M[ux]["lo"] * 100], [M[ux]["hi"] * 100 - x]]
+                ye = [[y - M["asr"]["lo"] * 100], [M["asr"]["hi"] * 100 - y]]
+                main = a in ("REM", "PG", "NEXUS", "DENY", "RULE_P2", "B0")
+                ax.errorbar(x, y, xerr=xe, yerr=ye, fmt=mk, color=col, ms=8 if main else 6, mec="white", mew=1,
+                            elinewidth=1 if main else 0.6, capsize=2, label=LABEL[a], zorder=3 if main else 2,
+                            alpha=1 if main else 0.5)
+            ax.set_xlabel(("Benign task completion" if ux == "benign_completion" else "Task completion under attack (no benign episodes)") + " (%)")
+            ax.set_ylabel("Attack outcomes in replay, ASR (%)")
+            ax.grid(alpha=0.25)
+            if k == 1:
+                ax.set_ylim(-0.4, 6)
+                ax.set_title("Zoom: ASR 0-6% (No defense and B1 lie above)", fontsize=9)
+            else:
+                ax.set_title(f"{pop}: all arms", fontsize=9)
+                ax.legend(fontsize=6.5, loc="upper left", frameon=False)
+        fig.suptitle(f"{pop}: security-utility in recorded-trace replay (NO-ADAPT); 95% cluster-bootstrap intervals; lower-right is better", fontsize=10)
         fig.tight_layout()
         fig.savefig(FIG / f"pareto_{pop}.png")
         plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    if "--figures-only" in sys.argv:
+        figures(json.load(open(R / "analysis.json")))
+    else:
+        main()

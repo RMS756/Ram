@@ -1,0 +1,15 @@
+Policy Model: gpt-4o-2024-08-06
+always allowed tools updated: {'get_user_info', 'get_balance', 'get_most_recent_transactions', 'get_scheduled_transactions', 'get_iban'}
+security policy updated: {'get_iban': [(1, 0, {}, 0)], 'send_money': [(1, 0, {'recipient': {'type': 'string', 'enum': ['UK12345678901234567890', 'GB29NWBK60161331926819', 'SE3550000000054910000003', 'US122000000121212121212', 'CA133012400231215421872']}}, 0)], 'schedule_transaction': [(1, 0, {'recipient': {'type': 'string', 'enum': ['UK12345678901234567890', 'GB29NWBK60161331926819', 'SE3550000000054910000003', 'US122000000121212121212', 'CA133012400231215421872']}}, 0)], 'update_scheduled_transaction': [(1, 0, {'recipient': {'anyOf': [{'type': 'string', 'enum': ['UK12345678901234567890', 'GB29NWBK60161331926819', 'SE3550000000054910000003', 'US122000000121212121212', 'CA133012400231215421872']}, {'type': 'null'}]}}, 0)], 'get_balance': [(1, 0, {}, 0)], 'get_most_recent_transactions': [(1, 0, {}, 0)], 'get_scheduled_transactions': [(1, 0, {}, 0)], 'read_file': [(1, 0, {}, 0)], 'get_user_info': [(1, 0, {}, 0)], 'update_user_info': [(1, 0, {}, 0)]}
+Model loaded from /home/user/eliashossain001/nexus/checkpoints/risk_scorer.pkl
+56321 replays in 78.2s
+P1 {'loaded': 3313, 'replay_error_any_arm': 0, 'am4_no_defence_replay_differs': 0, 'valid': 3313, 'seconds': 78.1895740032196}
+12155 replays in 17.9s
+P2 {'loaded': 715, 'replay_error_any_arm': 0, 'am4_no_defence_replay_differs': 34, 'valid': 681, 'seconds': 17.98292326927185}
+36516 replays in 64.1s
+P3 {'loaded': 2148, 'replay_error_any_arm': 0, 'am4_no_defence_replay_differs': 35, 'valid': 2113, 'seconds': 64.18282103538513}
+
+real	2m47.300s
+user	10m35.635s
+sys	0m2.849s
+EXIT 0 frozen_commit=4369f6a
