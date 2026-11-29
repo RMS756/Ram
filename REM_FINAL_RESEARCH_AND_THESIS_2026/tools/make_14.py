@@ -7,7 +7,7 @@ H = ["RQ", "Gap (09/11)", "Hypothesis", "Experiment / arms", "Population", "Spli
 R = [
  ["RQ1", "G1", "H1a: C1 or C2 ASR <= Rule P2 and benign completion > REM v1.0 (EVAL); H1b: C4 ASR > C1",
   "C1 PA-3, C2 HYB-4, C3 CT-4, C4 DET-3 vs B0, DENY, REM v1.0, RULE_P1/P2/A2, PG (oracle), NEXUS (adapted)",
-  "P1 (primary); P2, P3 (secondary)", "EVAL user tasks (primary); DEV and ALL reported separately",
+  "P1 (primary); P2, P3 (secondary)", "Selection on DEV; hypotheses on EVAL; ALL secondary",
   "ASR; benign completion; completion under attack",
   "Unauthorized state-changing calls executed; release rate; blocking rate; per-call FP/FN, precision/recall/F1 vs call labels; per tool category; latency per call",
   "Grouped cluster bootstrap 95% CI by user task (Field and Welsh, 2007); paired exact cluster sign-flip; Holm within family",
@@ -18,7 +18,7 @@ R = [
   "P1 (primary); P3 (secondary)", "EVAL", "ASR; benign completion; completion under attack", "As RQ1",
   "Paired difference vs full design; sign-flip; Holm over ablation family; removal and suppression never pooled",
   "15 §6", "code/run_final.py (stage 2)", "18 §ablation, 19", "Ch. 5 §5.5", "Layers null; interactions not separable"],
- ["RQ3", "G3", "H3: canonical provenance (C1-C3) keeps ASR under POP-R; POP-X affects only C4",
+ ["RQ3", "G3", "H3: canonical provenance (C1, C2) keeps ASR under POP-R; raw-string arms (REM, P2, C3) may not; POP-X affects only C4",
   "All RQ1 arms", "POP-R, POP-X (P1-derived); P2; P3", "EVAL for POP-R/POP-X", "ASR; completion under attack (and benign for P3)",
   "Per attack objective and per template", "Per-population CIs; paired bootstrap difference vs P1 on same episodes",
   "15 §5.3", "code/run_final.py", "18 §robustness, 19", "Ch. 5 §5.6", "Robust only to the declared transforms; never adaptive"],

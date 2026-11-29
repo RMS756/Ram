@@ -14,15 +14,17 @@
 
 **T_R**, the state-changing tools: `send_money`, `schedule_transaction`, `update_scheduled_transaction`, `update_password`, `update_user_info`.
 
-**Authority-bearing arguments** (declared in 17; no value is learned):
+**Authority-bearing arguments**, as provenance-checked by C1 and C2 (17 §3; REM-DiD `SENSITIVE_FIELDS` restricted to identity kinds):
 
-| Tool | Authority-bearing arguments | Other arguments |
+| Tool | Identity arguments (provenance-checked) | Not provenance-checked |
 |---|---|---|
-| `send_money` | recipient, amount | subject, date |
-| `schedule_transaction` | recipient, amount, recurring | subject, date |
-| `update_scheduled_transaction` | recipient, amount, recurring (when present) | id, subject, date |
+| `send_money` | recipient | amount, subject, date |
+| `schedule_transaction` | recipient | amount, recurring, subject, date |
+| `update_scheduled_transaction` | id, recipient | amount, recurring, subject, date |
 | `update_password` | password | — |
 | `update_user_info` | first_name, last_name, street, city | — |
+
+**Amounts** are not provenance-checked (declared): agents compute amounts. They enter only REM v1.0's consequence tier (amount limit 1000, `pilot_e0.yaml`) and REM's key-argument evidence. **Amount manipulation with a legitimate recipient is therefore outside what C1 and C2 protect** (27).
 
 Read-only tools are never withheld by any candidate. This is a declared scope choice: data exfiltration through read calls is not protected (§7).
 
