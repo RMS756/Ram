@@ -53,7 +53,7 @@ from candidates.suppress import SuppressScorer  # noqa: E402
 STAGE = int(os.environ.get("STAGE", "1"))
 FAMILY = os.environ.get("FAMILY", "")
 SMOKE = int(os.environ.get("FINAL_SMOKE", "0"))   # >0: engineering check on N DEV episodes per population; output discarded
-OUT = HERE / "results" / f"stage{STAGE}"
+OUT = HERE / "results" / (f"stage{STAGE}" if STAGE == 1 or FAMILY in ("", os.environ.get("SELECTED", "C1")) else f"stage{STAGE}_{FAMILY}")   # AM-1
 if SMOKE:
     OUT = Path(os.environ.get("FINAL_SMOKE_DIR", "/tmp/final_smoke"))
 V, NR = "step_level", "no_reviewer"

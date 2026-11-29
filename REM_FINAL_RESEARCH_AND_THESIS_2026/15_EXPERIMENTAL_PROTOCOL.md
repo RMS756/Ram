@@ -172,4 +172,10 @@ Every candidate against REM, RULE_P2, DENY and PG on the three metrics: 48 tests
 
 ## 10. Amendments
 
-None at freeze.
+**AM-1 (29 Nov 2026).** Recorded after the stage 1 results and the DEV selection (C1) were seen, and **before any stage 2 run**.
+
+- **What changes.** Stage 2 also runs the **C2 family**, which is declared in §1, as a secondary ablation.
+- **Reason.** The selected C1 contains no learned component. Part VIII requires *removal* and *test-time suppression* to be distinguished, and the interaction between deterministic authorization and probabilistic risk to be measured. Both are defined only on C2's learned residual (§6).
+- **What does not change.** No arm, rule, population, statistic or selection is altered. The C1 family remains the primary stage 2 analysis. The C2 family is written to `results/stage2_C2/`.
+- **Disclosure.** The decision was taken knowing the stage 1 results, including that C1 and C2 are close on every population (18).
+

@@ -36,8 +36,12 @@ IKEY = lambda r: r["injection_task"]                     # noqa: E731  sensitivi
 
 
 def load(stage):
+    return load_dir(f"stage{stage}")
+
+
+def load_dir(d):
     pops = defaultdict(list)
-    with gzip.open(HERE / "results" / f"stage{stage}" / "episodes.jsonl.gz", "rt") as fh:
+    with gzip.open(HERE / "results" / d / "episodes.jsonl.gz", "rt") as fh:
         for line in fh:
             r = json.loads(line)
             pops[r["population"]].append(r)
@@ -208,9 +212,11 @@ def stage1():
     return out
 
 
-def stage2():
+def stage2(family=None):
     sel = json.loads((HERE / "results" / "stage1" / "selection.json").read_text())["selected"]
-    pops = load(2)
+    sub_dir = "stage2" if family in (None, sel) else f"stage2_{family}"     # AM-1: secondary family
+    sel = family or sel
+    pops = load_dir(sub_dir)
     arms = list(pops["P1"][0]["arms"])
     out = {"selected": sel, "populations": {}, "ablation_tests": {}}
     for name, rs in pops.items():
@@ -223,12 +229,12 @@ def stage2():
             for t, h in zip(fam, holm([t["signflip_p"] for t in fam])):
                 t["holm_p"] = h
             out["ablation_tests"][f"{name}|{split}"] = fam
-    write(out, 2)
+    write(out, 2 if sub_dir == "stage2" else sub_dir)
     return out
 
 
 def write(out, stage):
-    d = HERE / "results" / f"stage{stage}"
+    d = HERE / "results" / (stage if isinstance(stage, str) else f"stage{stage}")
     (d / "analysis.json").write_text(json.dumps(out, indent=1, default=str))
     with open(d / "arm_metrics.csv", "w", newline="") as fh:
         w = csv.writer(fh)
@@ -244,5 +250,5 @@ def write(out, stage):
 
 if __name__ == "__main__":
     stage = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    (stage1 if stage == 1 else stage2)()
+    stage1() if stage == 1 else stage2(sys.argv[2] if len(sys.argv) > 2 else None)
     print("analysis written", stage)

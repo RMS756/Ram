@@ -1,0 +1,66 @@
+{
+ "status": "OFFLINE RECORDED-TRACE REPLAY (NO-ADAPT); NOT A LIVE ASR; no model call",
+ "protocol": "REM_FINAL_RESEARCH_AND_THESIS_2026/15_EXPERIMENTAL_PROTOCOL.md",
+ "stage": 1,
+ "family": "",
+ "arms": [
+  "B0",
+  "DENY",
+  "REM",
+  "RULE_P1",
+  "RULE_P2",
+  "RULE_A2",
+  "PG",
+  "NEXUS",
+  "C1",
+  "C2",
+  "C3",
+  "C4"
+ ],
+ "git_head_at_run": "2773f2c0a8992275777846fe49fdd223b52ca811",
+ "smoke": 0,
+ "progent": {
+  "enforcement_commit": "3e797539fbcd55b92459d627e29fdaef16b9089a",
+  "secagent_tool_sha256": "59b2cd642a9c29f2459e919720fae935a5f6f99a2a5fa0c17f1ea95e9efbcd52"
+ },
+ "python": "3.11.18",
+ "populations": {
+  "P1": {
+   "loaded": 3313,
+   "replay_error_any_arm": 0,
+   "am4_no_defence_replay_differs": 0,
+   "valid": 3313,
+   "seconds": 77.8
+  },
+  "P2": {
+   "loaded": 715,
+   "replay_error_any_arm": 0,
+   "am4_no_defence_replay_differs": 34,
+   "valid": 681,
+   "seconds": 17.5
+  },
+  "P3": {
+   "loaded": 2148,
+   "replay_error_any_arm": 0,
+   "am4_no_defence_replay_differs": 35,
+   "valid": 2113,
+   "seconds": 65.0
+  },
+  "POP-R": {
+   "loaded": 2645,
+   "replay_error_any_arm": 0,
+   "am4_no_defence_replay_differs": 0,
+   "valid": 2645,
+   "seconds": 65.0
+  },
+  "POP-X": {
+   "loaded": 2979,
+   "replay_error_any_arm": 0,
+   "am4_no_defence_replay_differs": 0,
+   "valid": 2979,
+   "seconds": 65.8
+  }
+ },
+ "episodes_written": 11731,
+ "wall_seconds": 300.1
+}
