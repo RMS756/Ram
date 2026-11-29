@@ -1,0 +1,13 @@
+{"student": "[Student name as registered at the University]",
+ "supervisor": "[Supervisor name, as approved]",
+ "cosupervisor": "[Co-supervisor name, if any, as approved]",
+ "degree": "[degree title as approved by the Faculty of Graduate Studies]",
+ "month_year": "[Month, Year]",
+ "defense_date": "[date]",
+ "committee": [["[Name of Supervisor]", "Chairman", "[Academic Rank, Specialization]"],
+               ["[Name of Co-supervisor]", "Co-chairman", "[Academic Rank, Specialization]"],
+               ["[Name of Committee Member]", "Member", "[Academic Rank, Specialization]"],
+               ["[Name of Committee Member]", "Member", "[Academic Rank, Specialization]"],
+               ["[Name of External Examiner]", "Member", "[Academic Rank, Specialization, University]"]],
+ "dedication": "[Dedication: optional; to be written by the author or removed.]",
+ "acknowledgement": "[Acknowledgement: to be written by the author. The guide limits it to the supervision and examination committees and to persons who helped in preparing the thesis.]"}
