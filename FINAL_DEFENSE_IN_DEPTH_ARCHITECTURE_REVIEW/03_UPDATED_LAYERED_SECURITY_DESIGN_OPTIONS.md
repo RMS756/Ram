@@ -96,3 +96,42 @@ The composition is declared, not computed: **most severe wins** (BLOCK > ESCALAT
 ## REM v1.0's frozen mathematics
 
 REM v1.0's mathematical pipeline (ridge logistic regression, Platt calibration, expected-loss Bayes verdict) is **not used** in the D-family and is **not changed**. The D-family is a separate experimental candidate. If it were adopted into the thesis's REM pipeline, this would be a frozen-item change, marked **[SUPERVISOR DECISION REQUIRED]** (file 09).
+
+## Annex — Literature basis revisited in this review
+
+**Evidence levels.**
+- **J**: peer reviewed;
+- **P**: preprint;
+- **A**: abstract or record only;
+- **R**: code or full text read in an earlier study of this project.
+
+**Network limit.** No full text could be read in this session: arXiv, OpenAlex and publisher hosts failed DNS resolution through the fetch tool. GitHub pages could be read.
+
+**Incomplete author lists.** Where the scholarly index truncates authors, the record's own `author_count` is given and the paper is **kept**, not excluded. The complete list must be taken from the repository record in an environment that can reach arXiv (for example, the user's `ram-thesis-research` environment).
+
+| Work | Status | Authors (record) | Relevance to this review |
+|---|---|---|---|
+| Gong, Samawi and Medda (2026), *Authority–inference separation in agentic finance*, *Systems* 14(10) 1329, doi:10.3390/systems14101329 | **J**, A | 3 of 3 (complete) | Typed financial action intent checked against mandate, policy, state, approvals and **exact economic terms** before **single-use authority**. Closest peer-reviewed analogue of TI. Its fixtures show an availability cost (6 of 16 legitimate requests authorized), as TI's conflict hold does |
+| Santos-Grueiro (2026), *Context-to-execution integrity for LLM agents*, arXiv 2607.06000 | P, A | 1 of 1 (complete) | Separates **field authority**, **exact-effect authorization** and **invocation authority**. Source of the distinction in file 02 |
+| Kodathala, Pollishetty and Cargill (2026), *Approve what, exactly? Effect binding and trusted rendering for agent step-up authorization*, arXiv 2610.21063 | P, A | 3 of 3 (record count 3) | **Effect binding** and single-use approval. Effect-level confirmation is the right unit, and confirmation "cannot stop effects that policy already allows". Directly relevant to TI's ESCALATE path |
+| Lan *et al.* (2026), *Zero-trust runtime verification for agentic payment protocols*, arXiv 2602.06345 | P, A | **3 of 4** (Lan, Kaul, Jones, + 1 not in the record) | **Consume-once** mandate semantics and context binding, which "address distinct and complementary attack classes". Source of TI's consume-once rule |
+| Louck, Dvir and Stulman (2026), *Signing the transaction but not the decision* (A-VIP), arXiv 2609.11757 | P, A | 3 of 3 | Signed intent treated as a capability; unauthorized spending surfaced for user confirmation |
+| Aviv *et al.* (2026), *Beyond the mandate* (AP2 analysis), arXiv 2608.23858 | P, A | **3 of 4** | Valid mandate signatures do not ensure that a transaction reflects the user's intent |
+| Jiang *et al.* (2026), *A formal analysis of agent payment protocols*, arXiv 2609.00060 | P, A | **3 of 7** | Delegated authorization must stay consistent with its economic effects |
+| Al Amin *et al.* (2026), *Compositional security for blockchain-based agentic commerce*, *Engineering Reports*, doi:10.1002/eng2.71062 | **J**, A | **3 of 4** | Cross-layer binding: each layer can pass independently while the layers do not refer to the same transaction. This is a composition failure, the counterpart of the common-mode result here |
+| Fei *et al.* (2026), *LLM agent authorization across context compaction*, arXiv 2611.32194 | P, A | **3 of 5** | Request-derived authorizers depend on attribution; "even a payee the user stated is not safe". Supports file 02 §3 |
+| Shi *et al.* (2026), Progent, arXiv 2504.11703 v3 | P, R (code) | 7 of 7 | Argument rules; confirmation on expansion; the manual AgentDojo policy is oracle knowledge |
+| Debenedetti *et al.* (2025), CaMeL, arXiv 2503.18813 | P, R (code) | 10 of 10 | Capabilities and provenance (Direction A) |
+| Kabbinamakki Suresh and Gao (2026), AgentCap, arXiv 2611.00729 | P, A | 2 of 2 | Provenance of sensitive arguments; budget-bounded capabilities |
+| Jia *et al.* (2025), *The Task Shield*, ACL 2025, doi:10.18653/v1/2025.acl-long.1435 | **J**, A | **3 of 4** | Intent alignment of every call, verified by an LLM. Not adoptable under CLAUDE.md (no LLM arbitration) |
+| Liang *et al.* (2025), SIEVE, arXiv 2512.06716 | P, A | **3 of 4** | Deterministic checks of argument sources against an intent graph, escalating ambiguous cases. A pattern close to D1 |
+| Demirol and Aydoğan (2026), *Spotlight-Guard*, *Applied Sciences* 16(15) 7662 | **J**, A | 2 of 2 | Layered defense with a component ablation. An example of layer-contribution measurement |
+| Li (2026), OpenClaw PRISM, arXiv 2603.11853 | P, A | 1 of 1 | Self-described "defense-in-depth" runtime layer. Proposes, but does not report, a layer-contribution methodology |
+| Narisetty *et al.* (2026), arXiv 2606.26479 | P, A | 4 of 4 (project record) | Out-of-band defenses are validated only on static benchmarks; adaptive evaluation is needed |
+| Bhagwatkar *et al.* (2025), *Indirect prompt injections: are firewalls all you need, or stronger benchmarks?*, arXiv 2510.05244 | P, A | **3 of 8** | AgentDojo has "flawed success metrics" and "implementation bugs". Relevant to file 02 §5 |
+| Shaw (2026), *Silent failures in agentic security evaluation*, arXiv 2609.32691 | P, A | 1 of 1 | Attack success scored by tool identity rather than arguments inflates ASR. Same family of evaluation-validity problems |
+| AgentDojo issue tracker: issues #181 and #240, PR #249 (`ethz-spylab/agentdojo`), read on 29 Nov 2026 | Repository record | — | The operator-precedence bug in the security checks of banking injection tasks 0, 1 and 3 |
+
+**What this literature implies for the review:**
+- Effect binding, exact economic terms and single-use authority are **established mechanisms** (J: Gong *et al.*; P: Santos-Grueiro, Kodathala *et al.*, Lan *et al.*). TI is an adaptation of them, not a new mechanism.
+- Among the works found (judged at abstract level only), none measures the outcome-level complementarity of independent authorization, integrity and detection controls with clustered statistics. The review's negative or limited result on that question is therefore informative, but it is not a claim of novelty for any mechanism.
