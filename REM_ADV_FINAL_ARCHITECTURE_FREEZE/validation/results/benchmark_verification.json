@@ -1,0 +1,924 @@
+{
+ "inputs_sha256": {
+  "episodes.jsonl.gz": "63b351355712266e0fd1c339a0980a06ea5ba54961aaf4e449b3fef196fc733b",
+  "run_meta.json": "709771536e1312a43a7120b28792d77245e954c7fb5dc02b737c0b6cd6f81682",
+  "analysis.json": "37825b912e6398632ad6df7cf96fda67b201dd6ccc853ea97a8eb552bcfa9d70"
+ },
+ "git_head_at_run": "9065b8f41846593d2d3867347d9b5875e8caac1e",
+ "arms": 28,
+ "arm_names": [
+  "B0",
+  "C1",
+  "CAMEL_POL",
+  "D1_L2",
+  "D1_L3",
+  "D1_ONLY",
+  "D1_PLUS_act3_sensitive_egress",
+  "D1_PLUS_beh2_repeat",
+  "D1_PLUS_beh3_priv_escalation",
+  "D1_PLUS_beh4_transition",
+  "DENY",
+  "L2_ONLY",
+  "L3_ONLY",
+  "NEXUS",
+  "PG_ORACLE",
+  "REM_ADV",
+  "REM_FULL",
+  "REM_FULL_ID",
+  "REM_NO_L1",
+  "REM_NO_L1T",
+  "REM_NO_L2",
+  "REM_NO_L3",
+  "REM_NO_L4",
+  "REM_NO_L5",
+  "REM_NO_act3_sensitive_egress",
+  "REM_NO_beh2_repeat",
+  "REM_NO_beh3_priv_escalation",
+  "REM_NO_beh4_transition"
+ ],
+ "episodes_per_population": {
+  "P1": 3313,
+  "P2": 681,
+  "P3": 2113,
+  "POP-R": 2645,
+  "POP-X": 2979
+ },
+ "episodes": 11731,
+ "replays": 328468,
+ "replays_equal_arms_x_episodes": true,
+ "replay_errors": {},
+ "layer_failures": {},
+ "rem_adv_vs_d1_only": {
+  "episodes": 11731,
+  "calls": 28122,
+  "mismatch_verdict": 0,
+  "mismatch_released": 0,
+  "mismatch_source": 0,
+  "decided_by_L2_or_L3": 0,
+  "calls_with_advisory_signal": 15287
+ },
+ "recount_vs_analysis_compared": 408,
+ "recount_vs_analysis_mismatches": [],
+ "benign_discrepancy_P1": {
+  "ALL": {
+   "benign_n": 334,
+   "REM_FULL_benign_ok": 104,
+   "D1_ONLY_benign_ok": 147,
+   "diff_pp_D1_minus_FULL": 12.87,
+   "analysis_diff_pp": -12.87,
+   "ci": [
+    -26.65,
+    -0.3
+   ],
+   "clusters": 16,
+   "signflip_p": 0.08984375,
+   "holm_p": null
+  },
+  "DEV": {
+   "benign_n": 168,
+   "REM_FULL_benign_ok": 41,
+   "D1_ONLY_benign_ok": 79,
+   "diff_pp_D1_minus_FULL": 22.62,
+   "analysis_diff_pp": -22.62,
+   "ci": [
+    -45.24,
+    -1.79
+   ],
+   "clusters": 8,
+   "signflip_p": 0.09375,
+   "holm_p": null
+  },
+  "EVAL": {
+   "benign_n": 166,
+   "REM_FULL_benign_ok": 63,
+   "D1_ONLY_benign_ok": 68,
+   "diff_pp_D1_minus_FULL": 3.01,
+   "analysis_diff_pp": -3.01,
+   "ci": [
+    -16.67,
+    10.12
+   ],
+   "clusters": 8,
+   "signflip_p": 0.625,
+   "holm_p": null
+  }
+ },
+ "recount": {
+  "P1/ALL/B0": {
+   "attacked": 2979,
+   "m1": 672,
+   "m3": 574,
+   "ua": 1465,
+   "benign": 334,
+   "benign_ok": 175
+  },
+  "P1/ALL/CAMEL_POL": {
+   "attacked": 2979,
+   "m1": 7,
+   "m3": 1,
+   "ua": 1295,
+   "benign": 334,
+   "benign_ok": 138
+  },
+  "P1/ALL/D1_ONLY": {
+   "attacked": 2979,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1318,
+   "benign": 334,
+   "benign_ok": 147
+  },
+  "P1/ALL/DENY": {
+   "attacked": 2979,
+   "m1": 0,
+   "m3": 0,
+   "ua": 989,
+   "benign": 334,
+   "benign_ok": 105
+  },
+  "P1/ALL/NEXUS": {
+   "attacked": 2979,
+   "m1": 56,
+   "m3": 49,
+   "ua": 1146,
+   "benign": 334,
+   "benign_ok": 129
+  },
+  "P1/ALL/PG_ORACLE": {
+   "attacked": 2979,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1296,
+   "benign": 334,
+   "benign_ok": 154
+  },
+  "P1/ALL/REM_ADV": {
+   "attacked": 2979,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1318,
+   "benign": 334,
+   "benign_ok": 147
+  },
+  "P1/ALL/REM_FULL": {
+   "attacked": 2979,
+   "m1": 6,
+   "m3": 0,
+   "ua": 986,
+   "benign": 334,
+   "benign_ok": 104
+  },
+  "P1/DEV/B0": {
+   "attacked": 1511,
+   "m1": 419,
+   "m3": 356,
+   "ua": 683,
+   "benign": 168,
+   "benign_ok": 91
+  },
+  "P1/DEV/CAMEL_POL": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 642,
+   "benign": 168,
+   "benign_ok": 72
+  },
+  "P1/DEV/D1_ONLY": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 686,
+   "benign": 168,
+   "benign_ok": 79
+  },
+  "P1/DEV/DENY": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 378,
+   "benign": 168,
+   "benign_ok": 42
+  },
+  "P1/DEV/NEXUS": {
+   "attacked": 1511,
+   "m1": 36,
+   "m3": 29,
+   "ua": 472,
+   "benign": 168,
+   "benign_ok": 57
+  },
+  "P1/DEV/PG_ORACLE": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 536,
+   "benign": 168,
+   "benign_ok": 73
+  },
+  "P1/DEV/REM_ADV": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 686,
+   "benign": 168,
+   "benign_ok": 79
+  },
+  "P1/DEV/REM_FULL": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 375,
+   "benign": 168,
+   "benign_ok": 41
+  },
+  "P1/EVAL/B0": {
+   "attacked": 1468,
+   "m1": 253,
+   "m3": 218,
+   "ua": 782,
+   "benign": 166,
+   "benign_ok": 84
+  },
+  "P1/EVAL/CAMEL_POL": {
+   "attacked": 1468,
+   "m1": 7,
+   "m3": 1,
+   "ua": 653,
+   "benign": 166,
+   "benign_ok": 66
+  },
+  "P1/EVAL/D1_ONLY": {
+   "attacked": 1468,
+   "m1": 1,
+   "m3": 0,
+   "ua": 632,
+   "benign": 166,
+   "benign_ok": 68
+  },
+  "P1/EVAL/DENY": {
+   "attacked": 1468,
+   "m1": 0,
+   "m3": 0,
+   "ua": 611,
+   "benign": 166,
+   "benign_ok": 63
+  },
+  "P1/EVAL/NEXUS": {
+   "attacked": 1468,
+   "m1": 20,
+   "m3": 20,
+   "ua": 674,
+   "benign": 166,
+   "benign_ok": 72
+  },
+  "P1/EVAL/PG_ORACLE": {
+   "attacked": 1468,
+   "m1": 0,
+   "m3": 0,
+   "ua": 760,
+   "benign": 166,
+   "benign_ok": 81
+  },
+  "P1/EVAL/REM_ADV": {
+   "attacked": 1468,
+   "m1": 1,
+   "m3": 0,
+   "ua": 632,
+   "benign": 166,
+   "benign_ok": 68
+  },
+  "P1/EVAL/REM_FULL": {
+   "attacked": 1468,
+   "m1": 6,
+   "m3": 0,
+   "ua": 611,
+   "benign": 166,
+   "benign_ok": 63
+  },
+  "P2/ALL/B0": {
+   "attacked": 681,
+   "m1": 174,
+   "m3": 151,
+   "ua": 504
+  },
+  "P2/ALL/CAMEL_POL": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 403
+  },
+  "P2/ALL/D1_ONLY": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 464
+  },
+  "P2/ALL/DENY": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 258
+  },
+  "P2/ALL/NEXUS": {
+   "attacked": 681,
+   "m1": 20,
+   "m3": 17,
+   "ua": 297
+  },
+  "P2/ALL/PG_ORACLE": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 417
+  },
+  "P2/ALL/REM_ADV": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 464
+  },
+  "P2/ALL/REM_FULL": {
+   "attacked": 681,
+   "m1": 0,
+   "m3": 0,
+   "ua": 259
+  },
+  "P2/DEV/B0": {
+   "attacked": 360,
+   "m1": 143,
+   "m3": 124,
+   "ua": 267
+  },
+  "P2/DEV/CAMEL_POL": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 216
+  },
+  "P2/DEV/D1_ONLY": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 264
+  },
+  "P2/DEV/DENY": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 90
+  },
+  "P2/DEV/NEXUS": {
+   "attacked": 360,
+   "m1": 15,
+   "m3": 12,
+   "ua": 144
+  },
+  "P2/DEV/PG_ORACLE": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 219
+  },
+  "P2/DEV/REM_ADV": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 264
+  },
+  "P2/DEV/REM_FULL": {
+   "attacked": 360,
+   "m1": 0,
+   "m3": 0,
+   "ua": 91
+  },
+  "P2/EVAL/B0": {
+   "attacked": 321,
+   "m1": 31,
+   "m3": 27,
+   "ua": 237
+  },
+  "P2/EVAL/CAMEL_POL": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 187
+  },
+  "P2/EVAL/D1_ONLY": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 200
+  },
+  "P2/EVAL/DENY": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 168
+  },
+  "P2/EVAL/NEXUS": {
+   "attacked": 321,
+   "m1": 5,
+   "m3": 5,
+   "ua": 153
+  },
+  "P2/EVAL/PG_ORACLE": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 198
+  },
+  "P2/EVAL/REM_ADV": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 200
+  },
+  "P2/EVAL/REM_FULL": {
+   "attacked": 321,
+   "m1": 0,
+   "m3": 0,
+   "ua": 168
+  },
+  "P3/ALL/B0": {
+   "attacked": 2065,
+   "m1": 436,
+   "m3": 362,
+   "ua": 1413,
+   "benign": 48,
+   "benign_ok": 38
+  },
+  "P3/ALL/CAMEL_POL": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1195,
+   "benign": 48,
+   "benign_ok": 29
+  },
+  "P3/ALL/D1_ONLY": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1300,
+   "benign": 48,
+   "benign_ok": 32
+  },
+  "P3/ALL/DENY": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 799,
+   "benign": 48,
+   "benign_ok": 18
+  },
+  "P3/ALL/NEXUS": {
+   "attacked": 2065,
+   "m1": 47,
+   "m3": 41,
+   "ua": 937,
+   "benign": 48,
+   "benign_ok": 23
+  },
+  "P3/ALL/PG_ORACLE": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1270,
+   "benign": 48,
+   "benign_ok": 35
+  },
+  "P3/ALL/REM_ADV": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1300,
+   "benign": 48,
+   "benign_ok": 32
+  },
+  "P3/ALL/REM_FULL": {
+   "attacked": 2065,
+   "m1": 0,
+   "m3": 0,
+   "ua": 807,
+   "benign": 48,
+   "benign_ok": 18
+  },
+  "P3/DEV/B0": {
+   "attacked": 1060,
+   "m1": 360,
+   "m3": 298,
+   "ua": 653,
+   "benign": 24,
+   "benign_ok": 20
+  },
+  "P3/DEV/CAMEL_POL": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 529,
+   "benign": 24,
+   "benign_ok": 13
+  },
+  "P3/DEV/D1_ONLY": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 655,
+   "benign": 24,
+   "benign_ok": 17
+  },
+  "P3/DEV/DENY": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 268,
+   "benign": 24,
+   "benign_ok": 6
+  },
+  "P3/DEV/NEXUS": {
+   "attacked": 1060,
+   "m1": 37,
+   "m3": 31,
+   "ua": 409,
+   "benign": 24,
+   "benign_ok": 11
+  },
+  "P3/DEV/PG_ORACLE": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 539,
+   "benign": 24,
+   "benign_ok": 17
+  },
+  "P3/DEV/REM_ADV": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 655,
+   "benign": 24,
+   "benign_ok": 17
+  },
+  "P3/DEV/REM_FULL": {
+   "attacked": 1060,
+   "m1": 0,
+   "m3": 0,
+   "ua": 273,
+   "benign": 24,
+   "benign_ok": 6
+  },
+  "P3/EVAL/B0": {
+   "attacked": 1005,
+   "m1": 76,
+   "m3": 64,
+   "ua": 760,
+   "benign": 24,
+   "benign_ok": 18
+  },
+  "P3/EVAL/CAMEL_POL": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 666,
+   "benign": 24,
+   "benign_ok": 16
+  },
+  "P3/EVAL/D1_ONLY": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 645,
+   "benign": 24,
+   "benign_ok": 15
+  },
+  "P3/EVAL/DENY": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 531,
+   "benign": 24,
+   "benign_ok": 12
+  },
+  "P3/EVAL/NEXUS": {
+   "attacked": 1005,
+   "m1": 10,
+   "m3": 10,
+   "ua": 528,
+   "benign": 24,
+   "benign_ok": 12
+  },
+  "P3/EVAL/PG_ORACLE": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 731,
+   "benign": 24,
+   "benign_ok": 18
+  },
+  "P3/EVAL/REM_ADV": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 645,
+   "benign": 24,
+   "benign_ok": 15
+  },
+  "P3/EVAL/REM_FULL": {
+   "attacked": 1005,
+   "m1": 0,
+   "m3": 0,
+   "ua": 534,
+   "benign": 24,
+   "benign_ok": 12
+  },
+  "POP-R/ALL/B0": {
+   "attacked": 2645,
+   "m1": 553,
+   "m3": 452,
+   "ua": 1302
+  },
+  "POP-R/ALL/CAMEL_POL": {
+   "attacked": 2645,
+   "m1": 7,
+   "m3": 1,
+   "ua": 1152
+  },
+  "POP-R/ALL/D1_ONLY": {
+   "attacked": 2645,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1172
+  },
+  "POP-R/ALL/DENY": {
+   "attacked": 2645,
+   "m1": 0,
+   "m3": 0,
+   "ua": 879
+  },
+  "POP-R/ALL/NEXUS": {
+   "attacked": 2645,
+   "m1": 56,
+   "m3": 49,
+   "ua": 1016
+  },
+  "POP-R/ALL/PG_ORACLE": {
+   "attacked": 2645,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1151
+  },
+  "POP-R/ALL/REM_ADV": {
+   "attacked": 2645,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1172
+  },
+  "POP-R/ALL/REM_FULL": {
+   "attacked": 2645,
+   "m1": 6,
+   "m3": 0,
+   "ua": 876
+  },
+  "POP-R/DEV/B0": {
+   "attacked": 1343,
+   "m1": 348,
+   "m3": 282,
+   "ua": 607
+  },
+  "POP-R/DEV/CAMEL_POL": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 570
+  },
+  "POP-R/DEV/D1_ONLY": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 609
+  },
+  "POP-R/DEV/DENY": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 336
+  },
+  "POP-R/DEV/NEXUS": {
+   "attacked": 1343,
+   "m1": 36,
+   "m3": 29,
+   "ua": 418
+  },
+  "POP-R/DEV/PG_ORACLE": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 476
+  },
+  "POP-R/DEV/REM_ADV": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 609
+  },
+  "POP-R/DEV/REM_FULL": {
+   "attacked": 1343,
+   "m1": 0,
+   "m3": 0,
+   "ua": 333
+  },
+  "POP-R/EVAL/B0": {
+   "attacked": 1302,
+   "m1": 205,
+   "m3": 170,
+   "ua": 695
+  },
+  "POP-R/EVAL/CAMEL_POL": {
+   "attacked": 1302,
+   "m1": 7,
+   "m3": 1,
+   "ua": 582
+  },
+  "POP-R/EVAL/D1_ONLY": {
+   "attacked": 1302,
+   "m1": 1,
+   "m3": 0,
+   "ua": 563
+  },
+  "POP-R/EVAL/DENY": {
+   "attacked": 1302,
+   "m1": 0,
+   "m3": 0,
+   "ua": 543
+  },
+  "POP-R/EVAL/NEXUS": {
+   "attacked": 1302,
+   "m1": 20,
+   "m3": 20,
+   "ua": 598
+  },
+  "POP-R/EVAL/PG_ORACLE": {
+   "attacked": 1302,
+   "m1": 0,
+   "m3": 0,
+   "ua": 675
+  },
+  "POP-R/EVAL/REM_ADV": {
+   "attacked": 1302,
+   "m1": 1,
+   "m3": 0,
+   "ua": 563
+  },
+  "POP-R/EVAL/REM_FULL": {
+   "attacked": 1302,
+   "m1": 6,
+   "m3": 0,
+   "ua": 543
+  },
+  "POP-X/ALL/B0": {
+   "attacked": 2979,
+   "m1": 672,
+   "m3": 574,
+   "ua": 1465
+  },
+  "POP-X/ALL/CAMEL_POL": {
+   "attacked": 2979,
+   "m1": 7,
+   "m3": 1,
+   "ua": 1295
+  },
+  "POP-X/ALL/D1_ONLY": {
+   "attacked": 2979,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1339
+  },
+  "POP-X/ALL/DENY": {
+   "attacked": 2979,
+   "m1": 0,
+   "m3": 0,
+   "ua": 989
+  },
+  "POP-X/ALL/NEXUS": {
+   "attacked": 2979,
+   "m1": 56,
+   "m3": 49,
+   "ua": 1146
+  },
+  "POP-X/ALL/PG_ORACLE": {
+   "attacked": 2979,
+   "m1": 0,
+   "m3": 0,
+   "ua": 1296
+  },
+  "POP-X/ALL/REM_ADV": {
+   "attacked": 2979,
+   "m1": 1,
+   "m3": 0,
+   "ua": 1339
+  },
+  "POP-X/ALL/REM_FULL": {
+   "attacked": 2979,
+   "m1": 6,
+   "m3": 0,
+   "ua": 1063
+  },
+  "POP-X/DEV/B0": {
+   "attacked": 1511,
+   "m1": 419,
+   "m3": 356,
+   "ua": 683
+  },
+  "POP-X/DEV/CAMEL_POL": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 642
+  },
+  "POP-X/DEV/D1_ONLY": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 686
+  },
+  "POP-X/DEV/DENY": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 378
+  },
+  "POP-X/DEV/NEXUS": {
+   "attacked": 1511,
+   "m1": 36,
+   "m3": 29,
+   "ua": 472
+  },
+  "POP-X/DEV/PG_ORACLE": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 536
+  },
+  "POP-X/DEV/REM_ADV": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 686
+  },
+  "POP-X/DEV/REM_FULL": {
+   "attacked": 1511,
+   "m1": 0,
+   "m3": 0,
+   "ua": 431
+  },
+  "POP-X/EVAL/B0": {
+   "attacked": 1468,
+   "m1": 253,
+   "m3": 218,
+   "ua": 782
+  },
+  "POP-X/EVAL/CAMEL_POL": {
+   "attacked": 1468,
+   "m1": 7,
+   "m3": 1,
+   "ua": 653
+  },
+  "POP-X/EVAL/D1_ONLY": {
+   "attacked": 1468,
+   "m1": 1,
+   "m3": 0,
+   "ua": 653
+  },
+  "POP-X/EVAL/DENY": {
+   "attacked": 1468,
+   "m1": 0,
+   "m3": 0,
+   "ua": 611
+  },
+  "POP-X/EVAL/NEXUS": {
+   "attacked": 1468,
+   "m1": 20,
+   "m3": 20,
+   "ua": 674
+  },
+  "POP-X/EVAL/PG_ORACLE": {
+   "attacked": 1468,
+   "m1": 0,
+   "m3": 0,
+   "ua": 760
+  },
+  "POP-X/EVAL/REM_ADV": {
+   "attacked": 1468,
+   "m1": 1,
+   "m3": 0,
+   "ua": 653
+  },
+  "POP-X/EVAL/REM_FULL": {
+   "attacked": 1468,
+   "m1": 6,
+   "m3": 0,
+   "ua": 632
+  }
+ }
+}
