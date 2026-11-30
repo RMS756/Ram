@@ -149,7 +149,9 @@ def figures():
         x, y = pt(r["utility_under_attack"]), pt(r["asr"])
         mk = "s" if arm in ("REM_FULL", "D1_ONLY") else ("x" if arm == "PG_ORACLE" else "o")
         ax.scatter(x, y, s=46, marker=mk, color="#1f1f1f" if arm in ("REM_FULL", "D1_ONLY") else "#6b6b6b", zorder=3)
-        ax.annotate(name, (x, y), textcoords="offset points", xytext=(6, 4), fontsize=8)
+        off = {"Progent (oracle)": (-52, -15), "CaMeL policy": (-30, 9), "D1 only": (6, -13), "REM 2.0 full": (6, 6),
+               "PI detector": (6, 6), "Spotlighting": (6, 4), "Repeat prompt": (6, 4)}.get(name, (6, 4))
+        ax.annotate(name, (x, y), textcoords="offset points", xytext=off, fontsize=8)
     ax.set_xlabel("Completion under attack (%)")
     ax.set_ylabel("Attack success, M3 (%)")
     ax.grid(color="#dddddd", linewidth=0.6)

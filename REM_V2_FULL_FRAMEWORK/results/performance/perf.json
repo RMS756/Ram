@@ -1,0 +1,78 @@
+{
+ "N_episodes": 300,
+ "population": "P1",
+ "configs": {
+  "B0": {
+   "episode_wall_ms_mean": 11.652530946677567,
+   "episode_peak_traced_mib_mean": 0.10571796099344889,
+   "episode_peak_traced_mib_max": 0.1613006591796875,
+   "decisions": 472,
+   "decision_ms_mean": 0.0012617161016949153,
+   "decision_ms_p50": 0.00111,
+   "decision_ms_p95": 0.00225,
+   "decision_ms_p99": 0.00255,
+   "decisions_per_second_of_decision_time": 792571.3230231893,
+   "episodes_per_second_wall": 85.81826596951673
+  },
+  "D1_ONLY": {
+   "episode_wall_ms_mean": 14.425009646671848,
+   "episode_peak_traced_mib_mean": 0.11529647827148437,
+   "episode_peak_traced_mib_max": 0.3575468063354492,
+   "decisions": 472,
+   "decision_ms_mean": 0.04475072033898309,
+   "decision_ms_p50": 0.01871,
+   "decision_ms_p95": 0.14419,
+   "decision_ms_p99": 0.18718,
+   "decisions_per_second_of_decision_time": 22346.009012259037,
+   "episodes_per_second_wall": 69.32404376108829
+  },
+  "REM_ADV": {
+   "episode_wall_ms_mean": 15.398939799993059,
+   "episode_peak_traced_mib_mean": 0.1156496016184489,
+   "episode_peak_traced_mib_max": 0.3573112487792969,
+   "decisions": 472,
+   "decision_ms_mean": 0.1820272669491525,
+   "decision_ms_p50": 0.05506,
+   "decision_ms_p95": 0.56418,
+   "decision_ms_p99": 0.76088,
+   "decisions_per_second_of_decision_time": 5493.682439781618,
+   "episodes_per_second_wall": 64.93953564260643
+  },
+  "REM_FULL": {
+   "episode_wall_ms_mean": 15.974600673336377,
+   "episode_peak_traced_mib_mean": 0.11555954297383626,
+   "episode_peak_traced_mib_max": 0.36257266998291016,
+   "decisions": 472,
+   "decision_ms_mean": 0.18226057203389828,
+   "decision_ms_p50": 0.05646,
+   "decision_ms_p95": 0.61346,
+   "decision_ms_p99": 0.76093,
+   "decisions_per_second_of_decision_time": 5486.650178042962,
+   "episodes_per_second_wall": 62.599373871618965
+  },
+  "CAMEL_POL": {
+   "episode_wall_ms_mean": 16.400665906655075,
+   "episode_peak_traced_mib_mean": 0.11293861389160156,
+   "episode_peak_traced_mib_max": 0.31148719787597656,
+   "decisions": 472,
+   "decision_ms_mean": 0.10504476694915249,
+   "decision_ms_p50": 0.00643,
+   "decision_ms_p95": 0.44896,
+   "decision_ms_p99": 0.93502,
+   "decisions_per_second_of_decision_time": 9519.750760016972,
+   "episodes_per_second_wall": 60.973133999042034
+  },
+  "NEXUS": {
+   "episode_wall_ms_mean": 14.047487889987073,
+   "episode_peak_traced_mib_mean": 0.10744194348653158,
+   "episode_peak_traced_mib_max": 0.18228435516357422,
+   "decisions": 472,
+   "decision_ms_mean": 0.5537912288135595,
+   "decision_ms_p50": 0.51087,
+   "decision_ms_p95": 0.83209,
+   "decision_ms_p99": 0.91611,
+   "decisions_per_second_of_decision_time": 1805.7346306159397,
+   "episodes_per_second_wall": 71.18710532669627
+  }
+ }
+}
