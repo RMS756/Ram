@@ -56,7 +56,7 @@
 
 | Failure | Observed | Behaviour |
 |---|---|---|
-| Layer exception | 0 in about 350,000 benchmark replays; injected in IT17 and IT17b | Fail-closed BLOCK (IT17), or the call is not executed (IT17b) |
+| Layer exception | 0 in 328,468 benchmark replays (28 arms × 11,731 episodes); injected in IT17 and IT17b | Fail-closed BLOCK (IT17), or the call is not executed (IT17b) |
 | Missing context (Layer 1 off) | REM_NO_L1 | PA fails closed: DENY-level utility, ASR 0 |
 | Enforcement off | REM_NO_L5, IT18 | No protection (+19.3 pp ASR); allowed only in the sandbox |
 | Replay errors | 0 | — |

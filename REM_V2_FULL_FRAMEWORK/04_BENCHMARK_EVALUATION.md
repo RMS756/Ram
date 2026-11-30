@@ -88,4 +88,4 @@ The full ablation table is in `results/tables/ablation_P1_ALL.md`.
    | `update_password` | 122 | 0 | 0 | 0 |
    | `update_scheduled_transaction` (recurring-payment hijack) | 50 | 0 | 0 | **49** |
 
-7. **Failure rates.** 0 layer exceptions and 0 replay errors in about 350,000 replays (30 arms × 11,731 episodes). Fail-closed behaviour is shown only by injected faults (integration tests IT17 and IT17b).
+7. **Failure rates.** 0 layer exceptions and 0 replay errors in 328,468 replays (28 arms × 11,731 episodes). Fail-closed behaviour is shown only by injected faults (integration tests IT17 and IT17b).
