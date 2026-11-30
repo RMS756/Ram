@@ -1,0 +1,11 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BAAAAA+LiberationSerif-Italic        TrueType          WinAnsi          yes yes yes   9118  0
+CAAAAA+LiberationSerif-Bold          TrueType          WinAnsi          yes yes yes   9113  0
+DAAAAA+LiberationSerif               TrueType          WinAnsi          yes yes yes   9123  0
+EAAAAA+OpenSymbol                    TrueType          WinAnsi          yes yes yes   9128  0
+FAAAAA+LiberationMono                TrueType          WinAnsi          yes yes yes   9108  0
+GAAAAA+DejaVuSansMono                TrueType          WinAnsi          yes yes yes   9088  0
+HAAAAA+DejaVuSerif                   TrueType          WinAnsi          yes yes yes   9093  0
+IAAAAA+FreeSerif                     TrueType          WinAnsi          yes yes yes   9098  0
+JAAAAA+FreeSerifBold                 TrueType          WinAnsi          yes yes yes   9103  0

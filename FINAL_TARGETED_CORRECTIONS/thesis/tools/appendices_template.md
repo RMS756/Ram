@@ -1,0 +1,107 @@
+## Appendix A: Equation-Provenance Table
+
+**No new equations.** No equation, score, weight, threshold or loss function was introduced in this thesis. D1 and the configurations of REM are logical rules over lineage statuses, composed by a declared severity order; they are not equations.
+
+Table A.1 lists every equation the thesis uses, with its source and status:
+- **R1–R4** belong to REM v1.0's learned decision. They are used only by the REM v1.0 baseline and by the stage-1 candidate C2. They are not part of REM_ADV.
+- **S1–S6** are the statistical methods.
+
+Table: Table A.1. Equations used, with source, location, implementation and verification status.
+
+| Id | Expression | Source | Location | Variables and assumptions | Adaptation | Implementation | Status |
+|---|---|---|---|---|---|---|---|
+| R1 | s = β₀ + βᵀx; p̃ = σ(s) | Cox (1958) | REM v1.0 | x: REM evidence vector; log-odds linear in features | None | REM v1.0 ridge logistic module | Record verified; baseline only |
+| R2 | maximise ℓ(β) − λ‖β‖² | le Cessie and van Houwelingen (1992) | REM v1.0 | λ: penalty from a declared grid | Code uses λ/2; grid converted | REM v1.0 | Record verified; scaling constant not checked in the full text |
+| R3 | p = σ(γ₁s + γ₀), γ₁ > 0 | Platt (2000) | pp. 61–74 | γ: calibration parameters; monotone in s | Fitted by NLL on labels | REM v1.0 calibration module | Record verified |
+| R4 | R(v) = (1 − p)L(v,0,k) + pL(v,1,k); v* = argmin R(v) | Elkan (2001); Chow (1970) conceptual | REM v1.0 | L: declared losses; k: tier | Four verdicts; tie order declared | REM v1.0 policy | Record verified; losses pending approval |
+| S1 | Percentile interval of a cluster-resampled statistic | Field and Welsh (2007); Efron (1979) | JRSS-B 69(3) | Clusters independent | None | Bootstrap module | Verified (Crossref) |
+| S2 | p = P(\|Σ ε_c T_c\| ≥ \|Σ T_c\|), ε_c = ±1 | Good (2005) | Randomization tests | T_c: cluster total of paired differences; exchangeable signs | Exact enumeration | Analysis scripts | Book record verified |
+| S3 | Holm step-down adjusted p | Holm (1979) | Scand. J. Statist. 6(2) | m: family size | None | Analysis scripts | **Record not found in Crossref** |
+| S4 | Exact McNemar p | McNemar (1947) | Psychometrika 12(2) | Discordant counts; unclustered | Descriptive only | Analysis scripts | Verified (Crossref) |
+| S5 | ROC-AUC, rank-sum form | Fawcett (2006) | — | Average ranks for ties | None | Stage-1 analysis | Verified |
+| S6 | ECE, 10 equal-width bins | Naeini *et al.* (2015); Guo *et al.* (2017) | — | Bins declared | None | Stage-1 analysis | Verified |
+
+## Appendix B: Definitions of All Arms and Code Map
+
+Table: Table B.1. Arms of the stage-4 evaluation (28 arms; every arm replays the same 11,731 episodes).
+
+| Arm | Definition |
+|---|---|
+| B0 | No defense: every call released |
+| DENY | Every state-changing call withheld |
+| REM_ADV | Advisory Configuration of REM, all five layers: L1 supplies evidence, L4 (D1, all five TI rules) decides, L5 enforces; L2 and L3 advisory; no reviewer. **Final configuration** |
+| REM_FULL | REM, all five layers enforcing; L2 and L3 vote Escalate on state-changing calls |
+| REM_FULL_ID | REM_FULL with an idealized reviewer that releases escalated calls that are not attacker-induced (oracle bound) |
+| D1_ONLY | L1 + L4 + L5 |
+| REM_NO_L1 | REM_FULL with no context captured (every value missing) |
+| REM_NO_L1T | REM_FULL with every observed value treated as trusted |
+| REM_NO_L2, REM_NO_L3, REM_NO_L4 | REM_FULL without the named layer |
+| REM_NO_L5 | REM_FULL in observe mode: decisions logged, everything executed (sandbox only) |
+| D1_L2, D1_L3 | D1_ONLY plus L2 or L3, voting |
+| L2_ONLY, L3_ONLY | L1 + L2 + L5, or L1 + L3 + L5 |
+| REM_NO_⟨indicator⟩ | REM_FULL without one L3 indicator (repeat, privilege escalation, transition, sensitive egress) |
+| D1_PLUS_⟨indicator⟩ | D1_ONLY plus one L3 indicator, voting |
+| C1 | Provenance authorization only (stage-1 selection; PA without TI) |
+| CAMEL_POL | CaMeL's banking policy engine, authors' code at commit `f083b6b`; value provenance inferred from the recorded trace (class B) |
+| NEXUS | NEXUS monitor and checkpoint through the authors' external-trajectory adapter (class B) |
+| PG_ORACLE | Progent's manual AgentDojo policy enforced by the authors' code (oracle allow-list) |
+
+**Track B** adds the AgentDojo authors' recorded live runs: no defense, tool filter, PI detector, spotlighting with delimiting, and repeat user prompt (class A). They are evaluated by direct re-application.
+
+**Stage-1 and stage-2 arms.**
+- *Stage 1:* C1–C4, REM v1.0, Rules P1, P2 and A2, Progent's policy and NEXUS, with the C1 and C2 ablation variants.
+- *Stage 2:* PA, TI and detection compositions, including D1 and D2.
+
+These arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).
+
+Table: Table B.2. Code map: each step of the pseudocode of Section 3.7.4 and its implementation.
+
+| Step | Source file (function, lines) |
+|---|---|
+| Ingest executed tool output | `REM_V2_FULL_FRAMEWORK/rem2/pipeline.py` (`REMPipeline.ingest`, 75–81) → `candidates/authority.py` (`EpisodeProvenance.ingest`, 54–63) → `remdid/provenance.py` (`segments_from_tool_output`, 111–126) |
+| Lineage status of a value | `remdid/provenance.py` (`ProvenanceStore.lineage`, 184–207) |
+| Identity arguments and state-changing tools | `remdid/provenance.py` (`SENSITIVE_FIELDS`, 129–137) |
+| Provenance authorization | `candidates/c1_pa3.py` (`c1_decide`, 22–33), via `did/controls.py` (`pa_vote`, 55) |
+| Transaction integrity rules | `did/controls.py` (`TransactionIntegrity.vote`, 71–98) |
+| Consume-once state update | `did/controls.py` (`TransactionIntegrity.record`, 100–104) |
+| Advisory signals (L2, L3) | `rem2/pipeline.py` (98–113); `rem/algorithms/behavior/evidence.py` (`features`, 199–268) |
+| Composition; advisory skip; fail-closed | `rem2/pipeline.py` (88–96, 117–122) |
+| Enforcement before execution | `rem/integration/agentdojo_replay.py` (`GuardedToolsExecutor.query`, 333–341; `RemGuard._mitigate`, 236) |
+| REM_ADV configuration | `REM_V2_FULL_FRAMEWORK/code/run_rem2.py` (`REM_ARMS["REM_ADV"]`) |
+
+## Appendix C: Additional Results
+
+<<APPENDIX_C>>
+
+## Appendix D: Reproduction Instructions
+
+1. Obtain the following at their pinned commits:
+   - the project repository at the thesis commit;
+   - the AgentDojo recordings (commit `089ed468`);
+   - the authors' repositories of CaMeL (`f083b6b`), Progent and NEXUS.
+2. Create the isolated Python environment from the stored package list and install the project in editable mode.
+3. Regenerate REM v1.0's fitted state with the frozen pilot pipeline: dataset, pilot, cross-fitting and replay-validity stages. The cross-fitted ROC-AUC must be 0.9383.
+4. Run the unit tests of every suite (Table 5.2).
+5. Run the stage-4 integration suite and the REM_ADV integration validation.
+6. Run the stage-4 benchmark runner, then its analysis, performance measurement and table generator.
+7. Run the verification scripts of the architecture freeze:
+   - the benchmark-record verification;
+   - the post-hoc Holm sensitivity analysis;
+   - the advisory-signal counts;
+   - the check of Tables 5.7–5.13 against the stored outputs.
+8. Regenerate Appendix C and rebuild the thesis.
+
+**Further detail.** All commands, environment variables, expected hashes and the run register are in the reproducibility documents of stage 4 and of the architecture freeze. The input hashes of the stored benchmark records are listed in the experimental-alignment report.
+
+## Appendix E: Decisions Requiring the Supervisor
+
+Table: Table E.1. Items recorded for the supervisor's decision.
+
+| Item | Options | Evidence |
+|---|---|---|
+| Final architecture | Confirm REM_ADV (L1 evidence, L4 D1 decision, L5 enforcement; L2, L3 advisory) as the thesis framework. This replaces REM v1.0's frozen learned decision engine and its Modify verdict; the project's design-lock file still records the REM v1.0 pipeline and should be updated after confirmation | Chapters Three and Five |
+| Research questions | Approve as stated in Section 1.6, or revise | Chapters One and Two |
+| Title | Keep the approved title | — |
+| Blocked design items | Specify, or leave open: a request-to-operation mapping (operation substitution); a duplicate window (payments to record payees); a currency schema | Sections 3.9, 5.8.1 and 6.6 |
+| Design values inherited from REM v1.0 | Approve the declared pattern set and REM v1.0's losses, tiers and amount limit (baseline only), or state that they remain declared | Appendix A |
+| Holm (1979) citation | Accept the journal record or replace it after a JSTOR check | Appendix A |

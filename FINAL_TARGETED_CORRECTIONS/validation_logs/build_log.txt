@@ -1,0 +1,7 @@
+FINAL_TARGETED_CORRECTIONS/thesis/tools/build_thesis.py:109: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
+  setfont(st[n], 12, bold=True, italic=False)
+FINAL_TARGETED_CORRECTIONS/thesis/tools/build_thesis.py:110: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
+  pf = st[n].paragraph_format
+pass 1 {'pdf_pages': 131, 'preliminary_pages': 15, 'chapter1_pdf_index': 16, 'pages_excluding_appendices': 119, 'pages_including_appendices': 131, 'appendix_pages': 12, 'references_start_label': '95'}
+pass 2 {'pdf_pages': 131, 'preliminary_pages': 15, 'chapter1_pdf_index': 16, 'pages_excluding_appendices': 119, 'pages_including_appendices': 131, 'appendix_pages': 12, 'references_start_label': '95'}
+unlocated entries: []
