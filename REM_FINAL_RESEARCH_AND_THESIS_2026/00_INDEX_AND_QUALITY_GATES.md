@@ -1,3 +1,5 @@
+> **Superseded edition (30 Nov 2026).** This thesis edition (29 Nov 2026) selects C1. It is preserved unchanged as a historical record. The current edition, aligned with the frozen REM_ADV architecture, is `../REM_ADV_FINAL_ARCHITECTURE_FREEZE/thesis/`. Its stage-1 evidence is reused there, labelled as stage 1.
+
 # REM_FINAL_RESEARCH_AND_THESIS_2026: index and quality gates
 
 **Title (unchanged):** *Runtime Evaluation and Mitigation (REM): A Security Framework for Financial AI Agents*

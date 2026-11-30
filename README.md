@@ -1,3 +1,5 @@
+> **Architecture status (30 Nov 2026).** The final proposed architecture of the thesis is **REM_ADV**: the five-layer REM framework with the deterministic D1 decision engine. Layers 1, 4 and 5 are enforcing; Layers 2 and 3 are advisory. Its authoritative specification, diagram, verification and the aligned thesis edition are in [`REM_ADV_FINAL_ARCHITECTURE_FREEZE/`](REM_ADV_FINAL_ARCHITECTURE_FREEZE/README.md). The pipeline described below is **REM v1.0**, retained unchanged as the historical baseline. `CLAUDE.md` still records the REM v1.0 pipeline as frozen; the supervisor's confirmation of REM_ADV is pending (see the freeze's consistency report).
+
 # REM — Runtime Evaluation and Mitigation Framework for Securing LLM-based AI Agents
 
 Master's thesis implementation, governed by **[`CLAUDE.md`](CLAUDE.md)** — the

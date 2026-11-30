@@ -1,3 +1,5 @@
+> **Status (30 Nov 2026).** Historical stage 3. The selected D1 is the decision engine of the frozen final architecture REM_ADV (`../REM_ADV_FINAL_ARCHITECTURE_FREEZE/`). Results here are unchanged.
+
 # Fair comparison against published defense frameworks
 
 **Scope.** This directory holds the principal evaluation of the final algorithm against published defenses. Nothing outside it was modified: REM v1.0, the final study, the DiD review, the thesis and the recorded runs are unchanged.

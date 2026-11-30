@@ -137,5 +137,5 @@ L5_enforce(call):                                                   # agentdojo_
 | PA (argument-level provenance authorization) | CaMeL's banking policy (Debenedetti *et al.*, 2025); ROPE (Ma *et al.*, 2026); ToolFence (Li *et al.*, 2026); AgentCap (Kabbinamakki Suresh and Gao, 2026) |
 | TI: exact economic terms and single-use authority | Gong *et al.* (2026, *Systems*) |
 | TI: confirmation on expansion of authority | Progent (Shi *et al.*, 2026) |
-| TI: exact-effect authorization | Santos-Grueiro (2026), arXiv 2607.06000; preprint read at abstract level; author list complete. Cited in the thesis as a preprint |
+| TI: exact-effect authorization | Santos-Grueiro (2026), arXiv 2607.06000; preprint read at abstract level. **Not cited in the thesis**: the record could not be resolved through Crossref (30 Nov 2026), and the author's initials, which the guide style requires, are not in the project's records. Recorded here for traceability. The thesis attributes exact economic terms to Gong *et al.* (2026) |
 | TI: consume-once mandates | Lan *et al.* (2026), arXiv 2602.06345; abstract level. **Not cited in the thesis**, because only 3 of 4 authors could be verified (university reference style). Recorded here for traceability |

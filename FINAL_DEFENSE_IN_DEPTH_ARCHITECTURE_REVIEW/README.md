@@ -1,3 +1,5 @@
+> **Status (30 Nov 2026).** Historical stage 2. D1 (PA + TI), defined here, is the decision engine (Layer 4) of the frozen final architecture REM_ADV (`../REM_ADV_FINAL_ARCHITECTURE_FREEZE/`). The conclusions on complementarity remain valid and are carried into the thesis.
+
 # Final architecture review: Defense-in-Depth validation (before supervisor approval)
 
 **Status.** Decision report only. REM v1.0, C1–C4, the frozen results and the thesis are unchanged.

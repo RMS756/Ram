@@ -1,3 +1,5 @@
+> **Status (30 Nov 2026).** REM_ADV is now **frozen** as the final architecture (`../REM_ADV_FINAL_ARCHITECTURE_FREEZE/`). In this directory's reports, figures labelled "REM 2.0 full", "full REM" or `REM_FULL` refer to the **evaluated all-enforcing configuration, not the proposed one**. REM_ADV's results are identical to `D1_ONLY`'s, verified call by call. The benign-completion difference of 12.9 pp (all P1 tasks) versus 3.0 pp (EVAL tasks) is explained in `../REM_ADV_FINAL_ARCHITECTURE_FREEZE/REM_ADV_Experimental_Alignment.md` §7. Results here are unchanged.
+
 # REM 2.0 — full five-layer framework: implementation, integration, ablation and comparison
 
 **Version.** `REM-2.0` is a new version; REM v1.0 (`rem/`, tree `cd11e32`) is unchanged.
