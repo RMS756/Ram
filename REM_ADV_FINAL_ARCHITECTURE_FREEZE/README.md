@@ -2,15 +2,17 @@
 
 **Frozen on 30 November 2026, by the user's architectural decision.**
 
-**Framework.** *Runtime Evaluation and Mitigation (REM): A Five-Layer Runtime Security Framework for Financial AI Agents Against Indirect Prompt Injection*, in its final configuration **REM_ADV**.
+**Framework.** *Runtime Evaluation and Mitigation (REM): A Five-Layer Runtime Security Framework for Financial AI Agents Against Indirect Prompt Injection*, in its final configuration **REM_ADV** (the Advisory Configuration).
+
+> **Superseded thesis edition (30 Nov 2026).** The thesis in `thesis/` is the REM_ADV edition at commit `253c645`. It is superseded by the corrected edition in `../FINAL_SCIENTIFIC_CORRECTION_AUDIT/thesis/`, which fixes D1 overclaims, post-hoc labelling and the trust-policy qualification. The figure in `REM_ADV_Architecture_Diagram/` was updated to the corrected terminology.
 
 | Layer | Function | Mode |
 |---|---|---|
-| L1 | Input and Context | Enforcing |
+| L1 | Input and Context | Enforcement path: supplies evidence to D1; issues no verdict |
 | L2 | Threat Detection | Advisory |
 | L3 | Behavioral and Action Analysis | Advisory |
-| L4 | Decision Engine (D1: provenance authorization + transaction integrity) | Enforcing |
-| L5 | Mitigation and Enforcement | Enforcing |
+| L4 | Decision Engine (D1: provenance checks + transaction-integrity rules) | Enforcing: decides |
+| L5 | Mitigation and Enforcement | Enforcing: applies the verdict before execution |
 
 **No framework code was changed by the freeze.** Only tests, verification scripts, documentation and a new thesis edition were added.
 

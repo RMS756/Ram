@@ -80,7 +80,7 @@
 ## 6. Items requiring the supervisor
 
 1. **Confirm REM_ADV** as the thesis framework, replacing REM v1.0's learned decision engine and Modify verdict, and update `CLAUDE.md`.
-2. **Confirm the name.** The user's expansion "Advanced Configuration" versus the code's meaning, "advisory".
+2. **Confirm the name.** The user's expansion "Advanced Configuration" versus the code's meaning, "advisory". *Resolved 30 Nov 2026 by the user: REM_ADV = Advisory Configuration (see `FINAL_SCIENTIFIC_CORRECTION_AUDIT/`).*
 3. **Approve the research questions** (Section 1.6).
 4. **The blocked design items:**
    - operation-substitution mapping;

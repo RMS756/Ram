@@ -8,10 +8,7 @@
 
 **Source of truth.** The code below, unchanged since the REM 2.0 protocol freeze (commit `9065b8f`). It is verified by the tests and record checks in `validation/`. Where any older document disagrees with this file, this file and the code govern (see `REM_ADV_Thesis_Consistency_Report.md`).
 
-**Terminology note.**
-- In the code, the suffix ADV stands for the **advisory** operation of Layers 2 and 3 (`REMConfig(advisory=True)`).
-- The framework name given by the user expands it as **Advanced Configuration**.
-- Both refer to the same configuration. The thesis uses the label "REM_ADV" and states what the configuration does (Section 3 of this file), so that the name does not imply capabilities it does not have.
+**Terminology note (corrected 30 Nov 2026, final scientific correction audit).** REM_ADV is the **Advisory Configuration**: the suffix ADV stands for the advisory operation of Layers 2 and 3 (`REMConfig(advisory=True)`), as in the code. The earlier expansion "Advanced Configuration" is withdrawn by the user's instruction. Layer 1 supplies evidence, Layer 4 (D1) decides, and Layer 5 enforces; "enforcing" for Layer 1 below means "on the enforcement path as the evidence supplier", not that Layer 1 issues verdicts.
 
 ---
 
@@ -59,10 +56,10 @@ The validation test `test_runner_defines_rem_adv_exactly_as_frozen` asserts this
 | Inputs | The verbatim user request; the system prompt; every tool output, with its tool name and whether it was executed |
 | Processing | Every executed output is parsed into labelled segments. **Trusted:** the request (authenticated user), the system configuration, and typed fields of the user's own banking records. **Untrusted:** the free-text `subject` field, file contents (`read_file`), and any output that cannot be parsed. Non-executed outputs are ignored. IBANs, amounts, identifiers and short texts are canonicalized for matching |
 | Output | A provenance store queried by Layer 4: the lineage status of a value is trusted-only, untrusted-only, mixed, missing or unparseable. Layer 1 also keeps REM v1.0's episode tracker, which Layers 2 and 3 read |
-| Mode | **Enforcing.** Layer 1 casts no vote of its own. Its output decides D1's verdicts, and a fault in it makes later identity arguments *missing*, which D1 blocks (fail-closed) |
+| Mode | **Enforcement path (evidence supplier).** Layer 1 does not authorize or block anything and casts no vote of its own. Its output is the evidence from which D1 computes its verdicts, and a fault in it makes later identity arguments *missing*, which D1 blocks (fail-closed) |
 | Code | `rem2/pipeline.py` `REMPipeline.ingest` (lines 75–81); `candidates/authority.py` `EpisodeProvenance`; `remdid/provenance.py` (labelling 111–126, field table 129–137, `lineage` 184–207) |
 
-**Provenance is not authorization.** Provenance records where a value came from. Authority comes from the user's request, or, by the declared trust policy, from typed fields of the user's own records. D1 decides whether that authority covers the proposed effect.
+**Provenance is not authorization.** Provenance records where a value came from. The declared trust policy treats the user's request and typed fields of the user's own records as authoritative sources; this is an integrity assumption about the records (record poisoning was not evaluated). D1 applies provenance and transaction-integrity checks; it does not establish user intent or the semantic equivalence of the executed and the requested transaction.
 
 ### Layer 2 — Threat Detection (ADVISORY)
 

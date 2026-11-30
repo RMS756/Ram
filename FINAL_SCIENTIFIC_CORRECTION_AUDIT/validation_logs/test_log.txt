@@ -1,0 +1,18 @@
+== tests
+................................................................         [100%]
+830 passed, 26 skipped, 1 xfailed in 37.04s
+== FINAL_DEFENSE_IN_DEPTH_ARCHITECTURE_REVIEW/tests
+.............                                                            [100%]
+13 passed in 0.05s
+== FINAL_EXTERNAL_COMPARISON/tests
+..........                                                               [100%]
+10 passed in 1.73s
+== REM_FINAL_RESEARCH_AND_THESIS_2026/candidates/tests
+.............                                                            [100%]
+13 passed in 0.05s
+== REM_V2_FULL_FRAMEWORK/tests
+............                                                             [100%]
+12 passed in 0.06s
+== REM_ADV_FINAL_ARCHITECTURE_FREEZE/validation
+........                                                                 [100%]
+8 passed in 0.10s

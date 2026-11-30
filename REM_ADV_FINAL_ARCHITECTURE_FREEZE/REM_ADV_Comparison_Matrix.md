@@ -48,7 +48,7 @@ All rows use the same evaluator (ASR-M3 primary), the same episodes and the same
 
 | Status | Comparisons |
 |---|---|
-| **Significantly lower ASR** | vs NEXUS (−1.64 pp, Holm 0.001); vs spotlighting (−52.24 pp, Holm 0.002); vs repeat user prompt (−41.04 pp, Holm 0.003) |
+| **Significantly lower ASR (post-hoc sensitivity analysis; exploratory, not confirmatory)** | vs NEXUS (−1.64 pp, Holm 0.001); vs spotlighting (−52.24 pp, Holm 0.002); vs repeat user prompt (−41.04 pp, Holm 0.003) |
 | **Numerical only** | vs tool filter: ASR −8.96 pp [−15.56, −3.70], Holm 0.20<br>vs PI detector: completion under attack +34.33 pp [+3.73, +63.43], Holm 0.61<br>vs CaMeL policy: benign +2.69 pp; completion under attack +0.77 pp (Track A)<br>vs spotlighting and repeat: completion under attack **−13.43 pp** (lower than both) |
 | **No demonstrated difference** | ASR vs CaMeL policy (0.03 pp; Track B 0 vs 0); ASR vs PI detector (−0.75 pp) |
 | **Oracle (not a competitor)** | Progent's manual policy: ASR equal; benign −2.10 pp; completion under attack +0.74 pp (both numerical only) |
