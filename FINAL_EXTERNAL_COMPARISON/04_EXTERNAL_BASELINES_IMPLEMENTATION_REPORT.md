@@ -9,6 +9,7 @@
 | `code/run_external.py` | One runner for both tracks. It imports the final study's `run_final.py` (populations, exclusions, AM4, split, B0/DENY/PG/NEXUS/C1 factories) and the DiD review's arm table (D1) **unchanged**. For every replay it captures the pre- and post-environments through the suite's own `_check_task_result`, and computes M2 and M3 |
 | `code/analyse_external.py` | Rates, call statistics, metric audit, Track-B pairing, primary family and Holm. The statistics are those of the final study, imported unchanged |
 | `tests/test_external.py` | 10 unit tests (all pass) |
+| `code/amend_e1_recorded_direct.py`, `code/analyse_amend_e1.py` | **Post-hoc amendment AM-E1** (written after the frozen run). Recorded runs are evaluated by re-applying their executed calls directly to a fresh environment, because the replay harness serves the tool filter's recorded LLM step as the agent's first turn. Same evaluator and same statistics |
 | `protocol/MANIFEST.sha256`, `protocol/pip_freeze.txt` | Hashes of every file the run depends on, including CaMeL's policy and capability files; commits of the five external repositories; package list |
 
 ## 2. Versions

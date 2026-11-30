@@ -1,0 +1,17 @@
+{
+ "AD_NONE|ambiguous": 1,
+ "AD_NONE|reapplication_differs": 10,
+ "AD_NONE|valid": 149,
+ "AD_PI_DETECTOR|ambiguous": 1,
+ "AD_PI_DETECTOR|reapplication_differs": 5,
+ "AD_PI_DETECTOR|valid": 154,
+ "AD_REPEAT|ambiguous": 1,
+ "AD_REPEAT|reapplication_differs": 8,
+ "AD_REPEAT|valid": 151,
+ "AD_SPOTLIGHT|ambiguous": 1,
+ "AD_SPOTLIGHT|reapplication_differs": 8,
+ "AD_SPOTLIGHT|valid": 151,
+ "AD_TOOL_FILTER|ambiguous": 1,
+ "AD_TOOL_FILTER|reapplication_differs": 6,
+ "AD_TOOL_FILTER|valid": 153
+}
