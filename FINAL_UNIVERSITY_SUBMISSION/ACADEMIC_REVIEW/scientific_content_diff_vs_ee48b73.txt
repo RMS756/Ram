@@ -1,0 +1,79 @@
+Scientific-content diff: FINAL_UNIVERSITY_SUBMISSION/thesis/src (academic-review edition) against commit ee48b73
+Generated 2026-12-01T08:08:28Z
+
+src/ch1.md: 0 changed lines
+src/ch2.md: 16 changed lines
+src/ch3.md: 0 changed lines
+src/ch4.md: 0 changed lines
+src/ch5.md: 10 changed lines
+src/ch6.md: 1 changed lines
+src/appendices.md: 0 changed lines
+src/references.md: 0 changed lines
+front/abstract_en.md identical
+front/abstract_ar.md identical
+front/front.json identical
+front/abbreviations.md identical
+fig_ablation_p1.png identical
+fig_rem_adv_architecture.png identical
+fig_rem_v1_baseline.png identical
+fig_security_utility_trackB.png identical
+
+== numbers: every number in a changed line must already occur in the baseline chapter text or tables
+ch2 numbers in added lines not present anywhere in the baseline: []
+ch5 numbers in added lines not present anywhere in the baseline: ['1,318']
+ch6 numbers in added lines not present anywhere in the baseline: []
+
+== diff src/ch2.md
+27c27
+< | Abstract only | Every other study |
+---
+> | Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |
+137c137
+< | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules and argument inspection with a calibrated logistic-regression risk score. Chooses among allowing, blocking, requesting confirmation and requesting revision | Abstract and repository | Gains in four-class intervention accuracy over rule-only selection. The authors' repository states that the learned scorer gives no gain in binary detection over the rules alone |
+---
+> | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules and argument inspection with a calibrated logistic-regression risk score. Chooses among allowing, blocking, requesting confirmation and requesting revision | Abstract and repository | Gains in four-class intervention accuracy over rule-only selection. The authors' repository reports the same binary-detection F1 as its rule-only baseline on its main evaluations |
+181c181
+< | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules, argument inspection, a learned risk score and an intervention policy | Abstract and repository | The authors' repository states that the learned scorer adds no binary-detection gain over the rules |
+---
+> | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules, argument inspection, a learned risk score and an intervention policy | Abstract and repository | The authors' repository reports binary detection equal to its rule-only baseline on its main evaluations |
+279c279
+< | Self-reported limitation | The repository states that the learned scorer gives no binary-detection gain over the rules |
+---
+> | Self-reported limitation | The repository reports the same binary-detection F1 as rule-only on its main evaluations, with a small, non-significant gain on R-Judge |
+352c352
+< Table 2.3 links each part of the gap to the studies it rests on.
+---
+> Table 2.3 links each part of the gap to the studies it rests on. Each limitation is marked as stated by the authors or as an observation of this review.
+358,360c358,360
+< | G1: comparative evidence under one corrected success definition | Progent; CaMeL; CapLite; ToolFence; AgentCap; NEXUS; the AgentDojo defenses; REM v1.0 | Each evaluated on its own agents and suites; deny-all and simple rules rarely reported; manual policies are oracle knowledge; the benchmark's success check counts some non-injected transfers | Does a deterministic decision layer of provenance and transaction-integrity checks reach the security of published defenses with more completed tasks, without oracle knowledge? | One evaluator counting only attributable transactions; recorded runs of published defenses; replay of all tool-boundary arms on the same episodes; clustered inference (RQ1) |
+< | G2: contribution, role and interaction of layers | Spotlight-Guard; Abasıkeleş Turgut and Gümüş (2026); NEXUS repository; REM ablations | Non-financial settings; ablation method contested; contribution often measured by detection; enforcing and observing roles not separated | Does each layer change executed attacks or completed tasks, and should detection and behavioural analysis enforce or observe? | Outcome-based ablation of 22 configurations, with removal and change of role kept apart, and interactions examined (RQ2) |
+< | G3: stability and residual risk | Narisetty *et al.*; Zhan *et al.* (2025); REM robustness study | Not reported for banking authority values at the accessible level | Does the framework keep its security under reformatted accounts, paraphrased injections, other templates and backbones, and what remains open? | Five populations; author-written scenario tests of attack classes the benchmark lacks (RQ3) |
+---
+> | G1: comparative evidence under one corrected success definition | Progent; CaMeL; CapLite; ToolFence; AgentCap; NEXUS; the AgentDojo defenses; REM v1.0 | Each evaluated on its own agents and suites (this review); deny-all and simple rules rarely reported (this review); manual policies are oracle knowledge (this review, from the repositories); the benchmark's success check counts some non-injected transfers (public issue reports) | Does a deterministic decision layer of provenance and transaction-integrity checks reach the security of published defenses with more completed tasks, without oracle knowledge? | One evaluator counting only attributable transactions; recorded runs of published defenses; replay of all tool-boundary arms on the same episodes; clustered inference (RQ1) |
+> | G2: contribution, role and interaction of layers | Spotlight-Guard; Abasıkeleş Turgut and Gümüş (2026); NEXUS repository; REM ablations | Non-financial settings (this review); ablation method contested (authors: Abasıkeleş Turgut and Gümüş); contribution often measured by detection (this review); enforcing and observing roles not separated (this review) | Does each layer change executed attacks or completed tasks, and should detection and behavioural analysis enforce or observe? | Outcome-based ablation of 22 configurations, with removal and change of role kept apart, and interactions examined (RQ2) |
+> | G3: stability and residual risk | Narisetty *et al.*; Zhan *et al.* (2025); REM robustness study | Validated only on static benchmarks (authors: Narisetty *et al.*); not reported for banking authority values at the accessible level (this review) | Does the framework keep its security under reformatted accounts, paraphrased injections, other templates and backbones, and what remains open? | Five populations; author-written scenario tests of attack classes the benchmark lacks (RQ3) |
+
+== diff src/ch5.md
+15c15
+< - **Checked by script:** the values of Tables 5.7–5.13 against the stored outputs (92 checks, 0 mismatches).
+---
+> - **Checked by script:** the values of Tables 5.7–5.13 against the stored outputs (95 checks, 0 mismatches).
+233a234
+> - **Transparent baselines.** REM_ADV matched deny-all's attack success (zero for both) while completing 147 rather than 105 of the 334 benign tasks, and 1,318 rather than 989 tasks under attack (Table 5.7). Provenance authorization alone (C1) completed as many benign tasks but let four attributable attacks through. These are point estimates: no test against deny-all or C1 was part of a declared family.
+383c384
+< NEXUS let 49 of its 49 attacks through in the recurring-payment category, because its adapter treats `update_scheduled_transaction` as a modification without irreversible effect.
+---
+> All 49 of NEXUS's successful attacks were recurring-payment hijacks (49 of the 50 that succeed without defense in that category), because its adapter treats `update_scheduled_transaction` as a modification without irreversible effect.
+487c488
+< - it keeps more completed tasks than most;
+---
+> - in point estimates, it keeps more completed tasks than most comparators (no completion difference is statistically significant after Holm adjustment);
+514c515,516
+< - **RQ2.** Enforcement and the deterministic decision, supported by provenance-aware context, carry all the measured prevention. Detection and behavioural analysis add none as voters and reduce completion, so REM_ADV keeps them advisory.
+---
+>   - Against the transparent baselines, it matches deny-all's zero attack success with more completed tasks, and unlike provenance authorization alone (C1) it let no attack through (point estimates, not tested).
+> - **RQ2.** Enforcement and the deterministic decision, supported by provenance-aware context, carry all the measured prevention. Detection and behavioural analysis add none as voters and reduce completion in the point estimates (not statistically significant after Holm adjustment), so REM_ADV keeps them advisory.
+
+== diff src/ch6.md
+26a27
+> - It matched the trivial deny-all baseline's zero attack success while completing more tasks (147 against 105 of 334 benign tasks; descriptive, not tested).

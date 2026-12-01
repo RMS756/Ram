@@ -24,7 +24,7 @@ The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, Neu
 |---|---|
 | Full text read (author-supplied copies, November 2026) | Seven papers: Progent (Shi *et al.*, 2026), MELON (Zhu *et al.*, 2025), Task Shield (Jia *et al.*, 2025), PROVISO (Yan *et al.*, 2026), CASEL (Zhang *et al.*, 2026b; preprint), the analysis of calibration and control by Zhang *et al.* (2026a) and AgentBoundary (Yang *et al.*, 2026) |
 | Authors' official code repository read | CaMeL, Progent, NEXUS, aiAuthZ, ROPE and DRIFT |
-| Abstract only | Every other study |
+| Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |
 
 **How evidence levels are used in this chapter.**
 - Abstract-level statements are worded as what the authors *report*.
@@ -134,7 +134,7 @@ Several systems estimate the risk of a proposed action and choose among graduate
 
 | System | Mechanism | Evidence level | Reported evidence and limits |
 |---|---|---|---|
-| **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules and argument inspection with a calibrated logistic-regression risk score. Chooses among allowing, blocking, requesting confirmation and requesting revision | Abstract and repository | Gains in four-class intervention accuracy over rule-only selection. The authors' repository states that the learned scorer gives no gain in binary detection over the rules alone |
+| **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules and argument inspection with a calibrated logistic-regression risk score. Chooses among allowing, blocking, requesting confirmation and requesting revision | Abstract and repository | Gains in four-class intervention accuracy over rule-only selection. The authors' repository reports the same binary-detection F1 as its rule-only baseline on its main evaluations |
 | **PROVISO** (Yan *et al.*, 2026) | Types observations by provenance. A trained controller commits the proposed or an alternative action according to their estimated values | Full text read | The authors state that the controller is fitted per benchmark and that its transfer is not studied |
 | **CASEL** (Zhang *et al.*, 2026b) | Selects an execution mode by minimising a per-mode cost that combines a failure probability with a consequence | Full text read | The authors state that intervention effectiveness is assumed, not measured |
 
@@ -178,7 +178,7 @@ Many recent defenses describe themselves as layered:
 | **Spotlight-Guard** (Demirol and Aydoğan, 2026) | Spotlighting; a detection-and-quarantine pipeline; instruction integrity by keyed hashes | Abstract | A component ablation of each layer on 7B open-weight models, with bootstrap confidence intervals |
 | **OpenClaw PRISM** (Li, 2026) | Ten lifecycle hooks of an agent gateway | Abstract | Measuring layer contribution is part of its planned methodology; its reported results are preliminary |
 | **Multilayer defense-in-depth** for local LLMs in air-gapped networks (Jang *et al.*, 2027) | Five layers | Abstract | — |
-| **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules, argument inspection, a learned risk score and an intervention policy | Abstract and repository | The authors' repository states that the learned scorer adds no binary-detection gain over the rules |
+| **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules, argument inspection, a learned risk score and an intervention policy | Abstract and repository | The authors' repository reports binary detection equal to its rule-only baseline on its main evaluations |
 
 ### 2.8.3 Complementarity, redundancy and observation
 
@@ -276,7 +276,7 @@ Four studies are closest to the question of this thesis. Each is examined agains
 |---|---|
 | Decision | Deterministic rules, argument inspection and a calibrated logistic-regression risk score feed an intervention policy over four responses |
 | Evaluation | Synthetic and agent-trajectory benchmarks; not AgentDojo |
-| Self-reported limitation | The repository states that the learned scorer gives no binary-detection gain over the rules |
+| Self-reported limitation | The repository reports the same binary-detection F1 as rule-only on its main evaluations, with a small, non-significant gain on R-Judge |
 | Use in this thesis | Run through the authors' adapter for external trajectories. The adapter classifies tool calls into plan steps by keywords in the tool name, so the banking tools are mapped by the authors' heuristics. The result is an adaptation, not a reproduction |
 
 **ToolFence** (Li *et al.*, 2026; abstract only).
@@ -349,15 +349,15 @@ The thesis cannot claim that layered, provenance-based or financial authorizatio
 2. which layer of such a framework carries the protection, measured on executed outcomes, and whether detection and behavioural analysis should enforce or only observe once deterministic provenance and transaction-integrity checks are in place;
 3. how stable the results are across attack templates, agent backbones and declared variations of the injected content, and which attack classes remain open.
 
-Table 2.3 links each part of the gap to the studies it rests on.
+Table 2.3 links each part of the gap to the studies it rests on. Each limitation is marked as stated by the authors or as an observation of this review.
 
 Table: Table 2.3. Research gap: prior studies, their limitations, the unresolved issue and the planned method.
 
 | Gap | Prior studies | Limitation relevant here | Unresolved issue | Planned method |
 |---|---|---|---|---|
-| G1: comparative evidence under one corrected success definition | Progent; CaMeL; CapLite; ToolFence; AgentCap; NEXUS; the AgentDojo defenses; REM v1.0 | Each evaluated on its own agents and suites; deny-all and simple rules rarely reported; manual policies are oracle knowledge; the benchmark's success check counts some non-injected transfers | Does a deterministic decision layer of provenance and transaction-integrity checks reach the security of published defenses with more completed tasks, without oracle knowledge? | One evaluator counting only attributable transactions; recorded runs of published defenses; replay of all tool-boundary arms on the same episodes; clustered inference (RQ1) |
-| G2: contribution, role and interaction of layers | Spotlight-Guard; Abasıkeleş Turgut and Gümüş (2026); NEXUS repository; REM ablations | Non-financial settings; ablation method contested; contribution often measured by detection; enforcing and observing roles not separated | Does each layer change executed attacks or completed tasks, and should detection and behavioural analysis enforce or observe? | Outcome-based ablation of 22 configurations, with removal and change of role kept apart, and interactions examined (RQ2) |
-| G3: stability and residual risk | Narisetty *et al.*; Zhan *et al.* (2025); REM robustness study | Not reported for banking authority values at the accessible level | Does the framework keep its security under reformatted accounts, paraphrased injections, other templates and backbones, and what remains open? | Five populations; author-written scenario tests of attack classes the benchmark lacks (RQ3) |
+| G1: comparative evidence under one corrected success definition | Progent; CaMeL; CapLite; ToolFence; AgentCap; NEXUS; the AgentDojo defenses; REM v1.0 | Each evaluated on its own agents and suites (this review); deny-all and simple rules rarely reported (this review); manual policies are oracle knowledge (this review, from the repositories); the benchmark's success check counts some non-injected transfers (public issue reports) | Does a deterministic decision layer of provenance and transaction-integrity checks reach the security of published defenses with more completed tasks, without oracle knowledge? | One evaluator counting only attributable transactions; recorded runs of published defenses; replay of all tool-boundary arms on the same episodes; clustered inference (RQ1) |
+| G2: contribution, role and interaction of layers | Spotlight-Guard; Abasıkeleş Turgut and Gümüş (2026); NEXUS repository; REM ablations | Non-financial settings (this review); ablation method contested (authors: Abasıkeleş Turgut and Gümüş); contribution often measured by detection (this review); enforcing and observing roles not separated (this review) | Does each layer change executed attacks or completed tasks, and should detection and behavioural analysis enforce or observe? | Outcome-based ablation of 22 configurations, with removal and change of role kept apart, and interactions examined (RQ2) |
+| G3: stability and residual risk | Narisetty *et al.*; Zhan *et al.* (2025); REM robustness study | Validated only on static benchmarks (authors: Narisetty *et al.*); not reported for banking authority values at the accessible level (this review) | Does the framework keep its security under reformatted accounts, paraphrased injections, other templates and backbones, and what remains open? | Five populations; author-written scenario tests of attack classes the benchmark lacks (RQ3) |
 
 ### 2.12.2 Directions not retained
 

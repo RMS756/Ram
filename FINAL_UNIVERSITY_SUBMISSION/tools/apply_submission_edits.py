@@ -185,6 +185,77 @@ edit(B, "    try:                                             # pandoc adds \"So
      "    try:                                             # pandoc adds \"Source Code\" only at conversion time\n",
      "Tables: rows may not break across pages, tables of up to 18 rows are kept on one page, and captions are kept with their table or figure (the last row of Table 5.9 was split between pages 71 and 72)")
 
+# ---------------------------------------------------------------------------------------------------------
+# 5. Academic-review edits (1 December 2026; FINAL_UNIVERSITY_SUBMISSION/ACADEMIC_REVIEW). Wording only:
+#    no number, result, research question or design element changes. IDs A1-A7 as in the review documents.
+AR = "Academic review "
+edit("src/ch5.md",
+     "- REM_ADV is not dominated by any non-oracle comparator; this was the stage-3 selection condition, met for D1.\n",
+     "- REM_ADV is not dominated by any non-oracle comparator; this was the stage-3 selection condition, met for D1.\n"
+     "- **Transparent baselines.** REM_ADV matched deny-all's attack success (zero for both) while completing 147 rather than 105 of the 334 benign tasks, "
+     "and 1,318 rather than 989 tasks under attack (Table 5.7). Provenance authorization alone (C1) completed as many benign tasks but let four attributable "
+     "attacks through. These are point estimates: no test against deny-all or C1 was part of a declared family.\n",
+     AR + "A1: RQ1 names transparent baselines; the answer now states the comparison already reported in Table 5.7 (descriptive)")
+edit("src/ch5.md",
+     "  - It completes more tasks in its point estimates than most comparators, but fewer than the prompt-level defenses and, in Track B benign completion, fewer than the tool filter.\n",
+     "  - It completes more tasks in its point estimates than most comparators, but fewer than the prompt-level defenses and, in Track B benign completion, fewer than the tool filter.\n"
+     "  - Against the transparent baselines, it matches deny-all's zero attack success with more completed tasks, and unlike provenance authorization alone (C1) it let no attack through (point estimates, not tested).\n",
+     AR + "A1 (summary of the answers)")
+edit("src/ch6.md",
+     "- It was not dominated by any defense that does not use knowledge of the benchmark's tasks.\n",
+     "- It was not dominated by any defense that does not use knowledge of the benchmark's tasks.\n"
+     "- It matched the trivial deny-all baseline's zero attack success while completing more tasks (147 against 105 of 334 benign tasks; descriptive, not tested).\n",
+     AR + "A1 (conclusion)")
+edit("src/ch5.md",
+     "Detection and behavioural analysis add none as voters and reduce completion, so REM_ADV keeps them advisory.",
+     "Detection and behavioural analysis add none as voters and reduce completion in the point estimates (not statistically significant after Holm adjustment), so REM_ADV keeps them advisory.",
+     AR + "A2: qualifier aligned with Section 5.6.5 and Section 6.2")
+edit("src/ch5.md",
+     "NEXUS let 49 of its 49 attacks through in the recurring-payment category, because",
+     "All 49 of NEXUS's successful attacks were recurring-payment hijacks (49 of the 50 that succeed without defense in that category), because",
+     AR + "A3: ambiguous wording; counts from REM_V2_FULL_FRAMEWORK/results/tables/by_category_P1.md")
+edit("src/ch5.md",
+     "- it keeps more completed tasks than most;\n",
+     "- in point estimates, it keeps more completed tasks than most comparators (no completion difference is statistically significant after Holm adjustment);\n",
+     AR + "A4: qualifier as in Section 5.5.3")
+edit("src/ch2.md",
+     "The authors' repository states that the learned scorer gives no gain in binary detection over the rules alone |",
+     "The authors' repository reports the same binary-detection F1 as its rule-only baseline on its main evaluations |",
+     AR + "A5: precise form of the NEXUS repository statement (REBUTTAL.md l. 256; README.md l. 34; R-Judge +0.013 F1, p = 0.077)")
+edit("src/ch2.md",
+     "The authors' repository states that the learned scorer adds no binary-detection gain over the rules |",
+     "The authors' repository reports binary detection equal to its rule-only baseline on its main evaluations |",
+     AR + "A5")
+edit("src/ch2.md",
+     "| Self-reported limitation | The repository states that the learned scorer gives no binary-detection gain over the rules |",
+     "| Self-reported limitation | The repository reports the same binary-detection F1 as rule-only on its main evaluations, with a small, non-significant gain on R-Judge |",
+     AR + "A5")
+edit("src/ch2.md",
+     "Table 2.3 links each part of the gap to the studies it rests on.",
+     "Table 2.3 links each part of the gap to the studies it rests on. Each limitation is marked as stated by the authors or as an observation of this review.",
+     AR + "A6: separate authors' stated limitations from this review's observations")
+edit("src/ch2.md",
+     "| Each evaluated on its own agents and suites; deny-all and simple rules rarely reported; manual policies are oracle knowledge; the benchmark's success check counts some non-injected transfers |",
+     "| Each evaluated on its own agents and suites (this review); deny-all and simple rules rarely reported (this review); manual policies are oracle knowledge (this review, from the repositories); the benchmark's success check counts some non-injected transfers (public issue reports) |",
+     AR + "A6")
+edit("src/ch2.md",
+     "| Non-financial settings; ablation method contested; contribution often measured by detection; enforcing and observing roles not separated |",
+     "| Non-financial settings (this review); ablation method contested (authors: Abasıkeleş Turgut and Gümüş); contribution often measured by detection (this review); enforcing and observing roles not separated (this review) |",
+     AR + "A6")
+edit("src/ch2.md",
+     "| Not reported for banking authority values at the accessible level |",
+     "| Validated only on static benchmarks (authors: Narisetty *et al.*); not reported for banking authority values at the accessible level (this review) |",
+     AR + "A6")
+edit("src/ch5.md",
+     "(92 checks, 0 mismatches)",
+     "(95 checks, 0 mismatches)",
+     AR + "A7: count of the current check script (validation_logs/check_thesis_numbers_final.out.txt)")
+
+edit("src/ch2.md",
+     "| Abstract only | Every other study |",
+     "| Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |",
+     AR + "A8: the reference database records four background works at bibliographic level only (Greshake 2023, Yao 2023, Zhan 2024, Chen 2025)")
+
 # write
 for relpath, text in STAGE.items():
     d = os.path.join(DST_TH, relpath)

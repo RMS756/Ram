@@ -86,25 +86,25 @@
   },
   {
    "file": "src/ch5.md",
-   "line": 499,
+   "line": 500,
    "pattern": "independent(ly)? confirm",
    "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
   },
   {
    "file": "src/ch5.md",
-   "line": 499,
+   "line": 500,
    "pattern": "confirmatory",
    "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
   },
   {
    "file": "src/ch6.md",
-   "line": 60,
+   "line": 61,
    "pattern": "independent(ly)? confirm",
    "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
   },
   {
    "file": "src/ch6.md",
-   "line": 60,
+   "line": 61,
    "pattern": "confirmatory",
    "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
   },

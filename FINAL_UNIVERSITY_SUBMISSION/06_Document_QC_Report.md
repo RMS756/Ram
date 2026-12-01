@@ -1,7 +1,7 @@
 # Document Quality-Control Report
 
 **Date:** 1 December 2026.
-**Files:** `thesis/REM_Thesis_Submission_2026.docx` and `thesis/REM_Thesis_Submission_2026.pdf` (preview), 135 pages.
+**Files:** `thesis/REM_Thesis_Submission_2026.docx` and `thesis/REM_Thesis_Submission_2026.pdf` (preview), 136 pages after the academic-review edits.
 **Rebuild and check:** `tools/rebuild_and_check.sh`, run from the repository root.
 
 ## 1. Defects found and fixed in this round
@@ -21,19 +21,19 @@
 
 | Check | Result |
 |---|---|
-| Page count | 135 in total; 120 excluding appendices (limit 250) |
+| Page count | 136 in total; 121 excluding appendices (limit 250) |
 | Blank pages | 0 |
 | Pages with little text | iv (acknowledgement placeholder), xi (5-row list), 36 (full-page figure), 75 (end of §5.5 before a table kept whole) |
 | TOC, List of Tables, List of Figures, List of Appendices | 131 entries, 0 wrong pages; every list row prints the page in the page map |
 | Numbers broken inside table cells | 579 checked, 0 broken |
 | Tables too wide for their columns | none (`build_log.txt`) |
 | Rows split across pages | none: all 747 table rows carry "cantSplit" |
-| Running heads / page numbers | Top centre; Roman ii–xiii; Arabic 1–122; cover and six chapter openers unnumbered |
+| Running heads / page numbers | Top centre; Roman ii–xiii; Arabic 1–123; cover and six chapter openers unnumbered |
 | Cross-references | 0 unresolved |
 | Right-to-left | Arabic abstract: `bidi`/`rtl` set; correct order in the rendering |
 | Fonts declared in the DOCX | Times New Roman; Simplified Arabic for the Arabic abstract |
 | Fonts embedded in the PDF | **Liberation Serif and DejaVu Sans: non-compliant** (`05_PDF_Font_Verification.md`) |
-| Visual inspection | All 135 pages, as contact sheets, plus close-ups of the cover, both abstracts, Tables 5.8–5.9 and Figures 3.1, 5.1 and 5.2 |
+| Visual inspection | All 135 pages of the submission build (changed pages of the 136-page academic-review build re-inspected), as contact sheets, plus close-ups of the cover, both abstracts, Tables 5.8–5.9 and Figures 3.1, 5.1 and 5.2 |
 
 ## 3. Integrity lock
 

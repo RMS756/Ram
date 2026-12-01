@@ -15,6 +15,8 @@ Mandatory criteria still failing:
 
 Everything that could be completed with the available files and tools has been completed and checked.
 
+**Academic review (1 December 2026).** See `ACADEMIC_REVIEW/`: research gap matrix, RQ traceability, claim audit, REM_ADV consistency audit, defense preparation and the final academic review report. Wording edits A1–A8 were applied and the DOCX was rebuilt: 136 pages, 121 excluding appendices. No result, RQ or design element changed.
+
 ## Contents
 
 | # | Deliverable | Path |
@@ -39,7 +41,7 @@ Everything that could be completed with the available files and tools has been c
 
 | Item | Result |
 |---|---|
-| Pages | **135** in total; **120 excluding appendices** (limit 250) |
+| Pages | **136** in total; **121 excluding appendices** (limit 250) |
 | Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
 | Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
 | References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |

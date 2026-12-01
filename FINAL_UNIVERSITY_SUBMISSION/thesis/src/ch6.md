@@ -24,6 +24,7 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 - Its differences from CaMeL's policy layer, the PI detector and the tool filter were not statistically significant after Holm adjustment; against the tool filter the difference was numerical only (−8.96 points).
 - In completed tasks it was numerically ahead of most comparators and behind the prompt-level defenses and, in Track B benign completion, behind the tool filter.
 - It was not dominated by any defense that does not use knowledge of the benchmark's tasks.
+- It matched the trivial deny-all baseline's zero attack success while completing more tasks (147 against 105 of 334 benign tasks; descriptive, not tested).
 
 **RQ2: layers.**
 - Enforcement and the deterministic decision, supported by provenance-aware context, carried all the measured prevention.
