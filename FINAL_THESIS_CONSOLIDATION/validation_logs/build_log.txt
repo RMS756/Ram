@@ -1,0 +1,9 @@
+FINAL_THESIS_CONSOLIDATION/thesis/tools/build_thesis.py:114: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
+  setfont(st[n], 12, bold=True, italic=False)
+FINAL_THESIS_CONSOLIDATION/thesis/tools/build_thesis.py:115: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
+  pf = st[n].paragraph_format
+pass 1 {'pdf_pages': 133, 'preliminary_pages': 15, 'chapter1_pdf_index': 16, 'pages_excluding_appendices': 119, 'pages_including_appendices': 133, 'appendix_pages': 14, 'references_start_label': '95'}
+pass 2 {'pdf_pages': 133, 'preliminary_pages': 15, 'chapter1_pdf_index': 16, 'pages_excluding_appendices': 119, 'pages_including_appendices': 133, 'appendix_pages': 14, 'references_start_label': '95'}
+unlocated entries: []
+tables set in a smaller font: {'Study Level Arg. prov. Det. enf. Learned risk Live model Oracle policy Banking Layer abl.': 9.0, 'Configuration Layers on the enforcement path Attack success Benign completion Completed under attack Legitimate calls withheld (FPR) Attack-labelled payments': 10.0}
+tables whose unbreakable words cannot all fit: []

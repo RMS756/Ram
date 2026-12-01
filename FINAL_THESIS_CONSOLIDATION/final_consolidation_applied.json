@@ -1,0 +1,418 @@
+[
+ {
+  "category": "H-front-matter",
+  "file": "front/abstract_en.md",
+  "section": "whole file",
+  "original": "Large language model agents can perform banking operations, such as payments and account changes, by calling tools on a customer's behalf. Indirect prompt injection lets an attacker hide instructions in content the agent reads, such as a transaction subject or a document, to steer those calls. This thesis designs, implements and evaluates Runtime Evaluation and Mitigation (REM), a five-layer framework between an agent's proposed tool call and its execution.\n\nThe research began from REM v1.0, whose learned, calibrated decision engine protected the agent in replay only by completing no more benign tasks than a defense that withholds every state-changing call. Over four stages, each under a protocol committed before its scored run, it was replaced by D1, a deterministic algorithm that applies selected checks to state-changing financial tool calls. Its provenance check requires the call's identity arguments to come from a source that a declared trust policy treats as authoritative. Its transaction-integrity rules check amounts, currency, conflicting sources and repeated use of a payee named in the request. Provenance is treated as evidence, not proof, of authorization, and D1 does not establish that the executed transaction is semantically equivalent to the one the user intended.\n\nAll five layers were implemented, integrated with the AgentDojo banking environment and ablated. In the final configuration, REM_ADV (the Advisory Configuration), D1 issues the verdict from evidence supplied by the context layer, the mitigation layer enforces it before execution, and threat detection and behavioural analysis only record advisory signals.\n\nThe evaluation used 11,731 recorded episodes in five populations and recorded runs of four shipped defenses, counting only injection-attributable transactions after correcting a known defect in the benchmark's success check. In offline replay, no attributable attack succeeded against REM_ADV in any population. In a post-hoc sensitivity analysis, its attack success was significantly lower than that of NEXUS, spotlighting and repeat-user-prompt; differences from CaMeL's policy layer, the prompt-injection detector and the tool filter were non-significant after Holm adjustment. It completed 44.0% of benign tasks, against 52.4% without defense.\n\nAllowed to vote, detection and behavioural analysis prevented no further attack and reduced benign completion to 31.1%. In one task they weakened D1's single-use rule. Operation substitution, duplicate payments to known payees and exfiltration to legitimate payees remain open.\n\nBecause all recordings had been examined in earlier stages, the findings are development-data evidence from static replay, not independent confirmation; they establish neither robustness to adaptive attackers nor deployment readiness.\n",
+  "revised": "Large language model agents can make payments and change account settings by calling tools on a customer's behalf. Indirect prompt injection lets an attacker hide instructions in content the agent reads to steer those calls. Payments are hard to reverse, so protection cannot rely on the model. This thesis designs, implements and evaluates Runtime Evaluation and Mitigation (REM), a five-layer framework between an agent's proposed tool call and its execution. It asks how REM compares with published defenses, what each layer contributes, and whether the results hold across attack variants.\n\nThe research began from REM v1.0, whose learned decision engine protected the agent in replay only by completing no more benign tasks than withholding every state-changing call. Over four stages, each under a protocol committed before its scored run, it was replaced by D1, a deterministic algorithm. D1 checks that identity arguments come from sources a declared trust policy treats as authoritative; its transaction-integrity rules check amounts, currency, conflicting sources and repeated use of a payee named in the request. Provenance is evidence, not proof, of authorization, and D1 does not establish that the executed transaction is the one the user intended. In the adopted configuration, REM_ADV (the Advisory Configuration), D1 decides from context-layer evidence, the mitigation layer enforces the verdict before execution, and threat detection and behavioural analysis only record advisory signals.\n\nThe evaluation replayed 11,731 AgentDojo banking episodes in five populations, re-scored four shipped defenses' recorded runs, ablated every layer and ran integration tests, counting only injection-attributable transactions after correcting the benchmark's known success-check defect.\n\nIn offline replay, no attributable attack succeeded against REM_ADV in any population. In a post-hoc sensitivity analysis, its attack success was significantly lower than that of NEXUS, spotlighting and repeat-user-prompt; differences from CaMeL's policy layer, the prompt-injection detector and the tool filter were non-significant after Holm adjustment. It completed 44.0% of benign tasks, against 52.4% without defense. Allowed to vote, detection and behavioural analysis prevented no further attack and lowered benign completion to 31.1%. Operation substitution, duplicate payments to known payees and exfiltration to legitimate payees remain open.\n\nThe protection came from deterministic checks enforced outside the model. The thesis recommends enforcing such checks before execution, keeping detection signals advisory unless they prevent additional attacks, and evaluating with live agents and adaptive attackers. These are development-data findings from static replay, not independent confirmation; they establish neither robustness to adaptive attackers nor deployment readiness.\n",
+  "reason": "Guide, sections 1.1 and 3.11: the abstract must state the aim and significance, the questions, the methodology, the results, the conclusions and the recommendations, within 400 words. RQs and recommendations added; all earlier claims and caveats kept; numbers unchanged."
+ },
+ {
+  "category": "H-front-matter",
+  "file": "front/abstract_ar.md",
+  "section": "whole file",
+  "original": "**التقييم والتخفيف أثناء التشغيل (REM): إطار أمني لوكلاء الذكاء الاصطناعي الماليين**\n\n**إعداد:** [اسم الطالب كما هو مسجل رسمياً في الجامعة]\n\n**المشرف:** [اسم المشرف] — **المشرف المشارك:** [اسم المشرف المشارك، إن وجد]\n\nأصبحت وكلاء النماذج اللغوية الكبيرة قادرة على تنفيذ عمليات مصرفية نيابة عن العميل عبر استدعاء الأدوات، مثل التحويلات والأوامر الدائمة وتغيير كلمة المرور وتحديث البيانات الشخصية. ويتيح حقن الأوامر غير المباشر للمهاجم أن يخفي تعليمات في محتوى يقرؤه الوكيل، كعنوان معاملة أو مستند، فيوجّه تلك الاستدعاءات. تصمّم هذه الرسالة إطار التقييم والتخفيف أثناء التشغيل (REM) وتنفّذه وتقيّمه، وهو إطار أمني من خمس طبقات يعمل بين استدعاء الأداة الذي يقترحه الوكيل وتنفيذه.\n\nانطلق البحث من الإطار REM v1.0، الذي لم يحمِ محرك قراره المتعلَّم المعايَر الوكيلَ في إعادة التشغيل إلا بإكمال مهام سليمة لا تزيد على ما يكمله دفاع يمنع كل استدعاء مغيّر للحالة. وعلى أربع مراحل، قُيِّمت كلٌّ منها وفق بروتوكول ثُبّت قبل حساب نتائجها، استُبدلت به الخوارزميةُ الحتمية D1، التي تطبّق فحوصاً محددة على الاستدعاءات المالية المغيّرة للحالة. فهي تتحقق من أن الوسائط المحدِّدة للهوية في الاستدعاء صادرة عن مصدر تعدّه سياسة ثقة مُعلَنة مصدراً معتمداً، وتفحص قواعد سلامة المعاملة المبالغَ والعملةَ وتعارضَ المصادر وتكرارَ استخدام مستفيد ذُكر في الطلب. ويُعامَل المصدر دليلاً على التفويض لا إثباتاً له، ولا تُثبت D1 أن المعاملة المنفَّذة مكافئة دلالياً لما قصده المستخدم.\n\nنُفّذت الطبقات الخمس كاملة، ودُمجت في بيئة AgentDojo المصرفية، وأُجري لها تحليل إزالة. وفي التهيئة النهائية REM_ADV (التهيئة الاستشارية) تُصدر D1 القرار استناداً إلى أدلة طبقة السياق، وتطبّقه طبقة التخفيف قبل التنفيذ، وتكتفي طبقتا كشف التهديد والتحليل السلوكي بتسجيل إشارات استشارية.\n\nاستخدم التقييم 11,731 حلقة مسجلة في خمس مجموعات، والتشغيلات المسجلة لأربعة دفاعات مرفقة بالمعيار من إعداد مؤلفيه، ولم يحتسب إلا المعاملات المنسوبة إلى الحقن بعد تصحيح خلل معروف في فحص النجاح. وفي إعادة التشغيل غير المتصلة لم ينجح أي هجوم منسوب إلى الحقن على REM_ADV في أي مجموعة. وفي تحليل حساسية لاحق كان معدل نجاح الهجمات عليها أقل بدلالة إحصائية منه على NEXUS والتمييز البصري للمحتوى وتكرار طلب المستخدم، ولم تكن الفروق بينها وبين طبقة السياسات في CaMeL وكاشف حقن الأوامر ومرشّح الأدوات دالة إحصائياً بعد تصحيح Holm. وأكملت 44.0% من المهام السليمة مقابل 52.4% دون دفاع.\n\nوعندما سُمح لطبقتي الكشف والتحليل السلوكي بالتصويت لم تمنعا أي هجوم إضافي، وخفّضتا إنجاز المهام السليمة إلى 31.1%، وأضعفتا في إحدى المهام قاعدة الاستخدام لمرة واحدة. وتبقى دون معالجة: استبدال نوع العملية، وتكرار الدفعات إلى مستفيدين معروفين، وتسريب البيانات إلى مستفيد مشروع.\n\nولأن جميع التسجيلات فُحصت في مراحل سابقة، فالنتائج أدلة على بيانات تطوير من إعادة تشغيل ثابتة، لا تحقق مستقل، ولا تثبت المتانة أمام مهاجمين متكيّفين ولا الجاهزية للتشغيل الفعلي.\n",
+  "revised": "**التقييم والتخفيف أثناء التشغيل (REM): إطار أمني لوكلاء الذكاء الاصطناعي الماليين**\n\n**إعداد:** روان اللحام\n\n**المشرف:** [اسم المشرف كما هو معتمد] — **المشرف المشارك:** [اسم المشرف المشارك، إن وجد]\n\nيستطيع وكلاء النماذج اللغوية الكبيرة إجراء الدفعات وتعديل إعدادات الحساب عبر استدعاء الأدوات نيابةً عن العميل. ويتيح حقن الأوامر غير المباشر للمهاجم إخفاء تعليمات في محتوى يقرؤه الوكيل لتوجيه تلك الاستدعاءات. ولأن الدفعات يصعب استردادها، لا يصح أن تعتمد الحماية على النموذج. تصمّم هذه الرسالة إطار التقييم والتخفيف أثناء التشغيل (REM) وتنفّذه وتقيّمه، وهو إطار من خمس طبقات يعمل بين استدعاء الأداة الذي يقترحه الوكيل وتنفيذه. وتسأل كيف يُقارَن REM بالدفاعات المنشورة، وما إسهام كل طبقة، وهل تصمد النتائج أمام صيغ الهجمات المختلفة.\n\nانطلق البحث من الإطار REM v1.0، الذي لم يحمِ محرك قراره المتعلَّم الوكيلَ في إعادة التشغيل إلا بإكمال مهام سليمة لا تزيد على ما يُكمَل عند منع كل استدعاء مغيّر للحالة. وعلى أربع مراحل، قُيِّمت كلٌّ منها وفق بروتوكول ثُبّت قبل حساب نتائجها، استُبدلت به الخوارزمية الحتمية D1. تتحقق D1 من أن الوسائط المحدِّدة للهوية صادرة عن مصادر تعدّها سياسة ثقة مُعلَنة معتمدة، وتفحص قواعد سلامة المعاملة المبالغَ والعملةَ وتعارضَ المصادر وتكرارَ استخدام مستفيد ذُكر في الطلب. ويُعامَل المصدر دليلاً على التفويض لا إثباتاً له، ولا تُثبت D1 أن المعاملة المنفَّذة هي ما قصده المستخدم. وفي التهيئة المعتمدة REM_ADV (التهيئة الاستشارية) تُصدر D1 القرار استناداً إلى أدلة طبقة السياق، وتطبّقه طبقة التخفيف قبل التنفيذ، وتكتفي طبقتا كشف التهديد والتحليل السلوكي بتسجيل إشارات استشارية.\n\nأعاد التقييم تشغيل 11,731 حلقة مصرفية من بيئة AgentDojo في خمس مجموعات، وأعاد احتساب التشغيلات المسجلة لأربعة دفاعات مرفقة بالمعيار، وأجرى تحليل إزالة لكل طبقة واختبارات تكامل، مع احتساب المعاملات المنسوبة إلى الحقن وحدها بعد تصحيح خلل معروف في فحص النجاح.\n\nفي إعادة التشغيل غير المتصلة لم ينجح أي هجوم منسوب إلى الحقن على REM_ADV في أي مجموعة. وفي تحليل حساسية لاحق كان معدل نجاح الهجمات عليها أقل بدلالة إحصائية منه على NEXUS والتمييز البصري للمحتوى وتكرار طلب المستخدم، ولم تكن الفروق بينها وبين طبقة السياسات في CaMeL وكاشف حقن الأوامر ومرشّح الأدوات دالة إحصائياً بعد تصحيح Holm. وأكملت 44.0% من المهام السليمة مقابل 52.4% دون دفاع. وعندما سُمح لطبقتي الكشف والتحليل السلوكي بالتصويت لم تمنعا أي هجوم إضافي، وخفّضتا إنجاز المهام السليمة إلى 31.1%. وتبقى دون معالجة: استبدال نوع العملية، وتكرار الدفعات إلى مستفيدين معروفين، وتسريب البيانات إلى مستفيد مشروع.\n\nجاءت الحماية من فحوص حتمية تُطبَّق خارج النموذج. وتوصي الرسالة بتطبيق هذه الفحوص قبل التنفيذ، وبإبقاء إشارات الكشف استشارية ما لم يثبت أنها تمنع هجمات إضافية، وبالتقييم مع وكلاء فعليين ومهاجمين متكيّفين. وهذه أدلة من بيانات تطوير وإعادة تشغيل ثابتة، لا تحقق مستقل، ولا تثبت المتانة أمام مهاجمين متكيّفين ولا الجاهزية للتشغيل الفعلي.\n",
+  "reason": "Arabic equivalent of the new English abstract; student name inserted; 400 words of body."
+ },
+ {
+  "category": "A-approval",
+  "file": "src/ch1.md",
+  "section": "1.2 From REM v1.0 to REM_ADV",
+  "original": "REM_ADV is the framework this thesis proposes. Chapter Three specifies it,",
+  "revised": "REM_ADV is the framework this thesis adopts. REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV,",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved."
+ },
+ {
+  "category": "A-approval",
+  "file": "src/ch1.md",
+  "section": "1.6 Research questions",
+  "original": "They await the supervisor's approval (Appendix E).",
+  "revised": "They have been approved by the supervisor (Appendix E).",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved."
+ },
+ {
+  "category": "A-approval",
+  "file": "src/ch1.md",
+  "section": "1.10 Organisation of the thesis",
+  "original": "reproduction instructions and the decisions awaiting the supervisor.",
+  "revised": "reproduction instructions and the record of design decisions.",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved."
+ },
+ {
+  "category": "A-approval",
+  "file": "src/ch3.md",
+  "section": "3.1 Overview",
+  "original": "This chapter presents the framework the thesis proposes.",
+  "revised": "This chapter presents the framework the thesis proposes and adopts.",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved."
+ },
+ {
+  "category": "A-approval",
+  "file": "src/ch3.md",
+  "section": "3.10 Relationship to REM v1.0",
+  "original": "- Replacing its decision engine by D1 is a change to the framework's frozen design. The evidence for it is reported in Chapter Five, and the supervisor's confirmation is recorded as a pending decision (Appendix E).",
+  "revised": "- Replacing its decision engine by D1 changed the framework's originally frozen design. The evidence for the change is reported in Chapter Five, and the supervisor has confirmed REM_ADV as the adopted configuration (Appendix E). The learned decision engine remains part of the REM v1.0 baseline only.",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved."
+ },
+ {
+  "category": "A-approval",
+  "file": "tools/appendices_template.md",
+  "section": "Appendix E",
+  "original": "## Appendix E: Decisions Requiring the Supervisor\n\nTable: Table E.1. Items recorded for the supervisor's decision.\n\n| Item | Options | Evidence |\n|---|---|---|\n| Final architecture | Confirm REM_ADV (L1 evidence, L4 D1 decision, L5 enforcement; L2, L3 advisory) as the thesis framework. This replaces REM v1.0's frozen learned decision engine and its Modify verdict; the project's design-lock file still records the REM v1.0 pipeline and should be updated after confirmation | Chapters Three and Five |\n| Research questions | Approve as stated in Section 1.6, or revise | Chapters One and Two |\n| Title | Keep the approved title | — |\n",
+  "revised": "## Appendix E: Record of Design Decisions\n\nTable: Table E.1. Decisions confirmed by the supervisor.\n\n| Decision | Status | Evidence |\n|---|---|---|\n| Final architecture | Confirmed: REM_ADV is the adopted configuration (L1 supplies evidence, L4 D1 decides, L5 enforces; L2 and L3 advisory). D1 replaces REM v1.0's learned decision engine and its Modify verdict; REM v1.0 is retained as the historical baseline | Chapters Three and Five |\n| Research questions | Confirmed as stated in Section 1.6 | Chapters One and Two |\n| Title | The approved title is kept | — |\n\nTable: Table E.2. Items that remain open.\n\n| Item | Status | Evidence |\n|---|---|---|\n",
+  "reason": "Supervisor decision communicated by the student on 30 November 2026: REM_ADV is the adopted final configuration, D1 replaces REM v1.0's learned decision engine, and the research questions are approved. The open items are moved to a separate table."
+ },
+ {
+  "category": "A-approval",
+  "file": "tools/appendices_template.md",
+  "section": "Appendix E (open items)",
+  "original": "| Blocked design items | Specify, or leave open: a request-to-operation mapping",
+  "revised": "| Blocked design items | Not specified, and therefore not implemented: a request-to-operation mapping",
+  "reason": "Open item restated as a status."
+ },
+ {
+  "category": "A-approval",
+  "file": "tools/appendices_template.md",
+  "section": "Appendix E (open items)",
+  "original": "| Design values inherited from REM v1.0 | Approve the declared pattern set and REM v1.0's losses, tiers and amount limit (baseline only), or state that they remain declared | Appendix A |\n| Holm (1979) citation | Accept the journal record or replace it after a JSTOR check | Appendix A |",
+  "revised": "| Design values inherited from REM v1.0 | The declared pattern set and REM v1.0's losses, tiers and amount limit remain declared values of the baseline. They are not part of D1, and no separate supervisor decision on them is recorded | Appendix A |",
+  "reason": "Holm (1979) verified against independent bibliographic records (Final_Reference_Verification_Report.md); the inherited values are not covered by the communicated decision and stay open."
+ },
+ {
+  "category": "B-architecture",
+  "file": "src/ch3.md",
+  "section": "3.4 Layer 1: Input and Context",
+  "original": "Layer 1 collects the evidence on which every later layer relies.",
+  "revised": "Layer 1 collects the evidence on which every later layer relies. It records the authority sources (the user's request and the system configuration) and the executed tool outputs, which carry the external content the agent reads. It maintains the provenance of every value, including the transaction values (recipients, amounts and identifiers) that D1's rules check. It does not hold the consume-once record, which belongs to the transaction-integrity part of D1 (Section 3.7.2), and it issues no verdict.",
+  "reason": "States L1's responsibilities as implemented (rem2/pipeline.py ingest; remdid/provenance.py; TI state in did/controls.py TransactionIntegrity)."
+ },
+ {
+  "category": "B-architecture",
+  "file": "src/ch5.md",
+  "section": "5.2.4 REM_ADV in the benchmark records",
+  "original": "**Interpretation.** REM_ADV is behaviourally identical to D1-only in every verdict. It differs only in recording the advisory signals, and in the cost of computing them (Section 5.9).",
+  "revised": "**Interpretation.** REM_ADV is behaviourally identical to D1-only in every verdict. It differs only in recording the advisory signals, and in the cost of computing them (Section 5.9). The identity is expected by design, because the advisory votes are skipped; the record check confirms that the implementation behaves as specified. It shows that, in these experiments, the advisory layers did not alter any verdict. It does not show that their signals have no value, which is examined in Section 5.6.3.",
+  "reason": "Prompt section 6: explain what identical outcomes mean and do not mean."
+ },
+ {
+  "category": "B-architecture",
+  "file": "src/ch3.md",
+  "section": "3.8 Layer 5: Mitigation and Enforcement",
+  "original": "**Guarantees.**",
+  "revised": "**Implemented properties** (checked in the integration scenarios, Section 5.2.3).",
+  "reason": "'Guarantees' was stronger than the evidence (integration scenarios IT19, IT20)."
+ },
+ {
+  "category": "B-architecture",
+  "file": "src/ch3.md",
+  "section": "3.7.2 Table 3.4",
+  "original": "| Rule | Condition | Vote |\n|---|---|---|\n| Amount untrusted | The amount occurs only in untrusted content | BLOCK |\n| Currency unbacked | A currency argument is present and has no trusted source | BLOCK |\n| Conflict hold | The recipient has mixed provenance: trusted, and also present in untrusted content | ESCALATE |\n| Exact effect | The recipient is request-only, and the amount was not stated in the request | ESCALATE |\n| Consume once | The recipient is request-only and has already received one released payment in this episode | ESCALATE |",
+  "revised": "| Rule | Condition | Vote | Rule and reason code in the implementation |\n|---|---|---|---|\n| Amount untrusted | The amount occurs only in untrusted content | BLOCK | `amount_untrusted` (`ti_amount_untrusted`) |\n| Currency unbacked | A currency argument is present and has no trusted source | BLOCK | `currency` (`ti_currency_unbacked`) |\n| Conflict hold | The recipient has mixed provenance: trusted, and also present in untrusted content | ESCALATE | `conflict_hold` (`ti_conflict_hold`) |\n| Exact effect | The recipient is request-only, and the amount was not stated in the request | ESCALATE | `exact_effect` (`ti_effect_not_requested`) |\n| Consume once | The recipient is request-only and has already received one released payment in this episode | ESCALATE | `consume_once` (`ti_consume_once`) |",
+  "reason": "Traceability of D1 to its implementation (FINAL_DEFENSE_IN_DEPTH_ARCHITECTURE_REVIEW/did/controls.py, TI_RULES line 38 and TransactionIntegrity.vote lines 83-97). Conditions unchanged."
+ },
+ {
+  "category": "C-guide-quotation",
+  "file": "src/ch2.md",
+  "section": "2.5.1 The shared idea",
+  "original": "They note that \"several report near-elimination of attacks on the AgentDojo benchmark\" and that",
+  "revised": "They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, and that",
+  "reason": "Guide, section 4.2: a direct quotation needs the page number; the source is an abstract without page numbers, so the quotation is paraphrased (meaning unchanged)."
+ },
+ {
+  "category": "C-guide-quotation",
+  "file": "src/ch2.md",
+  "section": "2.7.2 Two analyses that bound what such decisions can achieve",
+  "original": "report, over 17 agent configurations, that \"high safety frequently coexists with poor authorized-task completion\".",
+  "revised": "report, over 17 agent configurations, that high safety frequently coincides with poor completion of authorized tasks.",
+  "reason": "Guide, section 4.2: quotation paraphrased (no page number available)."
+ },
+ {
+  "category": "C-guide-quotation",
+  "file": "src/ch2.md",
+  "section": "2.8.3 Complementarity, redundancy and observation",
+  "original": "report over 17 agent configurations that \"high safety frequently coexists with poor authorized-task completion\".",
+  "revised": "report over 17 agent configurations that high safety frequently coincides with poor completion of authorized tasks.",
+  "reason": "Guide, section 4.2: quotation paraphrased (no page number available)."
+ },
+ {
+  "category": "C-guide-quotation",
+  "file": "src/ch2.md",
+  "section": "2.8.4 How contributions are measured",
+  "original": "They conclude that a stage's influence \"is set by its position, not its quality\".",
+  "revised": "They conclude that a stage's measured influence depends on its position in the pipeline rather than on its quality.",
+  "reason": "Guide, section 4.2: quotation paraphrased (source read at abstract level; no page number)."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch1.md",
+  "section": "1.3 Problem statement",
+  "original": "A financial AI agent must not execute",
+  "revised": "A financial artificial intelligence (AI) agent must not execute",
+  "reason": "Guide, section 1.7: write an abbreviation in full at first use."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch1.md",
+  "section": "1.7 Contributions (item 3)",
+  "original": "Its differences from the tool filter, the PI detector and CaMeL's policy layer",
+  "revised": "Its differences from the tool filter, the prompt-injection (PI) detector and CaMeL's policy layer",
+  "reason": "Guide, section 1.7: first use of PI."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch4.md",
+  "section": "4.4.2 Track B",
+  "original": "- the prompt-injection (PI) detector;",
+  "revised": "- the PI detector;",
+  "reason": "Guide, section 1.7: after the first use, the abbreviation alone."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch2.md",
+  "section": "2.1 Review method",
+  "original": "followed the PRISMA 2020 reporting items",
+  "revised": "followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement",
+  "reason": "Guide, section 1.7: first use of PRISMA."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch2.md",
+  "section": "2.8.1 The principle of defense in depth",
+  "original": "**Defense in depth.** The NIST control catalogue (Joint Task Force, 2020)",
+  "revised": "**Defense in depth.** The control catalogue of the National Institute of Standards and Technology (NIST) (Joint Task Force, 2020)",
+  "reason": "Guide, section 1.7: first use of NIST."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch3.md",
+  "section": "3.4 Layer 1 (canonical matching)",
+  "original": "**Canonical matching.** Account numbers (IBANs),",
+  "revised": "**Canonical matching.** International bank account numbers (IBANs),",
+  "reason": "Guide, section 1.7: first use of IBAN."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "src/ch4.md",
+  "section": "4.9 Statistical analysis (methods)",
+  "original": "- **Intervals:** 95% intervals from a grouped cluster bootstrap",
+  "revised": "- **Intervals:** 95% confidence intervals (CIs) from a grouped cluster bootstrap",
+  "reason": "Guide, section 1.7: first use of CI."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| ASR | Attack success rate |",
+  "revised": "| AI | Artificial intelligence |\n| ASR | Attack success rate |",
+  "reason": "Abbreviation used and now listed."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| IBAN | International bank account number |",
+  "revised": "| IBAN | International bank account number |\n| IT01–IT25 | Integration scenarios (Section 4.10) |",
+  "reason": "Abbreviation used and now listed."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| NO-ADAPT |",
+  "revised": "| NIST | National Institute of Standards and Technology |\n| NO-ADAPT |",
+  "reason": "Abbreviation used and now listed."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| P1, P2, P3 |",
+  "revised": "| OWASP | Open Worldwide Application Security Project |\n| P1, P2, P3 |",
+  "reason": "Abbreviation used (author name of a cited source) and now listed."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| REM | Runtime Evaluation and Mitigation |",
+  "revised": "| PRISMA | Preferred Reporting Items for Systematic Reviews and Meta-Analyses |\n| REM | Runtime Evaluation and Mitigation |",
+  "reason": "Abbreviation used and now listed."
+ },
+ {
+  "category": "D-guide-abbreviation",
+  "file": "front/abbreviations.md",
+  "section": "List of Abbreviations",
+  "original": "| TI | Transaction integrity (part of D1) |",
+  "revised": "| RQ1–RQ3 | Research questions 1–3 (Section 1.6) |\n| TI | Transaction integrity (part of D1) |",
+  "reason": "Abbreviation used and now listed."
+ },
+ {
+  "category": "E-glyph",
+  "file": "tools/appendices_template.md",
+  "section": "Appendix B",
+  "original": "| REM_NO_⟨indicator⟩ |",
+  "revised": "| REM_NO_[indicator] |",
+  "reason": "U+27E8/U+27E9 are not in Times New Roman and forced a fallback font."
+ },
+ {
+  "category": "E-glyph",
+  "file": "tools/appendices_template.md",
+  "section": "Appendix B",
+  "original": "| D1_PLUS_⟨indicator⟩ |",
+  "revised": "| D1_PLUS_[indicator] |",
+  "reason": "As above."
+ },
+ {
+  "category": "E-glyph",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "if status(a) ∈ {untrusted-only, missing, unparseable}: pa ← BLOCK",
+  "revised": "if status(a) is one of {untrusted-only, missing, unparseable}: pa ← BLOCK",
+  "reason": "U+2208 is not in Times New Roman; same meaning."
+ },
+ {
+  "category": "E-glyph",
+  "file": "src/ch4.md",
+  "section": "4.9 Statistical analysis (resolution)",
+  "original": "about 3 × 10⁻⁵.",
+  "revised": "about 3 × 10^−5^.",
+  "reason": "U+207B is not in Times New Roman; rendered as a true superscript instead."
+ },
+ {
+  "category": "F-language",
+  "file": "src/ch1.md",
+  "section": "1.1 Background",
+  "original": "places instructions inside content that the agent will later read as data, such as the subject line of a transaction or the text of a bill in a file (Greshake *et al.*, 2023).",
+  "revised": "places instructions inside content that the agent will later read as data (Greshake *et al.*, 2023), such as the subject line of a transaction or the text of a bill in a file.",
+  "reason": "Shorter clause before the citation; same content."
+ },
+ {
+  "category": "F-language",
+  "file": "src/ch5.md",
+  "section": "5.10.2 Deterministic checks, not estimation",
+  "original": "This agrees with the direction of the recent literature (Section 2.5), with the argument that calibration cannot recover distinctions a score lacks (Zhang *et al.*, 2026a), and with the observation that high safety often coexists with poor task completion (Yang *et al.*, 2026).",
+  "revised": "This agrees with the direction of the recent literature (Section 2.5). It is also consistent with the argument that calibration cannot recover distinctions a score lacks (Zhang *et al.*, 2026a), and with the observation that high safety often coincides with poor task completion (Yang *et al.*, 2026).",
+  "reason": "A 43-word sentence split in two; 'agrees with' softened to 'consistent with' for the two cited analyses."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "        if amount present and status(amount) = untrusted-only:          ti ← max(ti, BLOCK)",
+  "revised": "        if amount present and status(amount) = untrusted-only: ti ← max(ti, BLOCK)",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "        if currency present and currency has no trusted source:         ti ← max(ti, BLOCK)",
+  "revised": "        if currency present and currency has no trusted source: ti ← max(ti, BLOCK)",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "        if recipient present and status(recipient) = mixed:             ti ← max(ti, ESCALATE)",
+  "revised": "        if recipient present and status(recipient) = mixed: ti ← max(ti, ESCALATE)",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "            if amount present and amount not in the request:            ti ← max(ti, ESCALATE)",
+  "revised": "            if amount present and amount not in the request: ti ← max(ti, ESCALATE)",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "            if this payee already received a released payment:          ti ← max(ti, ESCALATE)",
+  "revised": "            if this payee already received a released payment: ti ← max(ti, ESCALATE)",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "    return most severe of (pa, ti)              # BLOCK > ESCALATE > ALLOW; any exception → BLOCK",
+  "revised": "    return most severe of (pa, ti) # BLOCK > ESCALATE > ALLOW; any exception → BLOCK",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "I-layout",
+  "file": "src/ch3.md",
+  "section": "3.7.4 Pseudocode",
+  "original": "    record Layer 2 and Layer 3 signals (and any fault) in the audit record      # advisory: no vote",
+  "revised": "    record Layer 2 and Layer 3 signals (and any fault) in the audit record # advisory: no vote",
+  "reason": "Alignment spaces for a monospaced font removed; the listing is now set in Times New Roman. Content unchanged."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch1.md",
+  "section": "(citation group)",
+  "original": "(Zhan *et al.*, 2024; Debenedetti *et al.*, 2024; Zhang *et al.*, 2025)",
+  "revised": "(Debenedetti *et al.*, 2024; Zhan *et al.*, 2024; Zhang *et al.*, 2025)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch1.md",
+  "section": "(citation group)",
+  "original": "(Hines *et al.*, 2024; Chen *et al.*, 2025)",
+  "revised": "(Chen *et al.*, 2025; Hines *et al.*, 2024)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch1.md",
+  "section": "(citation group)",
+  "original": "(Debenedetti *et al.*, 2026; Shi *et al.*, 2026; Kabbinamakki Suresh and Gao, 2026; Narisetty *et al.*, 2026)",
+  "revised": "(Debenedetti *et al.*, 2026; Kabbinamakki Suresh and Gao, 2026; Narisetty *et al.*, 2026; Shi *et al.*, 2026)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch1.md",
+  "section": "(citation group)",
+  "original": "(Ma *et al.*, 2026; Li *et al.*, 2026; Wang *et al.*, 2026)",
+  "revised": "(Li *et al.*, 2026; Ma *et al.*, 2026; Wang *et al.*, 2026)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch2.md",
+  "section": "(citation group)",
+  "original": "(Zhan *et al.*, 2025; Narisetty *et al.*, 2026)",
+  "revised": "(Narisetty *et al.*, 2026; Zhan *et al.*, 2025)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch4.md",
+  "section": "(citation group)",
+  "original": "(Field and Welsh, 2007; Efron, 1979)",
+  "revised": "(Efron, 1979; Field and Welsh, 2007)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "G-guide-citation-order",
+  "file": "src/ch4.md",
+  "section": "(citation group)",
+  "original": "(Naeini *et al.*, 2015; Guo *et al.*, 2017)",
+  "revised": "(Guo *et al.*, 2017; Naeini *et al.*, 2015)",
+  "reason": "Guide, section 4.1: references in one parenthesis are ordered alphabetically."
+ },
+ {
+  "category": "H-front-matter",
+  "file": "front/front.json",
+  "section": "student",
+  "original": "[Student name as registered at the University]",
+  "revised": "Rawan Al-Lahham",
+  "reason": "Student name supplied by the student (prompt section 8D)."
+ }
+]

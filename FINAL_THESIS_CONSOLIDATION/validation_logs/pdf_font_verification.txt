@@ -1,0 +1,6 @@
+FAIL DejaVuSans  (substitute for Simplified Arabic (not installed))
+FAIL DejaVuSans-Bold  (substitute for Simplified Arabic (not installed))
+FAIL LiberationSerif  (substitute for Times New Roman (metric-compatible; Times New Roman not installed))
+FAIL LiberationSerif-Bold  (substitute for Times New Roman (metric-compatible; Times New Roman not installed))
+FAIL LiberationSerif-Italic  (substitute for Times New Roman (metric-compatible; Times New Roman not installed))
+NOT COMPLIANT: regenerate the PDF on a machine with the fonts (BUILD_INSTRUCTIONS.md)

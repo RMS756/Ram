@@ -1,0 +1,50 @@
+[
+ {
+  "key": "chen2025",
+  "original": "details=\"USENIX Association\", doi=\"\", type=\"proceedings\", level=\"M\", verified_by=\"Thesis entry (earlier audit)\"",
+  "revised": "details=\"2383–2400, USENIX Association\", doi=\"\", type=\"proceedings\", level=\"M\", verified_by=\"USENIX BibTeX record via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment)\"",
+  "reason": "Page range 2383–2400 added from the USENIX record; authors and venue confirmed."
+ },
+ {
+  "key": "elkan2001",
+  "original": "details=\"973–978\",\n         doi=\"\", type=\"proceedings\", level=\"M\", verified_by=\"Thesis entry (earlier audit)\"",
+  "revised": "details=\"973–977\",\n         doi=\"\", type=\"proceedings\", level=\"M\", verified_by=\"IJCAI proceedings index and BibTeX (ijcai.org/proceedings/2001/133) via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment)\"",
+  "reason": "Pages corrected from 973–978 to 973–977, the range in IJCAI's own record (973–978 occurs only in secondary citations)."
+ },
+ {
+  "key": "guo2017",
+  "original": "level=\"M\", verified_by=\"Thesis entry (earlier audit)\", cite=\"Guo et al. (2017)\"",
+  "revised": "level=\"M\", verified_by=\"PMLR record (PMLR 70:1321–1330) via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment)\", cite=\"Guo et al. (2017)\"",
+  "reason": "Verified; no change to the entry."
+ },
+ {
+  "key": "holm1979",
+  "original": "level=\"B-unverified\",\n         verified_by=\"NOT found in Crossref (29 Nov 2026); journal record to be checked on JSTOR\"",
+  "revised": "level=\"M\",\n         verified_by=\"Scand. J. Statist. 6(2), 65–70, confirmed by independent bibliographic records via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment); the JSTOR DOI is not registered with Crossref, so none is given\"",
+  "reason": "Verified against independent bibliographic records; no DOI added because Crossref does not register 10.2307/4615733."
+ },
+ {
+  "key": "good2005",
+  "original": "verified_by=\"Crossref, 29 Nov 2026 (book record; author from the reviews' records)\"",
+  "revised": "verified_by=\"Crossref book record 10.1007/b138696 (title, series, Springer, 2005) and library catalogue records of the 3rd edition (author Good) via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment)\"",
+  "reason": "Author confirmed from library catalogue records; no change to the entry."
+ },
+ {
+  "key": "eu2024",
+  "original": "venue=\"Official Journal of the European Union\", details=\"\",",
+  "revised": "venue=\"Official Journal of the European Union\", details=\"OJ L, 2024/1689, 12 July 2024\",",
+  "reason": "Publication details added from the EUR-Lex record (Regulation of 13 June 2024, OJ L 2024/1689, 12.7.2024)."
+ },
+ {
+  "key": "owasp2025",
+  "original": "level=\"M\",\n         verified_by=\"Official source\"",
+  "revised": "level=\"M\",\n         verified_by=\"OWASP page title 'LLM01:2025 Prompt Injection' via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment)\"",
+  "reason": "Verified; no change to the entry."
+ },
+ {
+  "key": "li2025drift",
+  "original": "verified_by=\"Crossref and OpenAlex (26 Nov 2026)\"",
+  "revised": "verified_by=\"Crossref and OpenAlex (26 Nov 2026); third author Hung-Chun Chiu confirmed on the arXiv listing via web search of the publisher/index record and Crossref, 30 Nov 2026 (primary page unreachable from the build environment) (Crossref shows the variant 'CHIU Chun')\"",
+  "reason": "Author name confirmed; no change to the entry."
+ }
+]
