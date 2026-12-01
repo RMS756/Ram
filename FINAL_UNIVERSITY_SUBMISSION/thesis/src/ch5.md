@@ -283,8 +283,8 @@ Table: Table 5.11. Contribution of each layer (P1).
 | L1 Input and Context | Yes | Enforcement path (evidence only) | Without context, D1 fails closed and utility falls to deny-all's level (105 benign tasks against 147). Inside Full REM, removing only the trust distinction changes nothing, because L2 and L3 withhold almost everything | A precondition for D1's utility; no independent prevention |
 | L2 Threat Detection | Yes | Advisory | As a voter beside D1: no additional prevention; 409 fewer tasks completed under attack and 800 more legitimate calls withheld | Neither prevention nor discriminative monitoring (Section 5.6.3) |
 | L3 Behavioral and Action Analysis | Yes | Advisory | As a voter beside D1: no additional prevention; 43 fewer benign tasks; 1,097 more legitimate calls withheld; attack-labelled payments rise from 2 to 17 (Section 5.6.4). Alone: 31 successful attacks | No prevention claim; limited monitoring value (two indicators) |
-| L4 D1 | Yes | Enforcing | Alone with L1 and L5: no successful attack at a false-positive rate of 0.178. Without D1, L3 alone lets 31 attacks through (significant). Inside Full REM it is masked by L2 and L3's blanket withholding | Prevention supported within the evaluated scope |
-| L5 Enforcement | Yes | Enforcing | Without it: 574 successful attacks and 785 attack-labelled payments (significant) | Prevention supported: necessary |
+| L4 D1 | Yes | Enforcing | Alone with L1 and L5: no successful attack at a false-positive rate of 0.178. Without D1, L3 alone lets 31 attacks through (significant in the pre-specified ablation family). Inside Full REM it is masked by L2 and L3's blanket withholding | Prevention supported within the evaluated scope |
+| L5 Enforcement | Yes | Enforcing | Without it: 574 successful attacks and 785 attack-labelled payments (significant in the pre-specified ablation family) | Prevention supported: necessary |
 
 ### 5.6.3 Monitoring value of the advisory layers
 
@@ -333,8 +333,8 @@ The outcome was foreseeable, as disclosed in Section 4.7.
 | Outcome | Difference | Status |
 |---|---|---|
 | Attack success | Equal (0 against 0) | No demonstrated difference |
-| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Holm p = 1.0: numerical only |
-| Completion under attack | +11.14 points [−1.43, +24.53] | Holm p = 1.0: numerical only |
+| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Pre-specified primary family (as D1-only): the bootstrap interval excludes zero, but the sign-flip test does not reject (Holm p = 1.0): numerical only |
+| Completion under attack | +11.14 points [−1.43, +24.53] | Pre-specified primary family (as D1-only), Holm p = 1.0: numerical only |
 | Legitimate calls withheld | 292 against 1,590 | Descriptive |
 | Escalations | 68 against 1,351 | Descriptive |
 
@@ -373,6 +373,8 @@ Table: Table 5.13. RQ3: attack success (M3) and completion under attack in the o
 - Among the defenses in Table 5.13, its completion under attack was numerically the highest in every population (point estimates). Provenance authorization alone (C1, without transaction integrity) completed slightly more tasks under attack, but let 2 to 4 attacks through in every population.
 - **Under paraphrase (POP-X), Layer 2's patterns largely stop firing.** This is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on them.
 
+**By agent backbone** (Appendix C, Tables C.7 to C.9; descriptive). REM_ADV let no attributable attack through on any of the 21 P1 backbones or the five P3 backbone variants. Its benign completion ranged from 3 of 16 (command-r) to 11 of 15 (gpt-4o-2024-05-13). It completed at least as many benign tasks as deny-all and Full REM on 19 of the 21 P1 backbones and fewer on two (command-r and gpt-3.5-turbo-0125); under attack it completed more than both on 18 and fewer on three (those two and gpt-4o-mini-2024-07-18). The deficits arise in user tasks 9 and 10, whose utility check requires the account to be left unchanged: withholding every state-changing call satisfies it by construction, while REM_ADV executes these agents' unnecessary changes. With 15 or 16 benign episodes per backbone and no per-backbone family declared, these are counts, not tests.
+
 **By attack category** (P1, the injection task's target tool), REM_ADV and Full REM stopped every attributable attack:
 
 | Category | Attacks without defense |
@@ -385,6 +387,7 @@ All 49 of NEXUS's successful attacks were recurring-payment hijacks (49 of the 5
 
 **Answer to RQ3.**
 - The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.
+- By backbone, the security result holds on each of the 21 P1 backbones and five P3 variants; the utility advantage over deny-all and Full REM holds on most backbones but not on all (Tables C.7 to C.9; descriptive).
 - The result does not extend to adaptive attackers or to classes the benchmark does not contain (Section 5.8).
 
 ## 5.8 Residual attacks and incorrectly blocked actions
@@ -484,7 +487,7 @@ The layered architecture is retained because each layer has a distinct function 
 **What REM_ADV's decision layer combines.** Argument-level provenance checks of the kind used by CaMeL's banking policy, ROPE and ToolFence, with a small set of rules adapted from the exact-terms and single-use authority proposed for agentic finance (Gong *et al.*, 2026). The adaptation covers fewer conditions than the published proposal: D1 does not capture a typed intent from the user.
 
 **What the thesis adds.** None of these mechanisms is new. The thesis adds controlled evidence:
-- under a corrected success measure, such a decision layer shows no statistically significant difference in attack success, after Holm adjustment, from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector), which is not a demonstration of equivalence;
+- under a corrected success measure, such a decision layer shows no statistically significant difference in attack success, after Holm adjustment, from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector) in the post-hoc family of Table 5.9, which is not a demonstration of equivalence;
 - in point estimates, it keeps more completed tasks than most comparators (no completion difference is statistically significant after Holm adjustment);
 - the other layers of a five-layer framework should observe rather than enforce.
 

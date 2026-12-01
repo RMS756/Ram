@@ -55,3 +55,16 @@
 - No inconsistency with the approved REM_ADV design was found in any chapter, algorithm, figure, table, caption, abstract or conclusion.
 - No sixth layer and no feedback-loop layer is introduced anywhere.
 - REM v1.0 is identified as the historical baseline wherever its status is stated.
+
+## 5. Re-check in the final-closure round (against `9c7c2f3`)
+
+**Edits checked:** B1–B7, covering §4.3, §4.4.1, §5.6.5, §5.7, §5.10.4, Table 5.11, §6.2, §6.6 and Appendix C.6. None introduces a layer, a vote, a rule or a role change. "REM_ADV" is used only for the approved configuration, and Tables C.7–C.9 state that REM_ADV and D1-only are identical on every backbone.
+
+**Documents re-read for consistency:**
+- the gap matrix;
+- the RQ traceability matrix (RQ3 status updated);
+- the claim audit;
+- the defense preparation (page labels and Q8 updated);
+- the final-closure documents 08–11.
+
+**Result:** no inconsistency with the approved design.

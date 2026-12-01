@@ -20,7 +20,7 @@ Status key:
 
 | # | Requirement (guide page) | Measured in this edition | Status |
 |---|---|---|---|
-| 1 | At most 250 pages, appendices excluded (p. 4) | 136 pages in total after the academic-review edits. Excluding appendices: 121 (13 preliminary + 108 from Chapter 1 to the end of References) | **PASS** |
+| 1 | At most 250 pages, appendices excluded (p. 4) | 139 pages in total after the final-closure edits. Excluding appendices: 122 (13 preliminary + 109 from Chapter 1 to the end of References) | **PASS** |
 | 2 | English font Times New Roman; Arabic font Simplified Arabic (p. 4) | DOCX declares only TNR, plus Simplified Arabic for the Arabic abstract. **The preview PDF embeds Liberation Serif and DejaVu Sans** (`05_PDF_Font_Verification.md`) | DOCX **PASS**; PDF **FAIL** |
 | 3 | Size 12 body, 14 main headings (English); 14/16 (Arabic); smaller allowed in tables (p. 4) | Normal 12 pt; Heading 1 and Heading 2 14 pt bold; Heading 3 12 pt bold; tables 10.5 pt (Table 2.1 9 pt, Table 5.10 10 pt). Arabic abstract 14 pt, heading 16 pt | **PASS**. Heading 3 at 12 pt: **CONFIRM** |
 | 4 | Line spacing double (English), 1.5 (Arabic) (p. 4) | Body styles 2.0; Arabic abstract 1.5; tables and pseudocode single or 1.15 | **PASS** |
@@ -44,7 +44,7 @@ Status key:
 
 ## 2. Layout inspection (page by page)
 
-All 135 pages of the submission build were rendered (the academic-review build has 136; its changed pages were re-inspected) and inspected (contact sheets at 40 dpi; cover, abstracts, Table 5.8–5.9 pages and figures at 60–70 dpi).
+All 135 pages of the submission build were rendered (the later 136- and 139-page builds: changed pages re-inspected) and inspected (contact sheets at 40 dpi; cover, abstracts, Table 5.8–5.9 pages and figures at 60–70 dpi).
 
 | Check | Result |
 |---|---|
@@ -56,7 +56,7 @@ All 135 pages of the submission build were rendered (the academic-review build h
 | Sparse pages | iv (acknowledgement placeholder), xi (List of Appendices, 5 rows), 36 (Figure 3.1, a full-page image), 75 (end of §5.5 before a table kept whole): all expected |
 | Widow headings | No heading left alone at a page foot in the inspected sheets (headings have keep-with-next) |
 | Headers and page numbers | Present on every page except the cover and the chapter openers, as required |
-| Right-to-left | Arabic abstract (pages 122–123) right-aligned, correct reading order, header lines centred |
+| Right-to-left | Arabic abstract (pages 125–126) right-aligned, correct reading order, header lines centred |
 | Cross-references | 0 unresolved (`consistency_scan.json`) |
 
 ## 3. Items for Faculty confirmation (each change is mechanical)

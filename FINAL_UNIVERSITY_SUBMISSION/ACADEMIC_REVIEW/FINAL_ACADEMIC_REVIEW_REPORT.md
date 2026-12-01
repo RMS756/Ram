@@ -2,7 +2,7 @@
 
 **Thesis:** *Runtime Evaluation and Mitigation (REM): A Security Framework for Financial AI Agents*.
 **Baseline:** `FINAL_UNIVERSITY_SUBMISSION/` at commit `ee48b73`.
-**Reviewed edition:** the same package after the academic-review edits A1–A8 (`07_CHANGE_LOG_AND_SCIENCE_DIFF.md`).
+**Reviewed edition:** the same package after the academic-review edits A1–A8 and the final-closure edits B1–B7 (`07_CHANGE_LOG_AND_SCIENCE_DIFF.md`).
 **Date:** 1 December 2026.
 
 **Scope.**
@@ -52,7 +52,7 @@ No **scientific** finding is critical: no central claim is unsupported (`03_SCIE
 | m5 | Table 2.3 | The "Limitation relevant here" column mixed authors' statements with the thesis's own observations | Review rule: distinguish stated limitations from analytical observations | `01_RESEARCH_GAP_IDENTIFICATION_MATRIX.md` §0 | **Fixed (A6):** each item marked *(authors)*, *(this review)* or *(public issue reports)* | Resolved |
 | m6 | §5.1 | "92 checks" referred to the earlier freeze script; the current check performs 95 | Outdated count | `validation_logs/check_thesis_numbers_final.out.txt` | **Fixed (A7)** | Resolved |
 | m7 | §2.1, evidence-level table | "Abstract only: every other study", but the reference database records four background works (Greshake 2023, Yao 2023, Zhan 2024, Chen 2025) at bibliographic level only | Evidence-level statement not exact | `thesis/tools/references.py`, field `level` = M | **Fixed (A8):** "Abstract or bibliographic record only". The student may confirm whether the abstracts were screened in the earlier review | Resolved |
-| m8 | RQ3; §5.7; Table 5.13 | Robustness "across agent backbones" rests on pooled populations; utility per backbone is not reported | Security per backbone follows from zero pooled M3 successes; utility per backbone does not | Table 4.2 (21 backbones in P1); Table 5.13 | No change. Defense answer Q8. A per-backbone appendix table would be a new result presentation; see O3 | Prepared for defense |
+| m8 | RQ3; §5.7; Table 5.13 | Robustness "across agent backbones" rests on pooled populations; utility per backbone is not reported. **Superseded by F1 (final-closure round): now reported** | Security per backbone follows from zero pooled M3 successes; utility per backbone does not | Table 4.2 (21 backbones in P1); Table 5.13 | No change. Defense answer Q8. A per-backbone appendix table would be a new result presentation; see O3 | Prepared for defense |
 | m9 | Reference list: Jang *et al.* (2027) | The cited year is later than the thesis date | It is the journal's issue year (Crossref, *CMC* 90(1)); the DOI carries "2026" | `references.py` entry `jang2027` | No change; be ready to explain if asked | Noted |
 | m10 | PDF p. 98 (end of Chapter 6) | After A1, the last four-line paragraph of §6.7 falls alone on a page before the References | Layout only; no guide rule is broken | `validation_logs/page_map.json` | Optional: shorten Chapter 6 by about five lines, or accept | Optional |
 
@@ -72,9 +72,60 @@ No **scientific** finding is critical: no central claim is unsupported (`03_SCIE
 - All edits are wording-level (A1–A8). Every number they contain was already reported in the baseline (`scientific_content_diff_vs_ee48b73.txt`).
 - Negative and inconclusive findings are unchanged.
 - No superiority over unexecuted frameworks is claimed.
-- Page count: 136 in total, 121 excluding appendices (limit 250).
+- Page count: 136 in total, 121 excluding appendices (limit 250) after A1–A8; 139 and 122 after the final-closure edits.
 
-## Readiness
+## Final-closure round (against `9c7c2f3`)
 
-- **Scientific review and defense: ready**, with the open points prepared in `THESIS_DEFENSE_PREPARATION.md`.
-- **Official submission: NOT YET READY.** K1 (PDF fonts) and K2 (administrative details) remain unresolved.
+**Scope.**
+- RQ3 per-backbone utility (Priority A).
+- Post-hoc disclosure (B).
+- Data-inspection history (C).
+- Replay refusal assumption (D).
+- Page-98 layout (E).
+- A1–A8 reconciliation (F).
+- Cross-document consistency (G).
+- Submission blockers.
+
+**Deliverables:** `08`–`11` in this directory.
+
+| ID | Class | Location | Finding | Evidence | Action | Status |
+|---|---|---|---|---|---|---|
+| F1 | **Major** | RQ3; §5.7 | Per-backbone utility was not reported. The analysis is possible from the stored records, which carry the backbone. **Security holds on all 21 P1 backbones and five P3 variants; utility does not hold uniformly:** benign completion is below deny-all on 2 of 21 backbones and completion under attack on 3 of 21 (user tasks 9 and 10, whose utility check requires an unchanged account) | `08_PER_BACKBONE_UTILITY_ANALYSIS.md`; totals reproduce Table 5.7 | Edits B2–B4: §5.7 paragraph, RQ3 answers and Appendix C Tables C.7–C.9. Descriptive, no test | **Resolved** (reported, not hidden) |
+| F2 | **Major** | §4.3 | "P1, POP-R and POP-X have no exclusions" was inaccurate. P1 had 47 loader exclusions: AM-1 21, errored 5, and 21 episodes whose replay does not reproduce the recording | `results/pilot/dataset_summary.json`; `experiments/pilot/run_main.py` (`agree`); recordings at `089ed468` | Edit B1 | **Resolved** |
+| F3 | Major (disclosed) | §4.9; §5.5.3; abstracts | Post-hoc REM_ADV family. Re-audited: every significance statement now names its family. No post-hoc result is presented as confirmatory | `09_…AUDIT.md` Part 1 | Edit B5 (three places lacked the family name) | **Resolved**; defense answer prepared |
+| F4 | Major (disclosed) | §4.1; §4.3; §4.7 | Data examined before the stage protocols. The timeline is now dated from commits | `09_…AUDIT.md` Part 2 | Edit B6 | **Resolved as disclosure**; the limitation itself remains |
+| F5 | Major (disclosed) | §4.2 (A5); §4.4.1; §6.6 | Replay assumption: consequences for live agents were stated only briefly | `09_…AUDIT.md` Part 3 | Edit B7 | **Resolved as disclosure**; the limitation itself remains |
+| F6 | Minor | §5.6.5 table | The +12.87-point benign interval excludes zero while Holm p = 1.0; the text did not explain the difference | Table C.3 | Edit B5 | **Resolved** |
+| F7 | Minor | Review documents | "A1–A7" against A1–A8. The claim audit listed only the claim-correcting edits (A1–A5, A7) | `submission_edits_applied.json`; programmatic presence check | Change log §4; claim audit note | **Resolved** |
+| F8 | Minor (layout) | p. 98 (previous build) | Four-line orphan at the end of Chapter 6 | Rebuilt PDF | Resolved by pagination: §6.7 begins and ends on p. 99. A §5.11 addition that created a new two-line page was withdrawn | **Resolved** |
+| F9 | Minor | Review documents | "A6" is used both for an edit and for the thesis's assumption A6 | — | Naming note added to the change log | **Resolved** |
+
+**Cross-document consistency (Priority G).**
+- The thesis, the gap matrix, the RQ matrix (updated), the defense documents (updated page labels and Q8) and the checklist agree on:
+  - the five-layer REM_ADV design;
+  - D1 as the final deterministic algorithm;
+  - REM v1.0 as the historical baseline;
+  - the unchanged RQs.
+- The new text (B1–B7) introduces no layer, vote or rule.
+
+## Readiness (two separate verdicts)
+
+**A. Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS.**
+- The science is internally consistent.
+- Every claim is supported at its stated strength.
+- The post-hoc analysis, development-data history, replay assumption, per-backbone variation and three open attack classes are disclosed in the thesis and prepared in the defense documents.
+
+Limitations that remain by design and cannot be fixed by editing:
+- no independent confirmatory population;
+- no live or adaptive evaluation;
+- one benchmark suite.
+
+**B. Official university submission readiness: NOT READY.**
+
+| Blocker | Severity | Owner |
+|---|---|---|
+| PDF fonts not compliant (`verify_pdf_fonts.py` exit 1; fonts not installed in this environment) | Critical | Student: export from Microsoft Word |
+| 14 administrative placeholders: logo (2), degree title, month and year, defense date, 3 committee names, 5 ranks and specializations, acknowledgement | Critical | Student, Faculty |
+| Confirmation of supervisor names and titles ("Husam" or "Hussam") and of the Arabic name «روان اللحام» | Major | Student |
+| Faculty confirmations (abstract word counting, numbering style, Heading 3 size, "2026a/b", Arabic-abstract logo, acknowledgement optional?) | Minor | Faculty |
+| Printing and deposit requirements (binding, CDs, CV, scanned pages, authorization, library form) | Required at submission | Student |

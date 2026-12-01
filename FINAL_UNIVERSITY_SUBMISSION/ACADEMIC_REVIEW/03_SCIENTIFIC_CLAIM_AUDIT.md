@@ -93,7 +93,7 @@
 
 - 45 claims audited.
 - 39 fully supported (R1 for security; utility per backbone is a defense answer).
-- 6 partially supported (C6, C8, C11, L5, S4, S5), all corrected by wording edits A1–A5 and A7 that change no number.
+- 6 partially supported (C6, C8, C11, L5, S4, S5), all corrected by wording edits A1–A5 and A7 that change no number. (The round made eight edits, A1–A8. A6 and A8 corrected evidence-level wording in Chapter 2, not claims, so they are not listed here; see `07_CHANGE_LOG_AND_SCIENCE_DIFF.md` §4.)
 - 0 unsupported.
 - No claim describes offline evaluation as live deployment.
 - No claim of superiority over frameworks that were not run experimentally. MELON, Task Shield, CapLite, ToolFence, AuthGraph and AgentCap appear only as literature, and their numbers are never compared with the thesis's.

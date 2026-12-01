@@ -1,1 +1,1 @@
-580 table words checked; 0 with fewer occurrences in the PDF
+606 table words checked; 0 with fewer occurrences in the PDF

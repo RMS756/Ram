@@ -1,6 +1,6 @@
 # PDF Font Verification
 
-**Date:** 1 December 2026. **File checked:** `thesis/REM_Thesis_Submission_2026.pdf` (136 pages after the academic-review edits).
+**Date:** 1 December 2026. **File checked:** `thesis/REM_Thesis_Submission_2026.pdf` (139 pages after the final-closure edits).
 
 **Tool:** `tools/verify_pdf_fonts.py`. It reads the fonts actually embedded in the PDF with `pdffonts`, not the fonts declared in the DOCX. It accepts only Times New Roman and Simplified Arabic families.
 

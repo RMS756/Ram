@@ -1,5 +1,7 @@
 # Student Submission Checklist
 
+**Verified status (1 December 2026):** none of the items below is complete. Every box is correctly unticked, and each needs the student or the Faculty. Verified scientific and formatting checks are listed in `ACADEMIC_REVIEW/11_FINAL_THESIS_READINESS_CHECKLIST.md`.
+
 Tick each item before submitting to the Faculty of Graduate Studies. Guide page numbers refer to the 2024 guide.
 
 ## A. Information to supply (see `09_Required_Personal_and_Institutional_Details.md`)

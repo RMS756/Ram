@@ -1,6 +1,6 @@
 # Placeholder Closure Report and Missing-Information Register
 
-**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026.docx` (136 pages after the academic-review edits).
+**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026.docx` (139 pages after the final-closure edits).
 
 **Rule followed:** no personal or institutional detail was invented. A value was filled only where a repository record supplied by the student gives it. Each filled value is listed for the student to confirm.
 
@@ -20,8 +20,8 @@
 | C1 | Supervisor name (cover) | 1 | [Supervisor name, as approved] | Prof. Omar Ahmad Alzubi | `REM_FINAL_THESIS/final_five_chapters/audit/UNRESOLVED_SUPERVISOR_DECISIONS.md`, item N-1: "The latest instruction names Prof. Omar Ahmad Alzubi as Supervisor and Dr. Husam Fakhouri as Co-Supervisor" |
 | C2 | Supervisor name (declaration) | iii | same | same | same |
 | C3 | Supervisor name (English abstract page) | xii | same | same | same |
-| C4 | Supervisor name (Arabic abstract) | 122 | [اسم المشرف كما هو معتمد] | أ.د. عمر أحمد الزعبي | same record, item N-3 (Arabic spellings) |
-| C5–C8 | Co-supervisor name (cover, declaration, English abstract, Arabic abstract) | 1, iii, xii, 122 | [Co-supervisor name, if any, as approved] / [اسم المشرف المشارك، إن وجد] | Dr. Husam Fakhouri / د. حسام فاخوري | same record, items N-1 and N-3 |
+| C4 | Supervisor name (Arabic abstract) | 125 | [اسم المشرف كما هو معتمد] | أ.د. عمر أحمد الزعبي | same record, item N-3 (Arabic spellings) |
+| C5–C8 | Co-supervisor name (cover, declaration, English abstract, Arabic abstract) | 1, iii, xii, 125 | [Co-supervisor name, if any, as approved] / [اسم المشرف المشارك، إن وجد] | Dr. Husam Fakhouri / د. حسام فاخوري | same record, items N-1 and N-3 |
 | C9 | Committee row 1 (Chairman) name | ii | [Name of Supervisor] | Prof. Omar Ahmad Alzubi | The committee model lists the supervisor as Chairman; name from C1 |
 | C10 | Committee row 2 (Co-chairman) name | ii | [Name of Co-supervisor] | Dr. Husam Fakhouri | As C9 |
 | C11 | Dedication | (page removed) | [Dedication: optional; …] | Page and its table-of-contents entry omitted | Guide, table-of-contents model (p. 13): "Dedication (if available)". To add one, put the text in `front.json` → `dedication` and rebuild; the page and TOC entry return automatically |

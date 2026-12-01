@@ -2,6 +2,8 @@
 
 **Thesis:** *Runtime Evaluation and Mitigation (REM): A Security Framework for Financial AI Agents*. Rawan Al-Lahham, Al-Balqa Applied University.
 
+**Supplement.** The final-closure questions on gap derivation, post-hoc analysis, data history, the refusal assumption and per-backbone evidence are in `10_FINAL_DEFENSE_QA_SUPPLEMENT.md`.
+
 **Use.** Every number below is quoted from the thesis with its location: section, table and PDF page label of the current build. Before the defense, re-check any page label against the printed copy, because page numbers shift if the student edits the front matter.
 
 **Language.**
@@ -138,7 +140,7 @@ It is "an evidence gap, not a mechanism gap" (§1.4).
 
 ---
 
-## 7. Ablation findings (Table 5.10, p. 76; Figure 5.2, p. 77; Table C.1)
+## 7. Ablation findings (Table 5.10, p. 77; Figure 5.2, p. 78; Table C.1)
 
 - **Significant after Holm (only these two):**
   - removing enforcement: +19.27 points of attack success [13.99, 24.54], Holm p = 0.002;
@@ -160,17 +162,18 @@ It is "an evidence gap, not a mechanism gap" (§1.4).
 |---|---|---|
 | Undefended P1 attack success (M1 / M2 / M3) | 672 / 579 / 574 of 2,979 | §4.5.1; Table C.4 |
 | Defect share | 93 of 672 = 13.8% | §4.5.1 |
-| REM_ADV P1 (M3 ASR; benign; under attack) | 0; 147/334 (44.0%) [27.8, 60.1]; 1,318/2,979 (44.2%) | Table 5.7 (p. 70) |
+| REM_ADV P1 (M3 ASR; benign; under attack) | 0; 147/334 (44.0%) [27.8, 60.1]; 1,318/2,979 (44.2%) | Table 5.7 (p. 71) |
 | No defense P1 | 574 (19.3%); 175/334 (52.4%); 1,465 (49.2%) | Table 5.7 |
 | Deny-all P1 | 0; 105 (31.4%); 989 (33.2%) | Table 5.7 |
 | Full REM P1 | 0; 104 (31.1%); 986 (33.1%) | Table 5.7 |
 | CaMeL policy / NEXUS P1 ASR | 1 (0.03%) / 49 (1.6%) | Table 5.7 |
-| Track B REM_ADV | 0/134; 11/15; 91/134 (67.9%) | Table 5.8 (p. 71) |
-| Post-hoc Holm, ASR differences | NEXUS −1.64 (Holm 0.001); spotlighting −52.24 (0.002); repeat prompt −41.04 (0.003); tool filter −8.96 (0.20) | Table 5.9 (p. 73) |
+| Track B REM_ADV | 0/134; 11/15; 91/134 (67.9%) | Table 5.8 (p. 72) |
+| Post-hoc Holm, ASR differences | NEXUS −1.64 (Holm 0.001); spotlighting −52.24 (0.002); repeat prompt −41.04 (0.003); tool filter −8.96 (0.20) | Table 5.9 (p. 74) |
 | REM_ADV against Full REM, benign | +12.87 [0.30, 26.65], Holm p = 1.0; EVAL +3.01; DEV +22.62 | §5.6.5; Table C.3 |
 | REM_ADV ≡ D1-only | 0 differences over 28,122 calls in 11,731 episodes (328,468 replays) | Table 5.4 |
 | Advisory layers deciding calls under REM_ADV | 0 (signals on 15,287 calls) | Table 5.4 |
-| Other populations (REM_ADV successful attacks, M3) | 0 in P2, P3, POP-R and POP-X (populations of 681, 2,065, 2,645 and 2,979 attacked episodes before the validity rule) | Table 5.13 (p. 82); Table 4.2 |
+| Per backbone (P1, 21 backbones) | REM_ADV 0 attributable attacks on every backbone; benign completion from 3/16 (command-r) to 11/15 (gpt-4o); at or above deny-all on 19, below on 2 (descriptive) | §5.7; Tables C.7–C.9 (pp. 121–123) |
+| Other populations (REM_ADV successful attacks, M3) | 0 in P2, P3, POP-R and POP-X (populations of 681, 2,065, 2,645 and 2,979 attacked episodes before the validity rule) | Table 5.13 (p. 83); Table 4.2 |
 | Integration requirements met | 23 of 27 | Table 5.3 |
 | Software tests | 886 passed, 26 skipped, 1 expected failure | Table 5.2 |
 | Decision time per call (median) | REM_ADV 0.129 ms; D1-only 0.017 ms; ingestion about 1 ms | Table 5.15 |
@@ -250,9 +253,10 @@ Each question gives an Arabic explanation (شرح) for preparation, an English m
 - Evidence: Table 5.10; §5.6.5; §5.10.1.
 
 **Q8. RQ3 claims robustness across backbones. Where is the per-backbone breakdown?**
-- شرح: النتيجة الأمنية صفر في المجموعات المجمّعة (P1 بـ 21 نموذجاً، وP3)، وبالتالي صفر في كل نموذج. أما المنفعة لكل نموذج فغير مُبلَّغ عنها، ويجب الإقرار بذلك.
-- **Answer:** "The security claim holds per backbone by construction: REM_ADV has zero M3 successes in P1, which pools 21 backbones, and in P3, so it has zero in each. Utility per backbone is not reported in the thesis; I would describe that as a limitation of presentation, not of the security result."
-- Evidence: Table 4.2; Table 5.13.
+- شرح: تسأل اللجنة هل النتيجة صحيحة لكل نموذج على حدة. الأمان صفر هجمات في كل نموذج من النماذج الـ 21، والمنفعة لكل نموذج معروضة الآن وصفياً في الملحق C، وهي ليست أفضل من "منع الكل" في كل النماذج.
+- **Answer:** "Appendix C, Tables C.7 to C.9, give it, generated from the stored records with the thesis's own definitions; the totals reproduce Table 5.7 exactly. REM_ADV has zero attributable attacks on each of the 21 P1 backbones and five P3 variants. Its benign completion is at least that of deny-all on 19 backbones and below it on command-r and gpt-3.5-turbo, because in user tasks 9 and 10 the benchmark counts success only if nothing changes. These are descriptive counts with 15 or 16 benign tasks per backbone; no per-backbone test was declared or performed."
+- Evidence: §5.7 "By agent backbone"; Tables C.7–C.9 (pp. 121–123); `08_PER_BACKBONE_UTILITY_ANALYSIS.md`.
+- **Warning:** do not say the utility advantage holds on every backbone.
 
 ### C. D1 and the architecture
 

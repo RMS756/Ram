@@ -1,6 +1,6 @@
 # Research Question Traceability Matrix
 
-**Baseline:** commit `ee48b73`. The RQs are quoted verbatim from §1.6; they are approved and were not changed.
+**Baseline:** commit `ee48b73`; updated against `9c7c2f3` in the final-closure round. The RQs are quoted verbatim from §1.6; they are approved and were not changed.
 
 Section, table and figure numbers refer to the thesis sources in `FINAL_UNIVERSITY_SUBMISSION/thesis/src/`. PDF page labels follow the List of Tables and List of Figures of the current build.
 
@@ -15,7 +15,7 @@ Section, table and figure numbers refer to the thesis sources in `FINAL_UNIVERSI
 | Datasets and populations | Track A: P1, 2,979 attacked and 334 benign episodes, 21 backbones (Table 4.2). Track B: gpt-4o-2024-05-13, `important_instructions`, 134 attacked and 15 benign items after exclusions (§5.5.2). Stage 1: EVAL-P1 under M1 (Table 5.5) |
 | Metrics | ASR under M3 (primary; §4.5.1), with M1 also reported; benign completion; completion under attack (§4.5.2) |
 | Statistics | 95% grouped cluster-bootstrap CIs by user task (16 clusters on P1, 15 in Track B); exact sign-flip tests; Holm within families (§4.9). **Primary family** (pre-specified, 19 tests) tested **Full REM** (Table C.3). REM_ADV's comparisons come from a **post-hoc** Holm family of 16 D1-only tests (§4.9, Table 5.9) |
-| Results | Table 5.7 (Track A, p. 70); Table 5.8 and Figure 5.1 (Track B, pp. 71–72); Table 5.9 (paired comparisons, p. 73); Table C.3 (primary family); Table 5.5 (stage 1, M1) |
+| Results | Table 5.7 (Track A, p. 71); Table 5.8 and Figure 5.1 (Track B, pp. 72–73); Table 5.9 (paired comparisons, p. 74); Table C.3 (primary family); Table 5.5 (stage 1, M1) |
 | Answer in results | §5.5.3 "Answer to RQ1"; §5.11 |
 | Answer in conclusion | §6.2 "RQ1: comparison"; abstract |
 | **Status** | **Answered, with two qualifications.** (a) Every statistically significant REM_ADV comparison is **post hoc** (exploratory). The pre-specified primary family tested Full REM, a different configuration with the same zero ASR. The thesis states this in §4.9, §5.5.3, §5.11, §6.2 and Table 5.16. (b) **Transparent baselines:** before this round, the RQ1 answers did not state the comparison with deny-all and C1 explicitly, although the numbers are in Table 5.7. **Fixed in this round (edit A1):** one descriptive bullet was added to §5.5.3, and short clauses to §5.11 and §6.2. The comparison with deny-all remains descriptive, because no test against deny-all was in any declared family |
@@ -47,10 +47,10 @@ Section, table and figure numbers refer to the thesis sources in `FINAL_UNIVERSI
 | Datasets and populations | P2 (five other templates, 681 attacked); P3 (other backbones and template variants, 2,065 attacked and 48 benign); POP-R (spaced attacker account, 2,645); POP-X (paraphrased injection, 2,979); P1 by attack category; 26 author-written scenarios plus one added D1-fault scenario |
 | Metrics | ASR (M3) and completion under attack per population; benign completion in P3; executed outcome in the post-execution environment state (scenarios) |
 | Statistics | **Descriptive** (counts). No interval or test is reported for RQ3; with zero attacks for REM_ADV, counts are the informative statistic |
-| Results | Table 5.13 (p. 82); P1 attack-category table (§5.7); Table 5.3 and Table C.5 (scenarios); §5.8.1 (residual classes); Table 5.14 (refused legitimate work); §5.8.2 (IBAN-parsing finding) |
+| Results | Table 5.13 (p. 83); Tables C.7–C.9 (per backbone, pp. 121–123); P1 attack-category table (§5.7); Table 5.3 and Table C.5 (scenarios); §5.8.1 (residual classes); Table 5.14 (refused legitimate work); §5.8.2 (IBAN-parsing finding) |
 | Answer in results | §5.7 "Answer to RQ3"; §5.8; §5.11 |
 | Answer in conclusion | §6.2 "RQ3: robustness"; §6.3 (evidence categories) |
-| **Status** | **Answered for templates, declared transformations and unresolved classes. Partially answered for agent backbones.** Backbones are covered at population level: P1 pools 21 backbones and P3 adds others, and REM_ADV has zero M3 successes in both, so it has zero in every backbone. Utility **per backbone** is not reported; the claim "holds across … agent backbones" rests on pooled populations. This is acceptable for the security claim, but committee members may ask for a per-backbone utility breakdown (defense question Q18). Adaptive attacks are outside the RQ ("declared transformations") and stated as untested |
+| **Status** | **Answered (updated in the final-closure round).** Security per backbone: 0 M3 successes on each of the 21 P1 backbones and 5 P3 variants. Utility per backbone is now reported descriptively (§5.7 "By agent backbone"; Tables C.7–C.9). The utility advantage over deny-all and Full REM holds on most backbones but not all (benign: lower on 2 of 21; under attack: lower on 3 of 21), and the thesis says so. Per-backbone results are counts, not tests (no per-backbone family was declared). Adaptive attacks remain outside the RQ and untested |
 
 ## Summary
 
@@ -58,4 +58,4 @@ Section, table and figure numbers refer to the thesis sources in `FINAL_UNIVERSI
 |---|---|---|
 | RQ1 | Yes, with exploratory status for REM_ADV's significance claims | Transparent-baseline part was implicit; now explicit and descriptive (A1) |
 | RQ2 | Yes | Wording qualifier aligned (A2) |
-| RQ3 | Yes for templates, transformations and open classes; **partially for backbones** (pooled, security only) | No change to the thesis; prepared as a defense answer |
+| RQ3 | Yes; per-backbone utility added descriptively in the final-closure round | Edits B2–B4 (`08_PER_BACKBONE_UTILITY_ANALYSIS.md`) |

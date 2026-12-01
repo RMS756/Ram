@@ -33,6 +33,7 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 
 **RQ3: robustness.**
 - The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.
+- On each of the 21 P1 backbones no attributable attack succeeded; benign completion was at or above deny-all on 19 and below it on two (descriptive; Appendix C).
 - Three attack classes remain open:
   - operation substitution;
   - duplicate payments to known payees;
@@ -104,7 +105,7 @@ For anyone building a financial agent that calls tools:
    - a currency schema, the third blocked item, evaluated on an environment that exposes currency;
    - a new check of payment content (exfiltration to a legitimate payee), which is not yet designed.
 2. **Re-examine the sensitive-egress indicator as an enforcing check** on a benchmark that contains exfiltration to legitimate payees, as a new, separately evaluated version.
-3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules.
+3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules and the agent's response to a refusal (retries, reformulated calls, alternative tools and task recovery), measured on executed outcomes.
 4. **Evaluate on fresh data**: other suites and benchmarks, and a population frozen in advance and not analysed before.
 5. **Study context-dependent tasks** in which a payee legitimately comes from a document, together with the confirmation such tasks would need.
 6. **Give the transaction-integrity rules an evidence source independent of provenance,** such as a typed transaction intent captured from the user (Gong *et al.*, 2026), so that a failure of one source does not defeat both parts of the decision.

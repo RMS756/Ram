@@ -3,6 +3,7 @@
 set -u
 S=FINAL_UNIVERSITY_SUBMISSION; L=$S/validation_logs; T=$S/thesis/tools
 PY='import sys; sys.modules["cryptography"]=None; import runpy; sys.argv=[sys.argv[1]]; runpy.run_path(sys.argv[0], run_name="__main__")'
+python3 FINAL_UNIVERSITY_SUBMISSION/tools/per_backbone_analysis.py > $L/per_backbone_analysis.out.txt
 python3 $S/tools/apply_submission_edits.py
 python3 $S/tools/make_submission_figures.py
 python3 $T/make_appendix_c.py && python3 $T/references.py && python3 $T/check_citations.py > $L/citation_check.txt

@@ -1,4 +1,12 @@
-# Change Log and Scientific-Content Diff (academic review)
+# Change Log and Scientific-Content Diff
+
+**Contents.**
+- Part 1: academic-review round (edits A1–A8, against `ee48b73`).
+- Part 2: final-closure round (edits B1–B7, against `9c7c2f3`), with the reconciliation of all edits.
+
+**Naming.** "Edit A1–A8" and "edit B1–B7" are review edits. They are unrelated to the thesis's threat-model **assumptions A1–A6** (§4.2) and to arm names such as B0.
+
+# Part 1: Academic-review round
 
 **Baseline:** commit `ee48b73`. **Mechanism:** the edits are added to `FINAL_UNIVERSITY_SUBMISSION/tools/apply_submission_edits.py` (section 5, "Academic-review edits"). Each is an exact, logged string replacement, recorded in `submission_edits_applied.json` (35 edits in total, 15 of them from this round). The full rebuild and every check run with `tools/rebuild_and_check.sh`.
 
@@ -54,3 +62,74 @@ Full machine output: `scientific_content_diff_vs_ee48b73.txt`.
 **DOCX and PDF.**
 - The DOCX was regenerated: `thesis/REM_Thesis_Submission_2026.docx`. Its formatting was verified by the checks above, and it declares the required fonts.
 - The PDF is a **layout preview only**. Its fonts are not verified as compliant, so it is not presented as a final PDF.
+
+
+# Part 2: Final-closure round (against `9c7c2f3`)
+
+## 4. Reconciliation of all review edits (A1–A8, B1–B7)
+
+**The A1–A7 discrepancy.**
+- The academic-review round made **eight** edits, A1–A8. All eight are logged in `submission_edits_applied.json` and present in the sources (verified programmatically: every logged new text occurs in its file).
+- The source of the "A1–A7" reading was `03_SCIENTIFIC_CLAIM_AUDIT.md` §8, which listed "A1–A5 and A7". That was the subset that corrected *claims*; A6 and A8 corrected evidence-level wording in Chapter 2, not claims.
+- The audit now says so explicitly, and every count in the README and reports reads "A1–A8".
+
+| Edit | Thesis section | Description | Purpose | Evidence applied | Changes scientific meaning? |
+|---|---|---|---|---|---|
+| A1 | §5.5.3; §5.11; §6.2 | Transparent-baseline comparison stated (deny-all 0 / 105 / 989 against REM_ADV 0 / 147 / 1,318; C1 four attacks); "not tested" | Complete RQ1's answer from numbers already in Table 5.7 | Present in `ch5.md` (2 places) and `ch6.md` | No: states existing results; marked descriptive |
+| A2 | §5.11 (RQ2) | "reduce completion in the point estimates (not statistically significant after Holm adjustment)" | Qualifier alignment | Present in `ch5.md` | No: removes an overstatement |
+| A3 | §5.7 | NEXUS recurring-payment sentence reworded (49 of 50) | Remove ambiguity | Present in `ch5.md` | No |
+| A4 | §5.10.4 | "in point estimates … not significant" | Remove over-reading | Present in `ch5.md` | No: removes an overstatement |
+| A5 | §2.7.1; §2.8.2; §2.11.1 | NEXUS repository statement made precise | Source accuracy | Present in `ch2.md` (3 places) | No |
+| A6 | §2.12.1, Table 2.3 | Limitations marked *(authors)*, *(this review)* or *(public issue reports)* | Separate stated limits from observations | Present in `ch2.md` (4 places) | No |
+| A7 | §5.1 | "92 checks" → "95 checks" | Current script count | Present in `ch5.md` | No (verification count only) |
+| A8 | §2.1 | "Abstract or bibliographic record only" | Exact evidence level | Present in `ch2.md` | No |
+| B1 | §4.3, "Validity rule" | Loader exclusions of P1 stated (AM-1 21; errored 5; replay disagreement 21 = 19 attacked + 2 benign). POP-R and POP-X derive from P1. No further exclusion in stage 4 | **Methodological clarification:** the old wording "P1, POP-R and POP-X have no exclusions" was true only of the stage-4 run | Present in `ch4.md`; counts traced in `08_…ANALYSIS.md` §3 | No result changes. It corrects an inaccurate description of the data |
+| B2 | §5.7, new paragraph "By agent backbone" | Per-backbone security and utility summary, including the two backbones below deny-all and the task 9/10 mechanism | **New descriptive analysis from existing data** (RQ3) | Present in `ch5.md` | Adds a qualification: the utility advantage is not uniform across backbones. No pooled result changes |
+| B3 | §5.7 "Answer to RQ3"; §6.2 RQ3 | Per-backbone qualification of the RQ3 answer | Same as B2 | Present in `ch5.md` and `ch6.md` | As B2 |
+| B4 | Appendix C, new §C.6, Tables C.7–C.9 | Generated count tables per backbone | **New descriptive analysis from existing data** | Template edit plus generated `appendices.md`; Tables C.7–C.9 in the List of Tables | As B2 |
+| B5 | Table 5.11 (2 cells); §5.6.5 table (2 rows); §5.10.4 | Family of each significance statement named; interval-versus-test discrepancy at +12.87 explained | **Methodological clarification** (Priority B) | Present in `ch5.md` (5 places) | No: no value changes |
+| B6 | §4.3 | Dated data history: P1 and P2 from October 2026; P3 from 11 November; POP-R and POP-X from 27 November; protocols on 29–30 November | **Methodological clarification** (Priority C) | Present in `ch4.md` | No |
+| B7 | §4.4.1; §6.6 (3) | Consequences of the replay assumption (retry, reformulate, other tool, abandon or recover), and future evaluation of post-refusal behaviour | **Methodological clarification** (Priority D) | Present in `ch4.md` and `ch6.md` | No: states an untested limitation |
+
+**The page-98 paragraph (Priority E).**
+- No edit was needed.
+- After B1–B7 the pagination changed: §6.7 now begins at the top of page 99 and is complete on it, and no page in Chapters 1–6 holds a stray line.
+- One edit was tried and **withdrawn**: a per-backbone clause in §5.11. It pushed two lines of §5.11 onto a page of their own. The same qualification already appears in the §5.7 RQ3 answer and in §6.2.
+
+## 5. Scientific-content diff against `9c7c2f3`
+
+Full output: `scientific_content_diff_vs_9c7c2f3.txt`.
+
+| Item | Changed lines | Kind |
+|---|---|---|
+| `ch1.md`, `ch2.md`, `ch3.md`, `references.md` | 0 | — |
+| `ch4.md` | 6 (B1, B6, B7) | Methodological clarification |
+| `ch5.md` | 13 (B2, B3, B5) | B2 and B3: new descriptive analysis from existing data; B5: methodological clarification |
+| `ch6.md` | 3 (B3, B7) | Descriptive analysis; methodological clarification |
+| `appendices.md` | 73 (B4: §C.6, Tables C.7–C.9) | New descriptive analysis from existing data |
+| Abstracts, front matter, figures, RQs | Identical | — |
+
+**Numbers.**
+- Every new number is either:
+  - a per-backbone count from `validation_logs/per_backbone_analysis.json`;
+  - a loader-exclusion count (`results/pilot/dataset_summary.json`; `experiments/pilot/run_main.py` `agree`);
+  - a date from the git history.
+- No stored result was changed. The per-backbone totals reproduce Table 5.7.
+
+## 6. Rebuilt document and checks (final-closure round)
+
+| Check | Result |
+|---|---|
+| Pages | 139 in total; **122 excluding appendices** (limit 250) |
+| Chapter 5 numbers against stored outputs | 95 checks, 0 failures |
+| Headline traces | 18 of 18 |
+| TOC and lists | 134 entries, 0 wrong pages (Tables C.7–C.9 added) |
+| Table tokens | 606 checked, 0 broken |
+| Tables too wide for their columns | None |
+| Citations | 52 cited, 0 uncited, 0 unmatched |
+| Software tests | 886 passed, 26 skipped, 1 expected failure |
+| PDF fonts | **NOT COMPLIANT** (Liberation Serif and DejaVu Sans; neither required font is installed here) |
+
+**DOCX and PDF.**
+- The DOCX was regenerated, and its layout was verified by the checks above.
+- The PDF remains a layout preview only.

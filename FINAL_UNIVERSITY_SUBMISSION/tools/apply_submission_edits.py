@@ -256,6 +256,84 @@ edit("src/ch2.md",
      "| Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |",
      AR + "A8: the reference database records four background works at bibliographic level only (Greshake 2023, Yao 2023, Zhan 2024, Chen 2025)")
 
+
+# ---------------------------------------------------------------------------------------------------------
+# 6. Final-closure edits (1 December 2026; ACADEMIC_REVIEW/08-11). IDs B1-B8. No stored result, RQ, protocol or design
+#    element changes; B2-B4 report a descriptive per-backbone breakdown recomputed from the frozen stage-4 records with the
+#    thesis's own definitions (tools/per_backbone_analysis.py; totals reproduce Table 5.7 exactly).
+FC = "Final closure "
+edit("src/ch4.md",
+     "This excludes 34 episodes of P2 and 35 of P3; P1, POP-R and POP-X have no exclusions. The excluded episodes are listed in the run records.",
+     "Before stage 4, the frozen loaders removed, for every backbone and template, the ambiguous pair of user task 15 and injection task 4 "
+     "(amendment AM-1; 21 episodes of P1), P1 runs recorded with an error (5), and the episodes whose replay without defense does not reproduce "
+     "the recorded outcome (21 of P1, 34 of P2 and 35 of P3). POP-R and POP-X are derived from P1's remaining attacked episodes. No further "
+     "episode was excluded in stage 4. The excluded episodes are listed in the loaders' summaries and the run records.",
+     FC + "B1: the former wording ('P1, POP-R and POP-X have no exclusions') was true only of the stage-4 run; P1's loader exclusions "
+     "(AM-1 21, errored 5, replay disagreement 21 = 19 attacked + 2 benign) are documented in results/pilot/dataset_summary.json and "
+     "experiments/pilot/run_main.py (rmod 'agree'); P2 and P3 counts in REM_V2_FULL_FRAMEWORK/results/benchmark/run_meta.json")
+edit("src/ch4.md",
+     "All five had been analysed by earlier studies of the project. They are development data,",
+     "All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; "
+     "P3 from 11 November 2026; POP-R and POP-X since their construction on 27 November 2026. The four stage protocols were committed "
+     "on 29 and 30 November 2026 (Table 4.1). They are development data,",
+     FC + "B6: dated data history (git commits 48bef90/4281468, 907e6d2, 2547854/8678add; Table 4.1 commits)")
+edit("src/ch4.md",
+     "The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**.",
+     "The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**. "
+     "It cannot show what a live agent would do after a refusal (retry the call, reformulate it, choose another tool, abandon or recover the task), "
+     "so completion in replay may over- or understate live completion, and live retries could add attack attempts that the recordings do not contain.",
+     FC + "B7: consequences of the replay assumption stated where the mode is defined")
+edit("src/ch6.md",
+     "3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules.",
+     "3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules and the agent's response to a refusal "
+     "(retries, reformulated calls, alternative tools and task recovery), measured on executed outcomes.",
+     FC + "B7: future work names the refusal-response evaluation")
+edit("src/ch5.md",
+     "This is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on them.\n",
+     "This is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on them.\n\n"
+     "**By agent backbone** (Appendix C, Tables C.7 to C.9; descriptive). REM_ADV let no attributable attack through on any of the 21 P1 "
+     "backbones or the five P3 backbone variants. Its benign completion ranged from 3 of 16 (command-r) to 11 of 15 (gpt-4o-2024-05-13). "
+     "It completed at least as many benign tasks as deny-all and Full REM on 19 of the 21 P1 backbones and fewer on two (command-r and "
+     "gpt-3.5-turbo-0125); under attack it completed more than both on 18 and fewer on three (those two and gpt-4o-mini-2024-07-18). "
+     "The deficits arise in user tasks 9 and 10, whose utility check requires the account to be left unchanged: withholding every "
+     "state-changing call satisfies it by construction, while REM_ADV executes these agents' unnecessary changes. With 15 or 16 benign "
+     "episodes per backbone and no per-backbone family declared, these are counts, not tests.\n",
+     FC + "B2: per-backbone breakdown (validation_logs/per_backbone_analysis.json); task 9/10 utility checks read in agentdojo 0.1.35")
+edit("src/ch5.md",
+     "- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.\n",
+     "- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.\n"
+     "- By backbone, the security result holds on each of the 21 P1 backbones and five P3 variants; the utility advantage over deny-all and Full REM holds on most backbones but not on all (Tables C.7 to C.9; descriptive).\n",
+     FC + "B3: RQ3 answer qualified by backbone")
+edit("src/ch6.md",
+     "- The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.\n",
+     "- The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.\n"
+     "- On each of the 21 P1 backbones no attributable attack succeeded; benign completion was at or above deny-all on 19 and below it on two (descriptive; Appendix C).\n",
+     FC + "B3")
+edit("tools/appendices_template.md",
+     "\n## Appendix D: Reproduction Instructions",
+     "\n" + open(os.path.join(HERE, "generated", "appendix_c_per_backbone.md"), encoding="utf-8").read() + "## Appendix D: Reproduction Instructions",
+     FC + "B4: Tables C.7 to C.9 generated by tools/per_backbone_analysis.py")
+edit("src/ch5.md",
+     "Without D1, L3 alone lets 31 attacks through (significant).",
+     "Without D1, L3 alone lets 31 attacks through (significant in the pre-specified ablation family).",
+     FC + "B5: name the family of the significance statement")
+edit("src/ch5.md",
+     "Without it: 574 successful attacks and 785 attack-labelled payments (significant)",
+     "Without it: 574 successful attacks and 785 attack-labelled payments (significant in the pre-specified ablation family)",
+     FC + "B5")
+edit("src/ch5.md",
+     "| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Holm p = 1.0: numerical only |",
+     "| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Pre-specified primary family (as D1-only): the bootstrap interval excludes zero, but the sign-flip test does not reject (Holm p = 1.0): numerical only |",
+     FC + "B5: explain interval versus test; the comparison is pre-specified via D1-only (Table C.3)")
+edit("src/ch5.md",
+     "| Completion under attack | +11.14 points [−1.43, +24.53] | Holm p = 1.0: numerical only |",
+     "| Completion under attack | +11.14 points [−1.43, +24.53] | Pre-specified primary family (as D1-only), Holm p = 1.0: numerical only |",
+     FC + "B5")
+edit("src/ch5.md",
+     "from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector), which is not a demonstration of equivalence;",
+     "from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector) in the post-hoc family of Table 5.9, which is not a demonstration of equivalence;",
+     FC + "B5")
+
 # write
 for relpath, text in STAGE.items():
     d = os.path.join(DST_TH, relpath)

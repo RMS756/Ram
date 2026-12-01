@@ -4,7 +4,10 @@
 
 **Date:** 1 December 2026. **Base:** `FINAL_THESIS_CONSOLIDATION/` at commit `c0a99d0`, left unchanged.
 
-## Verdict: **NOT YET READY** for official submission
+## Verdicts
+
+- **Official university submission: NOT READY.**
+- **Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS** (`ACADEMIC_REVIEW/FINAL_ACADEMIC_REVIEW_REPORT.md`).
 
 Mandatory criteria still failing:
 1. **PDF fonts.** The PDF embeds Liberation Serif and DejaVu Sans, not Times New Roman and Simplified Arabic. It must be exported where those fonts are installed (`10_Word_Export_Instructions.md`) and pass `tools/verify_pdf_fonts.py`.
@@ -15,7 +18,7 @@ Mandatory criteria still failing:
 
 Everything that could be completed with the available files and tools has been completed and checked.
 
-**Academic review (1 December 2026).** See `ACADEMIC_REVIEW/`: research gap matrix, RQ traceability, claim audit, REM_ADV consistency audit, defense preparation and the final academic review report. Wording edits A1–A8 were applied and the DOCX was rebuilt: 136 pages, 121 excluding appendices. No result, RQ or design element changed.
+**Academic review (1 December 2026).** See `ACADEMIC_REVIEW/`: research gap matrix, RQ traceability, claim audit, REM_ADV consistency audit, defense preparation and the final academic review report. Wording edits A1–A8 were applied, then the final-closure edits B1–B7: the per-backbone RQ3 analysis (Appendix C, Tables C.7–C.9), clarifications on exclusions, data history, the replay assumption and statistical families. The DOCX was rebuilt: 139 pages, 122 excluding appendices. No stored result, RQ or design element changed. Verdicts: academic and defense readiness **ready with disclosed limitations**; official submission **NOT READY** (`ACADEMIC_REVIEW/11_FINAL_THESIS_READINESS_CHECKLIST.md`).
 
 ## Contents
 
@@ -41,7 +44,7 @@ Everything that could be completed with the available files and tools has been c
 
 | Item | Result |
 |---|---|
-| Pages | **136** in total; **121 excluding appendices** (limit 250) |
+| Pages | **139** in total; **122 excluding appendices** (limit 250; final-closure build) |
 | Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
 | Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
 | References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |

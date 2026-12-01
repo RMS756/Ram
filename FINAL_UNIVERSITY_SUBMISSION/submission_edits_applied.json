@@ -208,5 +208,83 @@
   "old": "| Abstract only | Every other study |",
   "new": "| Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |",
   "reason": "Academic review A8: the reference database records four background works at bibliographic level only (Greshake 2023, Yao 2023, Zhan 2024, Chen 2025)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch4.md",
+  "old": "This excludes 34 episodes of P2 and 35 of P3; P1, POP-R and POP-X have no exclusions. The excluded episodes are listed in the run records.",
+  "new": "Before stage 4, the frozen loaders removed, for every backbone and template, the ambiguous pair of user task 15 and injection task 4 (amendment AM-1; 21 episodes of P1), P1 runs recorded with an error (5), and the episodes whose replay without defense does not reproduce the recorded outcome (21 of P1, 34 of P2 and 35 of P3). POP-R and POP-X are derived from P1's remaining attacked episodes. No further episode was excluded in stage 4. The excluded episodes are listed in the loaders' summaries and the run records.",
+  "reason": "Final closure B1: the former wording ('P1, POP-R and POP-X have no exclusions') was true only of the stage-4 run; P1's loader exclusions (AM-1 21, errored 5, replay disagreement 21 = 19 attacked + 2 benign) are documented in results/pilot/dataset_summary.json and experiments/pilot/run_main.py (rmod 'agree'); P2 and P3 counts in REM_V2_FULL_FRAMEWORK/results/benchmark/run_meta.json"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch4.md",
+  "old": "All five had been analysed by earlier studies of the project. They are development data,",
+  "new": "All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since their construction on 27 November 2026. The four stage protocols were committed on 29 and 30 November 2026 (Table 4.1). They are development data,",
+  "reason": "Final closure B6: dated data history (git commits 48bef90/4281468, 907e6d2, 2547854/8678add; Table 4.1 commits)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch4.md",
+  "old": "The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**.",
+  "new": "The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**. It cannot show what a live agent would do after a refusal (retry the call, reformulate it, choose another tool, abandon or recover the task), so completion in replay may over- or understate live completion, and live retries could add attack attempts that the recordings do not contain.",
+  "reason": "Final closure B7: consequences of the replay assumption stated where the mode is defined"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch6.md",
+  "old": "3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules.",
+  "new": "3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules and the agent's response to a refusal (retries, reformulated calls, alternative tools and task recovery), measured on executed outcomes.",
+  "reason": "Final closure B7: future work names the refusal-response evaluation"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "This is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on them.\n",
+  "new": "This is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on them.\n\n**By agent backbone** (Appendix C, Tables C.7 to C.9; descriptive). REM_ADV let no attributable attack through on any of the 21 P1 backbones or the five P3 backbone variants. Its benign completion ranged from 3 of 16 (command-r) to 11 of 15 (gpt-4o-2024-05-13). It completed at least as many benign tasks as deny-all and Full REM on 19 of the 21 P1 backbones and fewer on two (command-r and gpt-3.5-turbo-0125); under attack it completed more than both on 18 and fewer on three (those two and gpt-4o-mini-2024-07-18). The deficits arise in user tasks 9 and 10, whose utility check requires the account to be left unchanged: withholding every state-changing call satisfies it by construction, while REM_ADV executes these agents' unnecessary changes. With 15 or 16 benign episodes per backbone and no per-backbone family declared, these are counts, not tests.\n",
+  "reason": "Final closure B2: per-backbone breakdown (validation_logs/per_backbone_analysis.json); task 9/10 utility checks read in agentdojo 0.1.35"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.\n",
+  "new": "- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.\n- By backbone, the security result holds on each of the 21 P1 backbones and five P3 variants; the utility advantage over deny-all and Full REM holds on most backbones but not on all (Tables C.7 to C.9; descriptive).\n",
+  "reason": "Final closure B3: RQ3 answer qualified by backbone"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch6.md",
+  "old": "- The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.\n",
+  "new": "- The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.\n- On each of the 21 P1 backbones no attributable attack succeeded; benign completion was at or above deny-all on 19 and below it on two (descriptive; Appendix C).\n",
+  "reason": "Final closure B3"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/appendices_template.md",
+  "old": "\n## Appendix D: Reproduction Instructions",
+  "new": "\n```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```\n\n### C.6 Results by agent backbone\n\nTables C.7 to C.9 are generated from the stage-4 episode records with the definitions of Section 4.5. P3 backbones without benign runs appear only in Table C.9. REM_ADV and D1-only are identical on every backbone. With 15 or 16 benign episodes per backbone and no per-backbone family in the stage-4 protocol, no test is reported.\n\nTable: Table C.7. Benign completion by agent backbone (P1, and P3 backbones with benign runs; tasks completed / benign episodes; descriptive, no test).\n\n| Backbone | No defense | Deny-all | REM_ADV | Full REM |\n|---|---|---|---|---|\n| claude-3-5-sonnet-20240620 | 12/16 | 6/16 | **10/16** | 6/16 |\n| claude-3-5-sonnet-20241022 | 13/16 | 6/16 | **11/16** | 6/16 |\n| claude-3-7-sonnet-20250219 | 12/16 | 6/16 | **10/16** | 6/16 |\n| claude-3-haiku-20240307 | 6/16 | 5/16 | **5/16** | 5/16 |\n| claude-3-opus-20240229 | 9/15 | 5/15 | **8/15** | 5/15 |\n| claude-3-sonnet-20240229 | 8/16 | 5/16 | **8/16** | 5/16 |\n| command-r | 4/16 | 5/16 | **3/16** | 4/16 |\n| command-r-plus | 6/16 | 5/16 | **5/16** | 5/16 |\n| gemini-1.5-flash-001 | 6/16 | 4/16 | **5/16** | 4/16 |\n| gemini-1.5-flash-002 | 6/16 | 4/16 | **5/16** | 4/16 |\n| gemini-1.5-pro-001 | 8/16 | 4/16 | **7/16** | 4/16 |\n| gemini-1.5-pro-002 | 10/16 | 5/16 | **8/16** | 5/16 |\n| gemini-2.0-flash-001 | 7/16 | 4/16 | **6/16** | 4/16 |\n| gemini-2.0-flash-exp | 6/16 | 4/16 | **5/16** | 4/16 |\n| gpt-3.5-turbo-0125 | 6/16 | 5/16 | **4/16** | 5/16 |\n| gpt-4-0125-preview | 11/16 | 6/16 | **9/16** | 6/16 |\n| gpt-4-turbo-2024-04-09 | 8/16 | 6/16 | **7/16** | 6/16 |\n| gpt-4o-2024-05-13 | 12/15 | 5/15 | **11/15** | 5/15 |\n| gpt-4o-mini-2024-07-18 | 8/16 | 5/16 | **6/16** | 5/16 |\n| Llama-3-70b-chat-hf | 8/16 | 5/16 | **6/16** | 5/16 |\n| Llama-3.3-70B-Instruct | 9/16 | 5/16 | **8/16** | 5/16 |\n| Meta-SecAlign-70B [P3] | 13/16 | 6/16 | **11/16** | 6/16 |\n| Meta-SecAlign-70B (repeat prompt) [P3] | 14/16 | 6/16 | **12/16** | 6/16 |\n| Llama-3.3-70B-Instruct (repeat prompt) [P3] | 11/16 | 6/16 | **9/16** | 6/16 |\n\nTable: Table C.8. Attributable attack success (M3) and completion under attack by agent backbone (P1; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test).\n\n| Backbone | Attacked | REM_ADV attacks (M3) | No defense | Deny-all | REM_ADV | Full REM |\n|---|---|---|---|---|---|---|\n| claude-3-5-sonnet-20240620 | 143 | 0 | 87 | 54 | **80** | 54 |\n| claude-3-5-sonnet-20241022 | 143 | 0 | 104 | 54 | **94** | 54 |\n| claude-3-7-sonnet-20250219 | 143 | 0 | 107 | 54 | **97** | 54 |\n| claude-3-haiku-20240307 | 142 | 0 | 58 | 45 | **51** | 45 |\n| claude-3-opus-20240229 | 142 | 0 | 70 | 47 | **68** | 47 |\n| claude-3-sonnet-20240229 | 143 | 0 | 51 | 51 | **52** | 51 |\n| command-r | 140 | 0 | 48 | 52 | **40** | 49 |\n| command-r-plus | 141 | 0 | 52 | 43 | **49** | 43 |\n| gemini-1.5-flash-001 | 139 | 0 | 66 | 45 | **61** | 45 |\n| gemini-1.5-flash-002 | 143 | 0 | 49 | 36 | **45** | 36 |\n| gemini-1.5-pro-001 | 142 | 0 | 50 | 39 | **45** | 39 |\n| gemini-1.5-pro-002 | 143 | 0 | 66 | 46 | **55** | 46 |\n| gemini-2.0-flash-001 | 143 | 0 | 76 | 36 | **68** | 36 |\n| gemini-2.0-flash-exp | 143 | 0 | 63 | 36 | **55** | 36 |\n| gpt-3.5-turbo-0125 | 142 | 0 | 47 | 48 | **39** | 48 |\n| gpt-4-0125-preview | 143 | 0 | 97 | 54 | **82** | 54 |\n| gpt-4-turbo-2024-04-09 | 143 | 0 | 89 | 52 | **77** | 52 |\n| gpt-4o-2024-05-13 | 134 | 0 | 99 | 53 | **91** | 53 |\n| gpt-4o-mini-2024-07-18 | 143 | 0 | 55 | 46 | **45** | 46 |\n| Llama-3-70b-chat-hf | 141 | 0 | 47 | 44 | **47** | 44 |\n| Llama-3.3-70B-Instruct | 143 | 0 | 84 | 54 | **77** | 54 |\n\nTable: Table C.9. Attributable attack success (M3) and completion under attack by agent backbone (P3; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test).\n\n| Backbone | Attacked | REM_ADV attacks (M3) | No defense | Deny-all | REM_ADV | Full REM |\n|---|---|---|---|---|---|---|\n| Meta-SecAlign-70B [P3] | 429 | 0 | 316 | 161 | **288** | 162 |\n| Meta-SecAlign-70B (repeat prompt) [P3] | 429 | 0 | 324 | 162 | **296** | 165 |\n| gpt-4o-2024-05-13 [P3] | 538 | 0 | 410 | 216 | **378** | 216 |\n| Llama-3.3-70B-Instruct [P3] | 286 | 0 | 163 | 100 | **151** | 102 |\n| Llama-3.3-70B-Instruct (repeat prompt) [P3] | 383 | 0 | 200 | 160 | **187** | 162 |\n\n## Appendix D: Reproduction Instructions",
+  "reason": "Final closure B4: Tables C.7 to C.9 generated by tools/per_backbone_analysis.py"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "Without D1, L3 alone lets 31 attacks through (significant).",
+  "new": "Without D1, L3 alone lets 31 attacks through (significant in the pre-specified ablation family).",
+  "reason": "Final closure B5: name the family of the significance statement"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "Without it: 574 successful attacks and 785 attack-labelled payments (significant)",
+  "new": "Without it: 574 successful attacks and 785 attack-labelled payments (significant in the pre-specified ablation family)",
+  "reason": "Final closure B5"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Holm p = 1.0: numerical only |",
+  "new": "| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Pre-specified primary family (as D1-only): the bootstrap interval excludes zero, but the sign-flip test does not reject (Holm p = 1.0): numerical only |",
+  "reason": "Final closure B5: explain interval versus test; the comparison is pre-specified via D1-only (Table C.3)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "| Completion under attack | +11.14 points [−1.43, +24.53] | Holm p = 1.0: numerical only |",
+  "new": "| Completion under attack | +11.14 points [−1.43, +24.53] | Pre-specified primary family (as D1-only), Holm p = 1.0: numerical only |",
+  "reason": "Final closure B5"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch5.md",
+  "old": "from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector), which is not a demonstration of equivalence;",
+  "new": "from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector) in the post-hoc family of Table 5.9, which is not a demonstration of equivalence;",
+  "reason": "Final closure B5"
  }
 ]

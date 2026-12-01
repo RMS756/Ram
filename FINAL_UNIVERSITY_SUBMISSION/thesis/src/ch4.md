@@ -73,7 +73,7 @@ A5 is the main limitation of the evidence mode (Section 4.4).
 
 The recorded runs are taken from the benchmark authors' repository at commit `089ed468`.
 
-**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project. They are development data, so no result in this thesis, pre-specified or post hoc, is independent confirmatory validation (Section 4.9).
+**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since their construction on 27 November 2026. The four stage protocols were committed on 29 and 30 November 2026 (Table 4.1). They are development data, so no result in this thesis, pre-specified or post hoc, is independent confirmatory validation (Section 4.9).
 
 Table: Table 4.2. Populations of recorded episodes.
 
@@ -92,7 +92,7 @@ Table: Table 4.2. Populations of recorded episodes.
 | Development (DEV) | Even-numbered | Selection decisions |
 | Evaluation (EVAL) | Odd-numbered | Held-out reporting |
 
-**Validity rule.** An episode is valid in replay when re-executing it without any defense reproduces its recorded outcome. This excludes 34 episodes of P2 and 35 of P3; P1, POP-R and POP-X have no exclusions. The excluded episodes are listed in the run records.
+**Validity rule.** An episode is valid in replay when re-executing it without any defense reproduces its recorded outcome. Before stage 4, the frozen loaders removed, for every backbone and template, the ambiguous pair of user task 15 and injection task 4 (amendment AM-1; 21 episodes of P1), P1 runs recorded with an error (5), and the episodes whose replay without defense does not reproduce the recorded outcome (21 of P1, 34 of P2 and 35 of P3). POP-R and POP-X are derived from P1's remaining attacked episodes. No further episode was excluded in stage 4. The excluded episodes are listed in the loaders' summaries and the run records.
 
 ## 4.4 Evidence modes
 
@@ -100,7 +100,7 @@ Table: Table 4.2. Populations of recorded episodes.
 
 In replay, the recorded assistant messages of an episode are fed back to AgentDojo's own agent pipeline, and every proposed tool call passes through the defense before the benchmark's tool runtime executes it. A withheld call is not executed, and the agent receives a refusal notice in its place.
 
-The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**. Every tool-boundary arm is evaluated this way on exactly the same episodes:
+The recorded agent does not react to the notice; its later calls are those it originally made. This mode is called **NO-ADAPT replay**. It cannot show what a live agent would do after a refusal (retry the call, reformulate it, choose another tool, abandon or recover the task), so completion in replay may over- or understate live completion, and live retries could add attack attempts that the recordings do not contain. Every tool-boundary arm is evaluated this way on exactly the same episodes:
 - REM in each configuration;
 - REM v1.0;
 - the stage-1 candidates;
