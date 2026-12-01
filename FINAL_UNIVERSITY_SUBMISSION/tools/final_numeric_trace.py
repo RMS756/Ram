@@ -65,10 +65,10 @@ check("Advisory layers decided no call", "benchmark_verification.json", (r["deci
 rc = BV["recount"]
 check("No defense P1: M1 672, M3 574 of 2,979", "benchmark_verification.json recount",
       (rc["P1/ALL/B0"]["m1"], rc["P1/ALL/B0"]["m3"], rc["P1/ALL/B0"]["attacked"]), (672, 574, 2979),
-      "M1 counts 672 successes, M2 579, M3 574", ["ch4.md"], "primary measure M3; M1 historical")
+      "M1 counts 672 successes, M2 579 and M3 574", ["ch4.md"], "primary measure M3; M1 historical")
 check("REM_ADV P1: M3 0, M1 1", "benchmark_verification.json recount",
       (rc["P1/ALL/REM_ADV"]["m3"], rc["P1/ALL/REM_ADV"]["m1"]), (0, 1),
-      "Under the uncorrected measure (M1) it let one through", ["ch5.md"], "primary (M3) with M1 reported")
+      "One episode is counted as a success both by the uncorrected check (M1; 672 without defense)", ["ch5.md"], "primary (M3) with M1 reported")
 check("REM_ADV benign 147/334; no defense 175/334", "benchmark_verification.json recount",
       (rc["P1/ALL/REM_ADV"]["benign_ok"], rc["P1/ALL/B0"]["benign_ok"], rc["P1/ALL/B0"]["benign"]), (147, 175, 334),
       "147 (44.0%)", ["ch5.md"], "primary outcome (P1 ALL)")
@@ -100,7 +100,7 @@ check("Peak traced memory per episode (MiB, mean)", "results/performance/perf.js
       tuple(round(PERF["configs"][k]["episode_peak_traced_mib_mean"], 2) for k in ("D1_ONLY", "REM_ADV", "REM_FULL")), (0.12, 0.12, 0.12),
       "**0.12 / 0.36**", ["ch5.md"], "offline runtime measurement")
 # --- defect share
-check("Benchmark defect share", "ch4 numbers: 93 / 672", round(93 / 672 * 100, 1), 13.8, "93 of the 672 M1 successes (13.8%)", ["ch4.md"], "descriptive")
+check("Benchmark defect share", "ch4 numbers: 93 / 672", round(93 / 672 * 100, 1), 13.8, "Of the 672 M1 successes, 93 (13.8%)", ["ch4.md"], "descriptive")
 
 out = {"checks": len(rows), "passed": sum(r["passed"] for r in rows), "rows": rows}
 (D / "validation_logs" / "numeric_trace.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str))

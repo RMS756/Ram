@@ -1,6 +1,6 @@
 # Placeholder Closure Report and Missing-Information Register
 
-**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026.docx` (139 pages after the final-closure edits).
+**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` (revised edition after the final integrity audit and language revision: 140 pages; 123 excluding appendices). The 14 remaining placeholders were re-counted in this edition; their page labels are unchanged.
 
 **Rule followed:** no personal or institutional detail was invented. A value was filled only where a repository record supplied by the student gives it. Each filled value is listed for the student to confirm.
 

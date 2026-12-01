@@ -2,11 +2,12 @@
 Appendices points to the page where the heading or caption actually is, in the built PDF.
 Read-only. Inputs: ../thesis/REM_Thesis_Submission_2026.pdf, ../validation_logs/page_map.json.
 Output: ../validation_logs/list_pages_check.json. Exit 1 on any mismatch."""
+import os
 import json, re, subprocess, sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
-PDF = D / "thesis" / "REM_Thesis_Submission_2026.pdf"
+PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_HUMANIZED") + ".pdf")
 pm = json.loads((D / "validation_logs" / "page_map.json").read_text())
 pages, stats = pm["pages"], pm["stats"]
 n, off = stats["pdf_pages"], stats["chapter1_pdf_index"] - 1

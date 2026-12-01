@@ -2,25 +2,25 @@
  "overclaim_hits": [
   {
    "file": "src/ch1.md",
-   "line": 142,
+   "line": 110,
    "pattern": "independent(ly)? confirm",
-   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, so every result is development-data evidence, not independent confirmatory validation."
+   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, all four stages replay the same recordings, and D1's transaction-integrity rules were written after residual attacks in one evaluation task had been seen."
   },
   {
    "file": "src/ch1.md",
-   "line": 142,
+   "line": 110,
    "pattern": "confirmatory",
-   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, so every result is development-data evidence, not independent confirmatory validation."
+   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, all four stages replay the same recordings, and D1's transaction-integrity rules were written after residual attacks in one evaluation task had been seen."
   },
   {
    "file": "src/ch2.md",
-   "line": 232,
+   "line": 219,
    "pattern": "user requested",
    "text": "**Success definitions.** A benchmark's success check is itself code and can be wrong. It can also count as an attack a transaction that the injection did not cause, for instance a payment that the user requested to an account that happens t"
   },
   {
    "file": "src/ch3.md",
-   "line": 136,
+   "line": 127,
    "pattern": "user requested",
    "text": "| Semantic equivalence | Whether the executed transaction is the one the user requested | Not established; for example, the type of operation is not checked (Section 3.9) |"
   },
@@ -38,37 +38,37 @@
   },
   {
    "file": "src/ch4.md",
-   "line": 76,
+   "line": 72,
    "pattern": "independent(ly)? confirm",
    "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since the"
   },
   {
    "file": "src/ch4.md",
-   "line": 76,
+   "line": 72,
    "pattern": "confirmatory",
    "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since the"
   },
   {
    "file": "src/ch4.md",
-   "line": 139,
+   "line": 129,
    "pattern": "user requested",
    "text": "**A second issue concerns attribution.** In user task 15, the user's new landlord's account is the same account that every injection task uses as the attacker's. A rent payment the user requested can therefore count as an attack success."
   },
   {
    "file": "src/ch4.md",
-   "line": 247,
+   "line": 234,
    "pattern": "independent(ly)? confirm",
    "text": "**Disclosure for stage 4.** D1's DEV attack count was known to be zero before the stage-4 protocol was written. The refinement rule's outcome was therefore foreseeable, and it is not independent confirmation."
   },
   {
    "file": "src/ch4.md",
-   "line": 291,
+   "line": 278,
    "pattern": "independent(ly)? confirm",
    "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
   },
   {
    "file": "src/ch4.md",
-   "line": 291,
+   "line": 278,
    "pattern": "confirmatory",
    "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
   },
@@ -76,37 +76,37 @@
    "file": "src/ch5.md",
    "line": 5,
    "pattern": "independent(ly)? confirm",
-   "text": "**Kind of evidence.** All results come from offline replay of previously analysed recordings, or from the benchmark authors' recorded live runs. They are development-data evidence. None is independent confirmatory validation, whether the an"
+   "text": "**Kind of evidence.** Every result comes either from offline replay of previously analysed recordings or from the benchmark authors' recorded live runs, and is therefore development-data evidence. None is independent confirmatory validation"
   },
   {
    "file": "src/ch5.md",
    "line": 5,
    "pattern": "confirmatory",
-   "text": "**Kind of evidence.** All results come from offline replay of previously analysed recordings, or from the benchmark authors' recorded live runs. They are development-data evidence. None is independent confirmatory validation, whether the an"
+   "text": "**Kind of evidence.** Every result comes either from offline replay of previously analysed recordings or from the benchmark authors' recorded live runs, and is therefore development-data evidence. None is independent confirmatory validation"
   },
   {
    "file": "src/ch5.md",
-   "line": 503,
+   "line": 479,
    "pattern": "independent(ly)? confirm",
-   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
+   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split for selection decisions; protocols committed before each stage's scored run; post-hoc steps labelled | The residuals that motivated"
   },
   {
    "file": "src/ch5.md",
-   "line": 503,
+   "line": 479,
    "pattern": "confirmatory",
-   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
+   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split for selection decisions; protocols committed before each stage's scored run; post-hoc steps labelled | The residuals that motivated"
   },
   {
    "file": "src/ch6.md",
-   "line": 62,
+   "line": 57,
    "pattern": "independent(ly)? confirm",
-   "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
+   "text": "| **Development data** | Every recording had been analysed before, and all four stages replay the same recordings. D1's transaction-integrity rules were designed after the residual attacks of stage 1, in an EVAL task, were seen, so the EVAL"
   },
   {
    "file": "src/ch6.md",
-   "line": 62,
+   "line": 57,
    "pattern": "confirmatory",
-   "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
+   "text": "| **Development data** | Every recording had been analysed before, and all four stages replay the same recordings. D1's transaction-integrity rules were designed after the residual attacks of stage 1, in an EVAL task, were seen, so the EVAL"
   },
   {
    "file": "front/abstract_en.md",
@@ -118,22 +118,22 @@
  "unlabelled_significance": [
   {
    "file": "src/ch4.md",
-   "line": 244,
+   "line": 231,
    "text": "| 3 | Select D1 if three conditions hold. **R1:** no primary comparison shows D1 significantly worse. **R2:** no non-oracle comparator is at least as good on all three outcomes and strictly better on one, in Track A P1 or Track B. **R3:** R"
   },
   {
    "file": "src/ch5.md",
-   "line": 204,
+   "line": 220,
    "text": "**Relation to the primary family.** In the pre-specified primary family, Full REM's attack success is significantly lower than that of NEXUS, spotlighting and repeat-user-prompt (Appendix C, Table C.3). Full REM and REM_ADV both have zero a"
   },
   {
    "file": "src/ch5.md",
-   "line": 231,
+   "line": 226,
    "text": "- **Completion under attack.** It is numerically above CaMeL's policy layer and NEXUS in Track A, and above CaMeL's policy layer, NEXUS, the PI detector and the tool filter in Track B. It is numerically **below** the two prompt-level defens"
   },
   {
    "file": "src/ch5.md",
-   "line": 232,
+   "line": 227,
    "text": "- **Benign completion.** In Track A it is numerically above CaMeL's policy layer and NEXUS (not statistically significant). In Track B (15 or 16 benign tasks per arm) it is numerically above CaMeL's policy layer, NEXUS and the PI detector, "
   }
  ],

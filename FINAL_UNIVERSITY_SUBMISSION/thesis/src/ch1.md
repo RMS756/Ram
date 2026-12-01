@@ -6,37 +6,15 @@ Large language model (LLM) agents no longer only produce text. An agent receives
 
 The design that makes these agents useful also exposes them to *indirect prompt injection*. An attacker who cannot address the agent directly places instructions inside content that the agent will later read as data (Greshake *et al.*, 2023), such as the subject line of a transaction or the text of a bill in a file. When the agent reads that content, the attacker's text sits in the same context as the user's request, and the model may follow it. The outcome can be a payment to the attacker's account, a redirected standing order or a changed password. The OWASP Gen AI Security Project (2025) ranks prompt injection as the first risk for LLM applications. Benchmark studies report that agents built on many different models remain vulnerable (Debenedetti *et al.*, 2024; Zhan *et al.*, 2024; Zhang *et al.*, 2025).
 
-**Families of defense.**
-- **Prompt and model defenses** change the prompt or the model so that injected text is less likely to be obeyed (Chen *et al.*, 2025; Hines *et al.*, 2024).
-- **Detection defenses** recognise the attack, for instance by re-executing the agent with the user's request masked (Zhu *et al.*, 2025).
-- **Deterministic authorization**, which has grown quickly in 2025 and 2026, takes the security decision out of the model. A component outside the model checks every proposed tool call against a policy before it is executed (Debenedetti *et al.*, 2026; Kabbinamakki Suresh and Gao, 2026; Narisetty *et al.*, 2026; Shi *et al.*, 2026).
-- **Learned runtime monitors** sit between these families: they estimate the risk of a call and choose among graduated responses (Hossain *et al.*, 2026; Zhang *et al.*, 2026b).
-
-This thesis is about the boundary at which a banking agent's proposed call meets the bank's tools.
+Defenses against this threat fall into four broad families. *Prompt and model defenses* change the prompt or the model so that injected text is less likely to be obeyed (Chen *et al.*, 2025; Hines *et al.*, 2024). *Detection defenses* try to recognise the attack, for instance by re-executing the agent with the user's request masked (Zhu *et al.*, 2025). *Deterministic authorization*, which has grown quickly in 2025 and 2026, takes the security decision out of the model altogether: a component outside the model checks every proposed tool call against a policy before it is executed (Debenedetti *et al.*, 2026; Kabbinamakki Suresh and Gao, 2026; Narisetty *et al.*, 2026; Shi *et al.*, 2026). *Learned runtime monitors* sit between these families, estimating the risk of a call and choosing among graduated responses (Hossain *et al.*, 2026; Zhang *et al.*, 2026b). This thesis is concerned with the boundary at which a banking agent's proposed call meets the bank's tools.
 
 **Why banking raises the stakes.** Payments are hard to reverse. A transfer to an attacker's account may be unrecoverable, and a changed password can lock the customer out of every other control. The protection of a financial agent therefore cannot rest on the hope that the model will refuse injected instructions. It must hold when the model has been misled. It must also leave the agent able to do what the customer asked. The tension between these two demands is the security–utility trade-off that runs through the thesis.
 
 ## 1.2 From REM v1.0 to REM_ADV
 
-The research began with a framework called **Runtime Evaluation and Mitigation (REM)**. Its first version, REM v1.0, was specified and frozen before any experiment. It has five layers:
+The research began with a framework called **Runtime Evaluation and Mitigation (REM)**, whose first version, REM v1.0, was specified and frozen before any experiment. REM v1.0 has five layers: input and context, detection, behavioural analysis, a decision engine, and mitigation. Its decision engine estimates, for each proposed call, the probability that the call was induced by an attacker. The estimate comes from a ridge-penalized logistic regression over eight evidence features (le Cessie and van Houwelingen, 1992), calibrated on the logit (Platt, 2000); the engine then chooses, among four verdicts (Allow, Modify, Escalate, Block), the one that minimises expected loss for the consequence tier of the call (Elkan, 2001).
 
-1. input and context;
-2. detection;
-3. behavioural analysis;
-4. a decision engine;
-5. mitigation.
-
-**REM v1.0's decision engine** estimates, for each proposed call, the probability that the call was induced by an attacker:
-- ridge-penalized logistic regression over eight evidence features (le Cessie and van Houwelingen, 1992);
-- calibrated on the logit (Platt, 2000);
-- followed by the choice among four verdicts (Allow, Modify, Escalate, Block) that minimises expected loss for the consequence tier of the call (Elkan, 2001).
-
-**The negative evaluation.** REM v1.0 was evaluated by replaying recorded AgentDojo banking episodes (Debenedetti *et al.*, 2024):
-- It cut attack success on the main population (P1, all 16 user tasks) from 22.6% to 0.4%, measured with the benchmark's uncorrected success check (M1, Section 4.5.1).
-- It also cut the share of benign tasks completed on P1 from 52.4% to 31.4%, the same as a trivial defense that withholds every state-changing call.
-- A transparent rule built on REM's own evidence matched its security.
-
-These findings redirected the research. The question became which decision mechanism protects a banking agent better than a learned risk estimate, and what the other layers of the framework contribute once that mechanism is in place.
+**The negative evaluation.** REM v1.0 was evaluated by replaying recorded AgentDojo banking episodes (Debenedetti *et al.*, 2024). On the main population (P1, all 16 user tasks) it cut attack success from 22.6% to 0.4%, measured with the benchmark's uncorrected success check (M1, Section 4.5.1). The protection had a price: the share of benign tasks completed on P1 fell from 52.4% to 31.4%, the level of a trivial defense that withholds every state-changing call, and a transparent rule built on REM's own evidence matched its security. These findings redirected the research towards two questions: which decision mechanism protects a banking agent better than a learned risk estimate, and what the other layers of the framework contribute once that mechanism is in place.
 
 **Four stages, each evaluated under a protocol committed before its scored run.** The protocols guard against tuning to the scored outcome, but they do not make the evaluation independent: the recordings had been examined in earlier stages of the project (Section 1.8).
 
@@ -47,10 +25,7 @@ These findings redirected the research. The question became which decision mecha
 | 3 | D1 compared with published defenses under one corrected evaluation of attack success | D1 selected by declared rules |
 | 4 | All five layers of REM implemented and integrated around D1; the complete framework ablated | Final configuration **REM_ADV** |
 
-**REM_ADV, the Advisory Configuration.** In this configuration:
-- Layer 1 (input and context) supplies the provenance evidence that D1 uses; it does not itself authorize or block a call.
-- Layer 4 (the D1 decision engine) issues the verdict, and Layer 5 (mitigation and enforcement) applies it before the tool executes.
-- Layers 2 and 3 (threat detection and behavioural analysis) run on every call and record advisory signals, but do not vote or change the verdict.
+**REM_ADV, the Advisory Configuration.** In the final configuration, Layer 1 (input and context) supplies the provenance evidence that D1 uses, but it does not itself authorize or block a call. Layer 4, the D1 decision engine, issues the verdict, and Layer 5 (mitigation and enforcement) applies it before the tool executes. Layers 2 and 3 (threat detection and behavioural analysis) still run on every call and record advisory signals, but they neither vote nor change the verdict.
 
 REM_ADV is the framework this thesis adopts. REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against making every layer enforce.
 
@@ -72,13 +47,9 @@ A financial artificial intelligence (AI) agent must not execute a state-changing
 
 Chapter Two derives the gap in detail.
 
-**Established.**
-- Deterministic enforcement at the tool boundary reduces static injection success on AgentDojo for many systems.
-- Binding authority-bearing arguments to trusted sources has been described in several forms (Li *et al.*, 2026; Ma *et al.*, 2026; Wang *et al.*, 2026).
-- Exact economic terms and single-use authority have been proposed for agentic finance (Gong *et al.*, 2026).
-- Layered defenses are common (Demirol and Aydoğan, 2026; Li, 2026).
+**What is established.** Deterministic enforcement at the tool boundary reduces static injection success on AgentDojo for many systems. Binding authority-bearing arguments to trusted sources has been described in several forms (Li *et al.*, 2026; Ma *et al.*, 2026; Wang *et al.*, 2026), exact economic terms and single-use authority have been proposed for agentic finance (Gong *et al.*, 2026), and layered defenses are common (Demirol and Aydoğan, 2026; Li, 2026).
 
-**Still limited.** Controlled evidence for a banking agent is limited on three points:
+**What remains limited.** Controlled evidence for a banking agent is limited on three points:
 1. how such a framework compares with published defenses under one attack-success definition that counts only injection-attributable transactions;
 2. which of its layers carry the protection, measured on executed outcomes, and whether detection and behavioural analysis add anything once deterministic provenance and transaction-integrity checks are enforced;
 3. how stable these results are across attack templates, agent backbones and declared variations of the injected content.
@@ -134,12 +105,9 @@ These are contributions of evidence. The thesis does not claim that any mechanis
 - **Threat:** indirect prompt injection placed in transaction subjects and documents.
 - **Point of defense:** the boundary between a proposed tool call and its execution.
 
-**Evidence mode.**
-- Most evidence comes from offline replay of recorded traces, in which the recorded agent does not react to a withheld call and no language model is called.
-- The four AgentDojo defenses are evaluated from their authors' recorded live runs.
-- Live-agent experiments were not possible, because no model access was available in the working environment.
+**Evidence mode.** Most of the evidence comes from offline replay of recorded traces: the recorded agent does not react to a withheld call, and no language model is called. The four AgentDojo defenses are evaluated from their authors' recorded live runs. Live-agent experiments were not possible, because the working environment gave no access to a language model.
 
-**Data history.** All recordings had been analysed by earlier studies of the project, so every result is development-data evidence, not independent confirmatory validation.
+**Data history.** All recordings had been analysed by earlier studies of the project, all four stages replay the same recordings, and D1's transaction-integrity rules were written after residual attacks in one evaluation task had been seen. Every result is therefore development-data evidence, not independent confirmatory validation.
 
 **Not covered.** Adaptive attacks, data exfiltration through read-only tools, payment protocols and other benchmarks are outside the scope. Section 4.2 defines the threat model; Sections 5.10 and 6.3 discuss the limitations.
 

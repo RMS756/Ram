@@ -22,7 +22,7 @@ The DOCX already declares Times New Roman everywhere and Simplified Arabic for t
 
 ## B. Insert the university logo
 
-1. Open `thesis/REM_Thesis_Submission_2026.docx` in Microsoft Word.
+1. Open `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` (the revised edition) in Microsoft Word.
 2. On page 1 (cover) and page xii (English abstract), select the line `[University logo — to be inserted by the author]`.
 3. Choose *Insert → Pictures* and select the official logo. Keep it centred, about 3–4 cm wide.
 4. Ask the Faculty whether the Arabic abstract page also needs the logo.
@@ -42,7 +42,7 @@ Use a Windows or macOS computer with Microsoft Word, where both fonts are standa
    ```
    python3 FINAL_UNIVERSITY_SUBMISSION/tools/check_table_wrapping.py
    ```
-   This script checks the PDF at `thesis/REM_Thesis_Submission_2026.pdf`, so copy the exported PDF there first.
+   This script checks the PDF at `thesis/REM_Thesis_Submission_2026_HUMANIZED.pdf` (or set `REM_THESIS_NAME`), so copy the exported PDF there first.
 
 ## D. Linux alternative
 

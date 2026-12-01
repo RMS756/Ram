@@ -133,3 +133,50 @@ Full output: `scientific_content_diff_vs_9c7c2f3.txt`.
 **DOCX and PDF.**
 - The DOCX was regenerated, and its layout was verified by the checks above.
 - The PDF remains a layout preview only.
+
+---
+
+# Part 3: Final scientific integrity audit and language revision (against `74b0d88`)
+
+**Script:** `tools/apply_final_audit_and_humanization.py`, which runs after `apply_submission_edits.py`. Every edit is logged in `final_audit_humanization_edits.json`.
+**Output:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` (140 pages; 123 excluding appendices).
+**Backup:** the `74b0d88` edition, `thesis/REM_Thesis_Submission_2026.docx`, is kept unchanged.
+
+## 7. Edits of this round
+
+| Group | IDs | Kind | Changes scientific meaning? | Evidence | Record |
+|---|---|---|---|---|---|
+| Independence of stage 4 / EVAL split | C01–C10 | Methodological clarification | **Narrows claims.** "Held-out" removed where D1 is involved; stage 4 classified as a development-informed re-evaluation. No result changes | Split manifest; DiD report 02; `run_meta.json`; git log | `12_…` §2 |
+| Zero observed successes | C11–C13 | Methodological clarification (new disclosure from existing data) | **Narrows claims.** "Prevented every attack" became an observed count; the M2 count and the POP-R/POP-X copies are disclosed. No result changes | `episodes.jsonl.gz` (`verify_audit_claims.py` B1a–B1d) | `12_…` §3 |
+| Per-backbone wording | C14 | Clarification | No. Exact 17/2/2 instead of "at least as many on 19" | `per_backbone_analysis.json` | `12_…` §4 |
+| Post-refusal behaviour | C15–C16 | Limitation and future work | No (limitation stated more fully) | — | `12_…` §5 |
+| Comparison descriptions | C17–C18 | Correction of inaccurate description | No result changes; corrects how two literature items are described | Tables 4.4, 5.8 | `12_…` §6 |
+| D1 consume-once wording | C19–C20 | Correction to match the implementation | No. The rule is unchanged; its description is now exact | `did/controls.py` | `12_…` §7 |
+| Interpretation wording | C21–C23 | Removal of an overstatement; traceability | No | §5.6.5 | `12_…` §9 |
+| Language revision | H01–H61 (60 edits; H39 withdrawn) | Editorial | **No.** The automatic preservation check passed on all six chapters | `humanization_preservation.json` | `13_…` |
+
+## 8. Scientific-content diff against `74b0d88`
+
+`scientific_content_diff_vs_74b0d88.txt` (the unified diff of `thesis/src`):
+
+| File | Lines added / removed | Classification |
+|---|---|---|
+| ch1.md | +8 / −40 | Editorial (H01–H07); methodological clarification (C09) |
+| ch2.md | +21 / −41 | Editorial (H08–H20, H49, H56); clarification (C04, C17, C18) |
+| ch3.md | +12 / −35 | Editorial (H21–H29, H57); correction to match the implementation (C19, C20) |
+| ch4.md | +12 / −27 | Editorial (H30–H35, H50, H58); methodological clarification (C01–C03) |
+| ch5.md | +25 / −49 | Editorial (H36–H44, H51, H52, H54, H55, H59–H61); methodological clarification (C05–C07, C10–C12, C14, C21–C23) |
+| ch6.md | +9 / −16 | Editorial (H45–H48, H53); methodological clarification (C08, C13, C15, C16) |
+| Abstracts, references, tables, figures, appendices, front matter | unchanged | — |
+
+**Not changed:**
+- any stored result or number in a table;
+- any research question, objective or the title;
+- D1 or the architecture;
+- any protocol or reference.
+
+**New analysis from existing data:** none, beyond the recount of REM_ADV's M2 and POP-R/POP-X M1 counts, which were stored but not previously reported.
+
+## 9. Checks
+
+See `16_FINAL_VALIDATION_REPORT.md`. All checks pass except PDF fonts (NOT COMPLIANT). All 886 tests were rerun and pass.

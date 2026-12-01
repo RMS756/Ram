@@ -7,7 +7,7 @@
 ## Verdicts
 
 - **Official university submission: NOT READY.**
-- **Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS** (`ACADEMIC_REVIEW/FINAL_ACADEMIC_REVIEW_REPORT.md`).
+- **Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS** (`ACADEMIC_REVIEW/FINAL_ACADEMIC_REVIEW_REPORT.md`; `ACADEMIC_REVIEW/14_FINAL_DEFENSIBILITY_MATRIX.md`).
 
 Mandatory criteria still failing:
 1. **PDF fonts.** The PDF embeds Liberation Serif and DejaVu Sans, not Times New Roman and Simplified Arabic. It must be exported where those fonts are installed (`10_Word_Export_Instructions.md`) and pass `tools/verify_pdf_fonts.py`.
@@ -20,12 +20,15 @@ Everything that could be completed with the available files and tools has been c
 
 **Academic review (1 December 2026).** See `ACADEMIC_REVIEW/`: research gap matrix, RQ traceability, claim audit, REM_ADV consistency audit, defense preparation and the final academic review report. Wording edits A1–A8 were applied, then the final-closure edits B1–B7: the per-backbone RQ3 analysis (Appendix C, Tables C.7–C.9), clarifications on exclusions, data history, the replay assumption and statistical families. The DOCX was rebuilt: 139 pages, 122 excluding appendices. No stored result, RQ or design element changed. Verdicts: academic and defense readiness **ready with disclosed limitations**; official submission **NOT READY** (`ACADEMIC_REVIEW/11_FINAL_THESIS_READINESS_CHECKLIST.md`).
 
+**Final scientific integrity audit and language revision (1 December 2026).** See `ACADEMIC_REVIEW/12`–`17`. The audit classifies stage 4 as a development-informed re-evaluation of the same recordings (not held out, not confirmatory), discloses the single ambiguous M1/M2 episode behind REM_ADV's zero M3 count, and makes 23 evidence-backed corrections (C01–C23). A logged language revision (H01–H61) follows, checked automatically to preserve every number, citation, table, heading, caption and qualifier. The revised edition is `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` (140 pages; 123 excluding appendices); the `74b0d88` edition is kept unchanged as the backup. All 886 tests were rerun and pass. Verdicts: academic and defense readiness **READY WITH DISCLOSED LIMITATIONS**; official submission **NOT READY** (`ACADEMIC_REVIEW/15_FINAL_SUBMISSION_BLOCKERS.md`).
+
 ## Contents
 
 | # | Deliverable | Path |
 |---|---|---|
-| 1 | Editable thesis (DOCX), fonts declared correctly | `thesis/REM_Thesis_Submission_2026.docx` |
-| 2 | **Preview** PDF: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026.pdf` |
+| 1 | **Editable thesis (DOCX), revised edition**: final integrity audit and language revision applied; fonts declared correctly | `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` |
+| 2 | **Preview** PDF of the revised edition: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026_HUMANIZED.pdf` |
+| 2a | Previous edition (commit `74b0d88`), kept unchanged as the backup | `thesis/REM_Thesis_Submission_2026.docx` / `.pdf` |
 | 3 | Formatting compliance report (all guide requirements) | `01_Formatting_Compliance_Report.md` |
 | 4 | Placeholder closure report and missing-information register | `02_Placeholder_Closure_Report.md` |
 | 5 | Reference verification report (52 entries) | `03_Reference_Verification_Report.md` |
@@ -44,7 +47,7 @@ Everything that could be completed with the available files and tools has been c
 
 | Item | Result |
 |---|---|
-| Pages | **139** in total; **122 excluding appendices** (limit 250; final-closure build) |
+| Pages | **140** in total; **123 excluding appendices** (limit 250; revised edition) |
 | Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
 | Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
 | References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |

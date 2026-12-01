@@ -1,5 +1,7 @@
 # Thesis Defense Preparation
 
+> **Note (1 December 2026, final integrity audit).** Page numbers in this document refer to the `74b0d88` edition (139 pages). The revised edition (`REM_Thesis_Submission_2026_HUMANIZED`, 140 pages) moves later pages by up to two. Current page numbers, corrected wording and the final verdicts are in `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`, `14_FINAL_DEFENSIBILITY_MATRIX.md` and `17_FINAL_DEFENSE_RISK_REGISTER.md`. Where they differ, those documents supersede this one. In particular, say "no attributable attack succeeded in the replayed episodes" (not "prevented every attack"), and do not call the EVAL tasks "held out" for D1.
+
 **Thesis:** *Runtime Evaluation and Mitigation (REM): A Security Framework for Financial AI Agents*. Rawan Al-Lahham, Al-Balqa Applied University.
 
 **Supplement.** The final-closure questions on gap derivation, post-hoc analysis, data history, the refusal assumption and per-backbone evidence are in `10_FINAL_DEFENSE_QA_SUPPLEMENT.md`.

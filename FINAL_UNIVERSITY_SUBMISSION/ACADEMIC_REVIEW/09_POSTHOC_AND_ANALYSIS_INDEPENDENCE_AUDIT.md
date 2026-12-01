@@ -1,5 +1,7 @@
 # Post-hoc Analysis, Data-Inspection History and Replay-Assumption Audit
 
+> **Note (1 December 2026, final integrity audit).** Page numbers in this document refer to the `74b0d88` edition (139 pages). The revised edition (`REM_Thesis_Submission_2026_HUMANIZED`, 140 pages) moves later pages by up to two. Current page numbers, corrected wording and the final verdicts are in `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`, `14_FINAL_DEFENSIBILITY_MATRIX.md` and `17_FINAL_DEFENSE_RISK_REGISTER.md`. Where they differ, those documents supersede this one. In particular, say "no attributable attack succeeded in the replayed episodes" (not "prevented every attack"), and do not call the EVAL tasks "held out" for D1.
+
 **Baseline:** commit `9c7c2f3`. **Date:** 1 December 2026.
 
 **Evidence used:** git history of `RMS756/Ram`, the frozen protocols, run metadata and the thesis sources.
@@ -15,7 +17,7 @@
 | Family | Defined | Content | Status |
 |---|---|---|---|
 | Stage-1 primary | Protocol `2773f2c` (29 Nov 2026 10:27), before stage-1 results (`77310ff`, 10:38) | C1–C4 against REM v1.0 and baselines (M1) | Pre-specified |
-| Stage-4 primary (19 tests, Holm) | Protocol `9065b8f` (30 Nov 2026 13:37), before the scored run (`e91d411`, 13:59) | **Full REM** against D1-only, CaMeL policy and NEXUS (P1, three outcomes each); against the four AgentDojo defenses and CaMeL policy (Track B, two outcomes each) | Pre-specified, confirmatory **for Full REM** |
+| Stage-4 primary (19 tests, Holm) | Protocol `9065b8f` (30 Nov 2026 13:37), before the scored run (`e91d411`, 13:59) | **Full REM** against D1-only, CaMeL policy and NEXUS (P1, three outcomes each); against the four AgentDojo defenses and CaMeL policy (Track B, two outcomes each) | Pre-specified **for Full REM** (on development data; *erratum 1 Dec 2026: earlier wording "confirmatory" withdrawn, see 12 §9*) |
 | Stage-4 ablation (60 tests, Holm) | Same protocol | Each ablation configuration against Full REM on P1 | Pre-specified |
 | Stage-4 secondary (unadjusted) | Same protocol | All other comparisons, including D1-only against the comparators | Pre-specified, unadjusted |
 | **Post-hoc REM_ADV family (16 tests, Holm)** | `REM_ADV_FINAL_ARCHITECTURE_FREEZE/validation/holm_sensitivity_rem_adv.py`, commit `1effba4` (30 Nov 2026 15:05), **after** the stage-4 results | The 16 D1-only tests that mirror the primary family's external comparisons. REM_ADV ≡ D1-only call by call (Table 5.4) | **Post hoc**, exploratory |
@@ -57,7 +59,7 @@ No statistical value was changed, and no calculation error was found.
 ### 1.3 Defense answer: why a post-hoc analysis, and what it can and cannot show
 
 - **شرح:** تسأل اللجنة: لماذا أُجري تحليل لاحق، وهل يصلح دليلاً تأكيدياً؟
-- **Answer:** "The stage-4 protocol was written before the configuration was chosen, so its primary family tested the all-enforcing Full REM. The declared refinement rule then selected REM_ADV. REM_ADV gives exactly the same verdicts as D1-only, whose comparisons were pre-specified secondary tests, but unadjusted. The post-hoc analysis applies Holm to those 16 D1-only tests so that REM_ADV's comparisons are reported with multiplicity control. It can show that the attack-success differences from NEXUS, spotlighting and repeat-user-prompt survive that adjustment. It cannot make them confirmatory: the family was defined after the results were known, on data examined before. The confirmatory evidence is the pre-specified Full REM family, which found the same three differences, numerically identical because both configurations have zero attack success."
+- **Answer:** "The stage-4 protocol was written before the configuration was chosen, so its primary family tested the all-enforcing Full REM. The declared refinement rule then selected REM_ADV. REM_ADV gives exactly the same verdicts as D1-only, whose comparisons were pre-specified secondary tests, but unadjusted. The post-hoc analysis applies Holm to those 16 D1-only tests so that REM_ADV's comparisons are reported with multiplicity control. It can show that the attack-success differences from NEXUS, spotlighting and repeat-user-prompt survive that adjustment. It cannot make them confirmatory: the family was defined after the results were known, on data examined before. The pre-specified evidence is the Full REM family, itself on development data, which found the same three differences, numerically identical because both configurations have zero attack success."
 - **Cite:** §4.9 ("A post-hoc sensitivity analysis"; "Terminology"); §5.5.3; Table 5.9; Table C.3.
 - **Warning:** never say "pre-registered", and never call the REM_ADV differences "confirmed".
 

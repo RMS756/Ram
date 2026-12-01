@@ -1,6 +1,6 @@
 # Academic Review and Defense Preparation
 
-**Baselines:** `ee48b73` (academic review) and `9c7c2f3` (final closure). **Date:** 1 December 2026.
+**Baselines:** `ee48b73` (academic review), `9c7c2f3` (final closure) and `74b0d88` (final integrity audit). **Date:** 1 December 2026.
 
 | # | Deliverable | File |
 |---|---|---|
@@ -14,11 +14,19 @@
 | 8 | Per-backbone utility analysis (RQ3) | `08_PER_BACKBONE_UTILITY_ANALYSIS.md` |
 | 9 | Post-hoc, data-independence and replay-assumption audit | `09_POSTHOC_AND_ANALYSIS_INDEPENDENCE_AUDIT.md` |
 | 10 | Final defense Q&A supplement (15 topics) | `10_FINAL_DEFENSE_QA_SUPPLEMENT.md` |
-| 11 | Final readiness checklist | `11_FINAL_THESIS_READINESS_CHECKLIST.md` |
+| 11 | Final readiness checklist (closure round; superseded by 15 and 16) | `11_FINAL_THESIS_READINESS_CHECKLIST.md` |
+| 12 | Final scientific integrity audit (audits A–I; issue register; chronology) | `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md` |
+| 13 | Academic language revision change log | `13_ACADEMIC_HUMANIZATION_CHANGELOG.md` |
+| 14 | Final defensibility matrix | `14_FINAL_DEFENSIBILITY_MATRIX.md` |
+| 15 | Final submission blockers | `15_FINAL_SUBMISSION_BLOCKERS.md` |
+| 16 | Final validation report | `16_FINAL_VALIDATION_REPORT.md` |
+| 17 | Final defense risk register (15 questions) | `17_FINAL_DEFENSE_RISK_REGISTER.md` |
+| — | Scientific-content diff against `74b0d88` | `scientific_content_diff_vs_74b0d88.txt` |
 
 **Updated thesis files:**
-- `../thesis/REM_Thesis_Submission_2026.docx`: rebuilt with edits A1–A8 and B1–B7 (139 pages, 122 excluding appendices); formatting checks pass.
-- `../thesis/REM_Thesis_Submission_2026.pdf`: layout preview only; **fonts not compliant**.
+- `../thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`: **revised edition**, with edits A1–A8, B1–B7, the audit corrections C01–C23 and the language revision H01–H61 (140 pages, 123 excluding appendices); all formatting and numerical checks pass.
+- `../thesis/REM_Thesis_Submission_2026_HUMANIZED.pdf`: layout preview only; **fonts not compliant**.
+- `../thesis/REM_Thesis_Submission_2026.docx` / `.pdf`: the `74b0d88` edition (139 pages), kept unchanged as the backup.
 
 **Status.**
 - **Academic and defense readiness: ready with disclosed limitations.**

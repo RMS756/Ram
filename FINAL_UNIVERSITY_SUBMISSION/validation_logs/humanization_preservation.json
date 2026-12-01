@@ -1,0 +1,38 @@
+{
+ "ch1.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 2450,
+  "words_after": 2454
+ },
+ "ch2.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 5983,
+  "words_after": 5992
+ },
+ "ch3.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 3810,
+  "words_after": 3807
+ },
+ "ch4.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 4131,
+  "words_after": 4098
+ },
+ "ch5.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 7840,
+  "words_after": 7829
+ },
+ "ch6.md": {
+  "identical": true,
+  "differences": {},
+  "words_before": 1813,
+  "words_after": 1817
+ }
+}

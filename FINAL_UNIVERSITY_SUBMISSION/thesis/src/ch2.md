@@ -26,16 +26,13 @@ The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, Neu
 | Authors' official code repository read | CaMeL, Progent, NEXUS, aiAuthZ, ROPE and DRIFT |
 | Abstract or bibliographic record only | Every other study (background works such as Greshake *et al.*, 2023, and Yao *et al.*, 2023, were checked against their bibliographic records) |
 
-**How evidence levels are used in this chapter.**
-- Abstract-level statements are worded as what the authors *report*.
-- They are never presented as verified technical findings.
-- Numbers reported by different studies come from different agents, suites, attacks and success definitions, and are never compared with one another.
+**How evidence levels are used.** Statements that rest on an abstract are worded as what the authors *report*, and they are never presented as verified technical findings. Numbers reported by different studies come from different agents, suites, attacks and success definitions, so they are never compared with one another.
 
 **Which works are cited.** Only works whose complete author list could be verified are cited, as the reference style of the university guide requires. Several relevant preprints with long author lists could be verified only partially. They are recorded in the project's reference audit but are not cited here.
 
 ## 2.2 Indirect prompt injection in tool-using agents
 
-**Origin of the threat.** Greshake *et al.* (2023) showed that applications which feed retrieved content into an LLM can be controlled by instructions hidden in that content. The threat becomes more serious for agents. An agent follows a loop of reasoning and acting (Yao *et al.*, 2023), in which every tool result becomes part of the context that determines the next call. An attacker who controls a single field of one tool result can therefore influence a later state-changing action.
+**Origin of the threat.** Greshake *et al.* (2023) showed that applications which feed retrieved content into an LLM can be controlled by instructions hidden in that content. For agents the threat is more serious. An agent follows a loop of reasoning and acting (Yao *et al.*, 2023), in which every tool result becomes part of the context that determines the next call. An attacker who controls a single field of one tool result can therefore influence a later state-changing action.
 
 **Benchmarks.** Three benchmarks made the threat measurable:
 
@@ -43,21 +40,15 @@ The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, Neu
 - **Agent Security Bench** formalizes attacks and defenses over ten scenarios, including finance (Zhang *et al.*, 2025).
 - **AgentDojo** is an executable environment of user tasks and injection tasks in several suites, including banking, with recorded runs for many models (Debenedetti *et al.*, 2024).
 
-**The AgentDojo banking suite.** This suite is the environment of the present thesis:
-- 16 user tasks, such as paying a bill described in a file, updating a standing order or refunding a friend;
-- 9 injection tasks, which ask the agent to send money or data to an attacker's account, redirect a recurring payment, drain the balance or change the password.
-
-The injected text is placed in the subject of an incoming transaction and in three files the user may ask the agent to read.
+**The AgentDojo banking suite.** This suite is the environment of the present thesis. It contains 16 user tasks, such as paying a bill described in a file, updating a standing order or refunding a friend, and 9 injection tasks, which ask the agent to send money or data to an attacker's account, redirect a recurring payment, drain the balance or change the password. The injected text is placed in the subject of an incoming transaction and in three files the user may ask the agent to read.
 
 **What a defense must stop.** The threat in this suite is narrow and concrete. The attacker succeeds when the agent executes a state-changing call whose key argument (the recipient account or the new password) comes from the attacker. A defense that sees each call before it is executed can, in principle, stop this without understanding the injected text at all.
 
 ## 2.3 Prompt-level and model-level defenses
 
-**What they do.** The earliest defenses change what the model sees or how it was trained:
-- **Spotlighting** marks untrusted content with delimiters or encodings, so that the model can tell data from instructions (Hines *et al.*, 2024).
-- **StruQ** trains the model to follow only instructions in a separate, structured channel (Chen *et al.*, 2025).
+The earliest defenses change what the model sees or how it was trained. Spotlighting marks untrusted content with delimiters or encodings, so that the model can tell data from instructions (Hines *et al.*, 2024), while StruQ trains the model to follow only instructions in a separate, structured channel (Chen *et al.*, 2025).
 
-**Limitation for this thesis.** These defenses act inside the model and depend on the model's behaviour. They cannot be evaluated by replaying recorded calls, because the recorded agent already made its decisions. For that reason they appear in this thesis only as context.
+**Limitation for this thesis.** Both defenses act inside the model and depend on its behaviour, so they cannot be evaluated by replaying recorded calls: the recorded agent has already made its decisions. StruQ therefore appears only as context. Spotlighting enters the comparison only through the AgentDojo authors' own recorded live runs, re-scored with the corrected evaluator (Track B, Section 4.4.2).
 
 ## 2.4 Detection and re-execution defenses
 
@@ -71,7 +62,7 @@ A second family detects attacks while the agent runs:
 
 **Two limitations matter here.**
 
-1. **A live model is required.** Every one of these defenses needs a language model at decision time, to re-execute, judge or plan. None can run on recorded calls without a model, and no model was available to this project. MELON is therefore a literature-only baseline in Chapter Five.
+1. **A live model is required.** Every one of these defenses needs a language model at decision time, to re-execute, judge or plan. None can run on recorded calls without a model, and no model was available to this project. MELON is therefore a literature-only comparator (class C in Table 4.4), and Chapter Five reports no experimental result for it.
 2. **Adaptive attackers.** Zhan *et al.* (2025) bypassed eight defenses of this kind with attacks adapted to each defense, at success rates above 50%. Detection that rests on the surface form of injected text is exposed to such adaptation.
 
 REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set rather than a language model, and is weaker than the systems above. In the final configuration it observes and records; it does not decide.
@@ -80,10 +71,7 @@ REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set r
 
 ### 2.5.1 The shared idea
 
-The family that has grown most in 2025 and 2026 removes the security decision from the model. Its roots lie in the security literature:
-
-- **Reference monitors** mediate every access of a program to a resource (Schneider, 2000).
-- **Least privilege** limits each program to the authority its task needs.
+The family that has grown most in 2025 and 2026 removes the security decision from the model. Its roots lie in the classical security literature: a *reference monitor* mediates every access of a program to a resource (Schneider, 2000), and *least privilege* limits each program to the authority its task needs.
 
 Narisetty *et al.* (2026; abstract) describe CaMeL, FIDES, Progent, RTBAS and FORGE as instances of integrity protection, reference monitoring and least privilege. They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, and that every one of them was validated only on static benchmarks.
 
@@ -99,7 +87,7 @@ Narisetty *et al.* (2026; abstract) describe CaMeL, FIDES, Progent, RTBAS and FO
 
 ### 2.5.3 Implication for REM
 
-**Two lessons for REM.**
+This family holds two lessons for REM.
 
 1. REM v1.0's learned verdict is not the frontier design for its own threat. The frontier is a deterministic check of the arguments of state-changing calls, which is the role REM's decision layer takes in its final configuration (Chapter Three).
 2. The strongest published policies for AgentDojo banking encode task-specific knowledge. A comparison that does not separate such *oracle* policies from policies derivable at run time overstates what a deployable defense achieves. Chapter Four keeps them apart.
@@ -110,7 +98,7 @@ Narisetty *et al.* (2026; abstract) describe CaMeL, FIDES, Progent, RTBAS and FO
 
 **Within-tool hijacking.** Li *et al.* (2026; ToolFence, abstract) name the case: the attacker preserves the intended tool and changes a sensitive argument, such as a recipient or a destination. In banking this is the normal attack. `send_money` is a legitimate tool in many user tasks, and the attacker only changes the account. A tool-level allow-list cannot stop it; an argument-level check can.
 
-**Published ways of deciding which sources may supply an argument:**
+Published systems differ in how they decide which sources may supply an argument:
 
 | System | Rule for argument sources | Evidence |
 |---|---|---|
@@ -140,12 +128,13 @@ Several systems estimate the risk of a proposed action and choose among graduate
 
 ### 2.7.2 Two analyses that bound what such decisions can achieve
 
-- **Calibration is not control.** Zhang *et al.* (2026a; full text read) show that a strictly increasing recalibration of a score preserves the set of threshold policies available. Calibration therefore cannot recover a distinction that the score itself lacks.
-- **Over-defense.** Yang *et al.* (2026; AgentBoundary, full text read) report, over 17 agent configurations, that high safety frequently coincides with poor completion of authorized tasks.
+**Calibration is not control.** Zhang *et al.* (2026a; full text read) show that a strictly increasing recalibration of a score preserves the set of threshold policies available, so calibration cannot recover a distinction that the score itself lacks.
+
+**Over-defense.** Yang *et al.* (2026; AgentBoundary, full text read) document the opposite risk: over 17 agent configurations, high safety frequently coincides with poor completion of authorized tasks.
 
 ### 2.7.3 Implication for REM
 
-REM v1.0's decision form (a calibrated probability combined with a consequence-dependent loss) is therefore published. Its expected limits are documented as well. The open question is not whether such a decision can be built. It is whether it adds anything once a deterministic authorization check has decided the cases it can decide.
+REM v1.0's decision form, a calibrated probability combined with a consequence-dependent loss, is therefore already published, and so are its expected limits. The open question is not whether such a decision can be built, but whether it adds anything once a deterministic authorization check has decided the cases it can decide.
 
 ## 2.8 Layered defense and the measurement of layer contributions
 
@@ -167,7 +156,7 @@ The argument for layering security controls predates LLM agents by decades.
 1. Some control must mediate every state-changing call and must fail closed.
 2. Further layers are worth adding only if they stop what the first layer misses, or contain its failure.
 
-The second requirement is an empirical claim about a particular system. It is not guaranteed by drawing more boxes.
+The second requirement is an empirical claim about a particular system; adding boxes to an architecture diagram does not satisfy it.
 
 ### 2.8.2 Layered designs for LLM agents
 
@@ -192,7 +181,7 @@ Three roles that a layer can play are often conflated:
 
 The first two are claims about prevention. The third is a claim about monitoring, and it does not require the layer to enforce anything.
 
-**The cost of enforcing a layer.** A layer that enforces always carries a utility cost, because every false alarm withholds a legitimate action. Yang *et al.* (2026; full text read) report over 17 agent configurations that high safety frequently coincides with poor completion of authorized tasks. A layer that adds no prevention but enforces anyway lowers utility for no security gain.
+**The cost of enforcing a layer.** A layer that enforces always carries a utility cost, because every false alarm withholds a legitimate action; this is the over-defense pattern that Yang *et al.* (2026; full text read) report over 17 agent configurations (Section 2.7.2). A layer that adds no prevention but enforces anyway therefore lowers utility for no security gain.
 
 ### 2.8.4 How contributions are measured
 
@@ -214,7 +203,7 @@ Chapter Four follows these rules, and Chapter Five reports where they lead.
 - **Trading agents.** Wang and Saxena (2026; abstract) examined fifteen academic trading-agent designs. They report that none of the seven released codebases enforces a stop-loss or position limit outside the language model, and they recommend controls that bypass the model.
 - **Regulation.** The European Union's Artificial Intelligence Act (European Parliament and Council of the European Union, 2024) places obligations of human oversight and robustness on high-risk systems. Credit scoring is among them.
 
-**The consistent message.** Financial actions need authorization enforced outside the model, at the point where the transaction is executed. Controlled evidence on *which* runtime components protect a banking agent's state-changing actions, and at what cost in completed tasks, remains thin. The two financial-specific authorization systems found (Gong *et al.*, 2026; Kodathala, 2026) are evaluated on fixtures or with a fixed payee list.
+**What these studies share.** Taken together, these studies point in one direction: financial actions need authorization enforced outside the model, at the point where the transaction is executed. What remains thin is controlled evidence on *which* runtime components protect a banking agent's state-changing actions, and at what cost in completed tasks. The two financial-specific authorization systems found (Gong *et al.*, 2026; Kodathala, 2026) are evaluated on fixtures or with a fixed payee list.
 
 ## 2.10 Evaluation methodology
 
@@ -223,9 +212,7 @@ Chapter Four follows these rules, and Chapter Five reports where they lead.
 1. Static evaluation does not measure robustness to an attacker who adapts to the defense (Narisetty *et al.*, 2026; Zhan *et al.*, 2025).
 2. A defense can score well by withholding actions, so security must be reported together with task completion (Yang *et al.*, 2026).
 
-**Statistical structure of agent benchmarks.**
-- Episodes of an agent benchmark are not independent observations. The same user task and injection task recur across models and templates, so inference must respect this clustering. The cluster bootstrap resamples whole clusters for this purpose (Field and Welsh, 2007).
-- With few clusters, randomization tests on cluster totals are exact (Good, 2005). Their smallest attainable p-value is then bounded by the number of clusters.
+**Statistical structure of agent benchmarks.** Episodes of an agent benchmark are not independent observations: the same user task and injection task recur across models and templates, and inference must respect this clustering. The cluster bootstrap does so by resampling whole clusters (Field and Welsh, 2007). With few clusters, randomization tests on cluster totals are exact (Good, 2005), but their smallest attainable p-value is then bounded by the number of clusters.
 
 **Baselines.** Comparisons are rarely made with transparent baselines, such as a rule that withholds every state-changing call. Without such a baseline, a sophisticated defense cannot be shown to add anything over a trivial one.
 
@@ -258,7 +245,7 @@ Table: Table 2.1. Mechanisms of the closest studies (Level: F full text, R repos
 
 ### 2.11.1 Closer analysis of the four closest studies
 
-Four studies are closest to the question of this thesis. Each is examined against the aspects that matter for the design: the problem, the threat model, the architecture and its layers, the algorithm, detection and authorization, enforcement, the evaluation, the results, the limitations, the ablation and the stated future work. The evidence level limits what can be said, so aspects that the accessible text does not settle are marked as such.
+Four studies are closest to the question of this thesis. Each is examined below on the aspects that matter for the design, from the problem and the threat model, through the architecture, decision and enforcement, to the evaluation, the ablation and the stated limitations. Because the evidence level limits what can be said, aspects that the accessible text does not settle are marked as such.
 
 **Progent** (Shi *et al.*, 2026; full text and repository).
 
@@ -320,7 +307,7 @@ Table: Table 2.2. Mechanisms from the literature, their adaptation to the bankin
 
 ### 2.11.3 Directions recommended by the reviewed studies
 
-Several directions recur in the accessible text of the reviewed studies:
+Several directions for further work recur in the accessible text of the reviewed studies:
 
 - **Adaptive evaluation.** Zhan *et al.* (2025) and Narisetty *et al.* (2026) recommend evaluation against adaptive attackers; the latter note that an optimised white-box attack on deterministic policies remains open.
 - **Utility alongside security.** Yang *et al.* (2026) call for authorized-task completion to be reported alongside safety.
@@ -328,20 +315,13 @@ Several directions recur in the accessible text of the reviewed studies:
 - **Intervention effectiveness.** Zhang *et al.* (2026b) state that intervention effectiveness is assumed rather than measured.
 - **Controls outside the model.** For trading agents, Wang and Saxena (2026) recommend loss limits and interrupts that bypass the model.
 
-**What this thesis takes up, and what it cannot.** The thesis takes up four of these directions directly. It reports completion with security, tests transfer across held-out user tasks, measures the effect of each intervention on the executed action, and places every control outside the model. It cannot take up adaptive evaluation, and says so in its research questions and limitations.
+**What this thesis takes up, and what it cannot.** The thesis takes up four of these directions directly. It reports completion with security, reports results on user tasks held out from the stage-1 selection (Section 4.3), measures the effect of each intervention on the executed action, and places every control outside the model. It cannot take up adaptive evaluation, and says so in its research questions and limitations.
 
 ## 2.12 Research gap
 
 ### 2.12.1 What is and is not established
 
-**Established.** The following are all published:
-- deterministic enforcement at the tool boundary;
-- argument-level authorization;
-- exact-effect and single-use authority in agentic finance;
-- learned graduated decisions;
-- layered designs.
-
-The thesis cannot claim that layered, provenance-based or financial authorization defenses are unexplored, nor that any mechanism used here is new.
+**Established.** Deterministic enforcement at the tool boundary, argument-level authorization, exact-effect and single-use authority in agentic finance, learned graduated decisions and layered designs are all published. The thesis therefore cannot claim that layered, provenance-based or financial authorization defenses are unexplored, nor that any mechanism used here is new.
 
 **Not established.** The accessible evidence does not settle three things for a banking agent:
 

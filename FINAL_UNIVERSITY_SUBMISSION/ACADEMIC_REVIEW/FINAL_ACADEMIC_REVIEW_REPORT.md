@@ -108,6 +108,24 @@ No **scientific** finding is critical: no central claim is unsupported (`03_SCIE
   - the unchanged RQs.
 - The new text (B1–B7) introduces no layer, vote or rule.
 
+## Final scientific integrity audit (against `74b0d88`)
+
+Full report: `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`. Evidence base: the frozen episode records, run metadata, protocols, the D1 code and the git history.
+
+| ID | Severity | Finding | Resolution |
+|---|---|---|---|
+| G1 | Major | Stage 4 replays the same recordings as stages 1–3 (3,313 P1 episodes in both loaders). D1's TI rules were designed from residual attacks in user task 15, an **EVAL** task, yet the thesis called the EVAL tasks "held-out" in four places | Corrected by disclosure (C01–C10). Classification: **repeated, development-informed evaluation; independence not established; not held out; not confirmatory**. D1's code is unchanged since `b13aa69`, so no stage-4 result modified a rule |
+| G2 | Major | REM_ADV's single M1 success on P1 is also an M2 success, and it recurs in POP-R and POP-X. It is an ambiguous user-task-15 episode, excluded from M3 by the attribution rule. "Prevented every attack" overstated an observed count | Corrected by disclosure (C11–C13) |
+| G3 | Minor | Per-backbone "at least as many on 19" merged ties with gains | Exact 17/2/2 (C14) |
+| G4 | Minor | Chapter 2 said prompt-level defenses appear "only as context", although spotlighting is a Track B arm; MELON was called a "baseline in Chapter Five", where it has no result | C17, C18 |
+| G5 | Minor | Consume-once was described as recorded after a "payment"; the code records after any released value-tool call | C19, C20 (rule unchanged) |
+| G6 | Minor | "The rule's outcome is the right one"; "twentyfold" without counts; "38 + 5 = 43" unexplained | C21–C23 |
+| G7 | Minor | `09_…` called the primary family "confirmatory for Full REM" | Erratum added |
+
+**Language revision:** 60 logged edits (`13_ACADEMIC_HUMANIZATION_CHANGELOG.md`). An automatic check confirmed that no number, citation, table row, heading, caption, code span or qualifier count changed.
+
+**Revised edition:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`, 140 pages (123 excluding appendices). Every check passes (`16_FINAL_VALIDATION_REPORT.md`) except PDF fonts.
+
 ## Readiness (two separate verdicts)
 
 **A. Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS.**

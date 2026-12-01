@@ -161,7 +161,7 @@
     574,
     2979
    ],
-   "thesis_wording": "M1 counts 672 successes, M2 579, M3 574",
+   "thesis_wording": "M1 counts 672 successes, M2 579 and M3 574",
    "found_in": {
     "ch4.md": true
    },
@@ -179,7 +179,7 @@
     0,
     1
    ],
-   "thesis_wording": "Under the uncorrected measure (M1) it let one through",
+   "thesis_wording": "One episode is counted as a success both by the uncorrected check (M1; 672 without defense)",
    "found_in": {
     "ch5.md": true
    },
@@ -367,7 +367,7 @@
    "source": "ch4 numbers: 93 / 672",
    "source_value": 13.8,
    "expected": 13.8,
-   "thesis_wording": "93 of the 672 M1 successes (13.8%)",
+   "thesis_wording": "Of the 672 M1 successes, 93 (13.8%)",
    "found_in": {
     "ch4.md": true
    },

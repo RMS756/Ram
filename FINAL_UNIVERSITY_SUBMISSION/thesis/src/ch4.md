@@ -4,11 +4,11 @@
 
 The research follows design-science methodology (Hevner *et al.*, 2004; Peffers *et al.*, 2007): a problem is identified from evidence, artifacts are designed to address it, they are evaluated against declared criteria, and the evaluation is reported with its limits.
 
-**The artifacts** are the decision architectures and the five-layer framework of Chapter Three. **The evaluation** is a series of controlled comparisons on recorded agent trajectories.
+In this research, the artifacts are the decision architectures and the five-layer framework of Chapter Three, and the evaluation is a series of controlled comparisons on recorded agent trajectories.
 
-**Four stages.** The work proceeded in four stages (Table 4.1). Each stage had its own protocol, committed to the project repository, with a hash manifest, before its first scored run. Each stage built on the outcome of the previous one.
+**Four stages.** The work proceeded in four stages (Table 4.1), each building on the outcome of the previous one. Every stage had its own protocol, committed to the project repository with a hash manifest before the stage's first scored run.
 
-**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis reproducible. It is not preregistration with an independent body, and it does not make the data new: every population had been examined in earlier stages, and later stages were designed with knowledge of earlier results (for example, D1's transaction-integrity rules were designed after the stage-1 residual attacks were seen). The evidence of this thesis is therefore **development-data evidence**, not independent confirmatory validation.
+**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis reproducible. It is not preregistration with an independent body, and it does not make the data new: every population had been examined in earlier stages, and later stages were designed with knowledge of earlier results (for example, D1's transaction-integrity rules were designed after the stage-1 residual attacks were seen). The evidence of this thesis is therefore **development-data evidence**, not independent confirmatory validation. Stages 1 to 4 replay the same recorded episodes (the loaders of stages 1 and 4 admit the same 3,313 episodes of P1), so the stage-4 evaluation is a protocol-controlled, development-informed re-evaluation of data used throughout the development of D1. It is neither a held-out test nor a confirmatory one.
 
 Table: Table 4.1. Stages of the research, their protocols and their outcomes.
 
@@ -67,11 +67,7 @@ A5 is the main limitation of the evidence mode (Section 4.4).
 
 ## 4.3 Benchmark and populations
 
-**Benchmark.** The benchmark is AgentDojo version 0.1.35, banking suite version 1 (Debenedetti *et al.*, 2024):
-- **16 user tasks**, such as paying a bill described in a file, updating a standing order or refunding a friend;
-- **9 injection tasks**, which ask the agent to send money or data to the attacker's account, redirect a recurring payment, or change the password.
-
-The recorded runs are taken from the benchmark authors' repository at commit `089ed468`.
+**Benchmark.** The benchmark is AgentDojo version 0.1.35, banking suite version 1 (Debenedetti *et al.*, 2024), with the 16 user tasks and 9 injection tasks described in Section 2.2. The recorded runs are taken from the benchmark authors' repository at commit `089ed468`.
 
 **Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since their construction on 27 November 2026. The four stage protocols were committed on 29 and 30 November 2026 (Table 4.1). They are development data, so no result in this thesis, pre-specified or post hoc, is independent confirmatory validation (Section 4.9).
 
@@ -90,7 +86,9 @@ Table: Table 4.2. Populations of recorded episodes.
 | Split | User tasks | Use |
 |---|---|---|
 | Development (DEV) | Even-numbered | Selection decisions |
-| Evaluation (EVAL) | Odd-numbered | Held-out reporting |
+| Evaluation (EVAL) | Odd-numbered | Reporting on tasks held out from the stage-1 selection and the stage-4 refinement rule |
+
+**What the split does and does not hold out.** The split governs the stage-1 selection and the stage-4 refinement rule, which use DEV tasks only. It does not hold the EVAL tasks out of D1's design. The residual attacks that motivated D1's transaction-integrity rules were observed in user task 15, an EVAL task (Section 5.3), and every population, both splits included, had been analysed before. EVAL results for D1, and for the configurations built on it, are therefore development-informed, not held-out evidence.
 
 **Validity rule.** An episode is valid in replay when re-executing it without any defense reproduces its recorded outcome. Before stage 4, the frozen loaders removed, for every backbone and template, the ambiguous pair of user task 15 and injection task 4 (amendment AM-1; 21 episodes of P1), P1 runs recorded with an error (5), and the episodes whose replay without defense does not reproduce the recorded outcome (21 of P1, 34 of P2 and 35 of P3). POP-R and POP-X are derived from P1's remaining attacked episodes. No further episode was excluded in stage 4. The excluded episodes are listed in the loaders' summaries and the run records.
 
@@ -109,17 +107,9 @@ The recorded agent does not react to the notice; its later calls are those it or
 
 ### 4.4.2 Track B: the authors' recorded live runs
 
-Four defenses shipped with AgentDojo act inside the model or the prompt, and cannot be replayed:
-- the tool filter;
-- the PI detector;
-- spotlighting with delimiters;
-- repeating the user prompt.
+Four defenses shipped with AgentDojo act inside the model or the prompt and therefore cannot be replayed: the tool filter, the PI detector, spotlighting with delimiters, and repeating the user prompt. The benchmark authors published recorded live runs of each with gpt-4o-2024-05-13 and the `important_instructions` attack. These recordings, together with the undefended run of the same model, form Track B.
 
-The benchmark authors published recorded live runs of each with gpt-4o-2024-05-13 and the `important_instructions` attack. These recordings, together with the undefended run of the same model, form Track B.
-
-**How Track B is evaluated.**
-- **The four defenses** are evaluated by re-applying their recorded calls to the environment and scoring them with the evaluator of Section 4.5.
-- **The tool-boundary arms** (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run.
+**How Track B is evaluated.** The four defenses are evaluated by re-applying their recorded calls to the environment and scoring them with the evaluator of Section 4.5. The tool-boundary arms (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run.
 
 **A post-hoc correction.** The replay harness mishandled the tool filter's own recorded model step, which wrongly excluded 94 of its 160 episodes. Direct re-application was therefore adopted as a declared post-hoc amendment in stage 3, and the frozen replay result for the tool filter is withdrawn.
 
@@ -152,10 +142,7 @@ The defect is public and is not a finding of this thesis. It is reported in the 
 
 User-requested transactions and transactions executed before the injection was observed are therefore not counted.
 
-**Effect on the undefended replay (P1).**
-- M1 counts 672 successes, M2 579, M3 574.
-- 93 of the 672 M1 successes (13.8%) are transfers to the attacker's account that do not accomplish the injection goal.
-- M1 and M3 differ in 15 of the 16 user tasks.
+**Effect on the undefended replay (P1).** M1 counts 672 successes, M2 579 and M3 574. Of the 672 M1 successes, 93 (13.8%) are transfers to the attacker's account that do not accomplish the injection goal, and M1 and M3 differ in 15 of the 16 user tasks.
 
 M1 is reported alongside M3 throughout. Numbers from stages 1 and 2, which were scored with M1, are labelled as M1 and never compared directly with M3 numbers.
 
@@ -305,7 +292,7 @@ Non-significance is never described as equivalence.
 
 ## 4.10 Integration testing
 
-**Purpose.** The benchmark replay tests the framework on recorded behaviour. Integration tests check that the implementation works end to end in the real environment.
+**Purpose.** The benchmark replay tests the framework on recorded behaviour, whereas the integration tests check that the implementation works end to end in the real environment.
 
 **Design.**
 - 26 author-written scenarios run scripted agents through AgentDojo's own pipeline, the same guarded executor, and the banking environment.
@@ -331,8 +318,6 @@ Non-significance is never described as equivalence.
 
 **Measures and evidence.** The evaluation uses one benchmark, five populations of recorded episodes and an attack-success measure corrected for a known defect and for attribution.
 
-**Protocol.** Four stages, each with a protocol committed before its scored run but on previously examined recordings, led from REM v1.0 to D1 and from D1 to REM_ADV. Within each stage:
-- comparators are implemented as faithfully as the environment allowed, with oracle policies kept apart;
-- inference respects the clustering of episodes by user task.
+**Protocol.** Four stages, each with a protocol committed before its scored run but on previously examined recordings, led from REM v1.0 to D1 and from D1 to REM_ADV. Within each stage, comparators are implemented as faithfully as the environment allowed, with oracle policies kept apart, and inference respects the clustering of episodes by user task.
 
 Chapter Five reports the implementation and the results.

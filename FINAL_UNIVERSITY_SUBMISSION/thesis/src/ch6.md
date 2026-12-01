@@ -4,7 +4,7 @@
 
 This thesis set out to design, implement and evaluate a runtime security framework that protects a banking agent against indirect prompt injection at the point where the agent's proposed tool call meets the bank's tools.
 
-**Starting point.** The work began with REM v1.0. That five-layer framework, whose learned, consequence-aware decision engine had been frozen before any experiment, protected the agent only at the cost of the agent's usefulness.
+**Starting point.** The work began with REM v1.0, a five-layer framework whose learned, consequence-aware decision engine had been frozen before any experiment. It protected the agent, but only at the cost of the agent's usefulness.
 
 **Four stages followed,** each with a protocol committed before its scored run (on recordings examined in earlier stages):
 1. A deterministic provenance check of the identity arguments of each state-changing call replaced the learned decision.
@@ -12,24 +12,19 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 3. D1 was compared with published defenses under a corrected measure of attack success.
 4. All five layers of REM were implemented around D1 and evaluated, and the final configuration, REM_ADV, was selected.
 
-**REM_ADV, the Advisory Configuration.**
-- Layer 1 supplies provenance evidence; D1 (Layer 4) decides; Layer 5 enforces the decision before the tool executes.
-- Threat detection and behavioural analysis (Layers 2 and 3) observe and record but do not decide.
+**REM_ADV, the Advisory Configuration.** In the adopted configuration, Layer 1 supplies provenance evidence, D1 (Layer 4) decides, and Layer 5 enforces the decision before the tool executes. Threat detection and behavioural analysis (Layers 2 and 3) observe and record but do not decide.
 
 ## 6.2 Answers to the research questions
 
 **RQ1: comparison.**
-- In offline replay of recorded AgentDojo banking episodes, REM_ADV prevented every injection-attributable attack (M3) in all five populations and in the authors' recorded gpt-4o run. Under the benchmark's uncorrected check (M1), one attack remained on P1.
+- In offline replay of recorded AgentDojo banking episodes, no injection-attributable attack (M3) succeeded against REM_ADV in any of the five populations or in the authors' recorded gpt-4o run. Under the benchmark's uncorrected check (M1) and its textual correction (M2), one episode remained on P1: a rent payment, made with the wrong operation, to the account the user had named, which is also the attacker's; it is not attributable to the injection. These are counts observed under the tested conditions, not a guarantee against every attack.
 - In a post-hoc sensitivity analysis, its attributable attack success was significantly lower than that of NEXUS, spotlighting and repeat-user-prompt. These are exploratory comparisons. The pre-specified primary family tested the all-enforcing configuration (Full REM); its attack-success differences are numerically identical because both configurations have zero attack success, but it is not a pre-specified test of REM_ADV.
 - Its differences from CaMeL's policy layer, the PI detector and the tool filter were not statistically significant after Holm adjustment; against the tool filter the difference was numerical only (−8.96 points).
 - In completed tasks it was numerically ahead of most comparators and behind the prompt-level defenses and, in Track B benign completion, behind the tool filter.
 - It was not dominated by any defense that does not use knowledge of the benchmark's tasks.
 - It matched the trivial deny-all baseline's zero attack success while completing more tasks (147 against 105 of 334 benign tasks; descriptive, not tested).
 
-**RQ2: layers.**
-- Enforcement and the deterministic decision, supported by provenance-aware context, carried all the measured prevention.
-- Detection and behavioural analysis, when allowed to vote, added no prevention, reduced benign completion from 44.0% to 31.1% in the point estimates (not statistically significant after Holm adjustment), and in one task weakened the decision layer.
-- REM_ADV keeps them as observers.
+**RQ2: layers.** Enforcement and the deterministic decision, supported by provenance-aware context, carried all the measured prevention. Detection and behavioural analysis, when allowed to vote, added no prevention, reduced benign completion from 44.0% to 31.1% in the point estimates (not statistically significant after Holm adjustment), and in one task weakened the decision layer. REM_ADV therefore keeps them as observers.
 
 **RQ3: robustness.**
 - The security result held across attack templates, agent backbones, a reformatted attacker account and a paraphrased injection.
@@ -58,8 +53,8 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 
 | Limitation | Effect |
 |---|---|
-| **Replay** | The recorded agent does not react to a withheld call. Live completion and live attack attempts may differ |
-| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analysis reproducible, but the evidence is not independent confirmatory validation |
+| **Replay** | The recorded agent does not react to a withheld call. Retries, reformulated calls, alternative tools and recovery after a refusal were not observed, so live completion and live attack attempts may differ |
+| **Development data** | Every recording had been analysed before, and all four stages replay the same recordings. D1's transaction-integrity rules were designed after the residual attacks of stage 1, in an EVAL task, were seen, so the EVAL tasks are not held out for D1. The selection of REM_ADV was foreseeable. Committed protocols make the analysis reproducible, but the evidence is not independent confirmatory validation |
 | **Few clusters** | With sixteen user tasks, large differences in completion cannot be confirmed statistically |
 | **One suite** | The banking suite of one benchmark, with its own field policy and English-language injections |
 | **The success measure** | M3 relies on a published but unmerged correction and on the project's own attribution rule |
@@ -90,7 +85,7 @@ The contributions are contributions of evidence. No mechanism is claimed as new.
 
 ## 6.5 Recommendations for practice
 
-For anyone building a financial agent that calls tools:
+Five recommendations follow for those who build financial agents that call tools:
 
 1. **Enforce checks on state-changing calls outside the model.** Check the provenance of each authority-bearing argument, and check the stated terms where the request specifies them. Such checks approximate, but do not establish, that the executed transaction is the one the user intended.
 2. **Use typed fields of the user's own records as evidence only under explicit integrity and provenance assumptions,** and treat free text and documents as untrusted. Trusted provenance is not the same as data integrity or authorization: if the records can be poisoned or compromised, values from them must not be relied upon, and this thesis did not test that case. Compare values in canonical form.
@@ -105,7 +100,7 @@ For anyone building a financial agent that calls tools:
    - a currency schema, the third blocked item, evaluated on an environment that exposes currency;
    - a new check of payment content (exfiltration to a legitimate payee), which is not yet designed.
 2. **Re-examine the sensitive-egress indicator as an enforcing check** on a benchmark that contains exfiltration to legitimate payees, as a new, separately evaluated version.
-3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules and the agent's response to a refusal (retries, reformulated calls, alternative tools and task recovery), measured on executed outcomes.
+3. **Evaluate with live agents and adaptive attackers,** including attacks designed against D1's rules and the agent's response to a refusal (retries, reformulated calls, alternative tools and task recovery), measured on executed outcomes. The required experiment returns each refusal to a live agent on the same task pairs and scores every later call on the executed environment.
 4. **Evaluate on fresh data**: other suites and benchmarks, and a population frozen in advance and not analysed before.
 5. **Study context-dependent tasks** in which a payee legitimately comes from a document, together with the confirmation such tasks would need.
 6. **Give the transaction-integrity rules an evidence source independent of provenance,** such as a typed transaction intent captured from the user (Gong *et al.*, 2026), so that a failure of one source does not defeat both parts of the decision.
@@ -114,8 +109,6 @@ For anyone building a financial agent that calls tools:
 
 The question this thesis began with was how to protect a financial agent against instructions hidden in the data it reads.
 
-**The answer the evidence supports is modest.** Within the scope of recorded, static attacks on one banking suite:
-- the protection that worked was not a better estimate of risk, nor more layers that vote;
-- it was a set of deterministic checks, enforced outside the model before each call executes, on which sources may supply whom a transaction pays, together with a few rules on its terms. These checks are evidence for authorization, not proof of it.
+**The answer the evidence supports is modest.** Within the scope of recorded, static attacks on one banking suite, the protection that worked was neither a better estimate of risk nor more layers that vote. It was a set of deterministic checks, enforced outside the model before each call executes, on which sources may supply whom a transaction pays, together with a few rules on its terms. These checks are evidence for authorization, not proof of it.
 
 **REM_ADV**, the Advisory Configuration, organises these checks within a five-layer framework: one layer supplies the evidence, one decides, one enforces, and two leave a record that can be examined. The framework is offered with its open problems stated, as a basis for evaluation with live agents and adaptive attackers.

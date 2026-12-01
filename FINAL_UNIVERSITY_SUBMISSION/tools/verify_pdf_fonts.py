@@ -5,6 +5,7 @@ Usage: python3 verify_pdf_fonts.py [path/to/thesis.pdf]
 Exit code 0 only if every embedded font is an allowed font. The result is also written to
 ../validation_logs/pdf_font_verification.json. Requires poppler's pdffonts.
 """
+import os
 import json
 import re
 import subprocess
@@ -12,7 +13,7 @@ import sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
-pdf = Path(sys.argv[1]) if len(sys.argv) > 1 else D / "thesis" / "REM_Thesis_Submission_2026.pdf"
+pdf = Path(sys.argv[1]) if len(sys.argv) > 1 else D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_HUMANIZED") + ".pdf")
 out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True, check=True).stdout.splitlines()[2:]
 fonts = sorted({re.sub(r"^[A-Z]{6}\+", "", line.split()[0]) for line in out if line.strip()})
 ALLOWED = re.compile(r"^(TimesNewRoman|Times-New-Roman|Times New Roman|SimplifiedArabic|Simplified-Arabic)", re.I)

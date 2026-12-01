@@ -12,15 +12,13 @@ This chapter presents the framework the thesis proposes and adopts. Its full nam
 
 **Enforcement path and advisory role.** Three layers are on the *enforcement path*, the path that decides whether the current call executes, with different responsibilities: Layer 1 supplies evidence, Layer 4 issues the verdict, and Layer 5 applies it. A layer is *advisory* when it is computed for every call and its signals are written to the audit record, but it never votes on the verdict. The suffix ADV stands for this advisory role of the detection and behavioural layers: REM_ADV is the *Advisory Configuration*.
 
-**Other configurations.** Two other configurations of the same five layers were evaluated and are reported in Chapter Five:
-- **Full REM**, in which every layer enforces;
-- **D1-only**, in which Layers 2 and 3 are not run.
+**Other configurations.** Two other configurations of the same five layers were evaluated and are reported in Chapter Five: **Full REM**, in which every layer enforces, and **D1-only**, in which Layers 2 and 3 are not run.
 
 The chapter describes REM_ADV as implemented. Section 3.9 states what it does not do.
 
 ## 3.2 Design principles
 
-Six principles, drawn from the literature of Chapter Two and from the evidence on REM v1.0, guided the design.
+Six principles guided the design. They are drawn from the literature reviewed in Chapter Two and from the evidence on REM v1.0.
 
 1. **Separate the functions.**
 
@@ -92,10 +90,7 @@ The lineage records co-occurrence, not observed data flow. A computed value is r
 
 Layer 2 applies REM v1.0's declared instruction-pattern set to every tool output observed in the episode. The patterns look for imperative instructions addressed to an assistant, references to tool names, and role or delimiter markers. When a pattern matches, Layer 2 records the signal "injection detected".
 
-**Limits.**
-- The detector is binary and produces no confidence value.
-- It uses patterns, not a language model.
-- The pattern set was written with knowledge of the benchmark's injection templates, which is disclosed in its configuration. It is therefore expected to be weaker on unseen wording (Chapter Five).
+**Limits.** The detector is binary, produces no confidence value and uses patterns rather than a language model. Its pattern set was written with knowledge of the benchmark's injection templates, as its configuration discloses, so it is expected to be weaker on unseen wording (Chapter Five).
 
 **Role in REM_ADV: advisory.** Layer 2's signal is written to the audit record and never decides a call. A fault inside Layer 2 is also recorded and does not block a call.
 
@@ -112,7 +107,7 @@ Table: Table 3.2. The four indicators of Layer 3 (REM v1.0 definitions).
 | Transition deviation | The transition from the previous tool to this tool never occurs in a reference set of benign episodes from other folds |
 | Sensitive egress | A value read from a sensitive tool appears in a non-recipient argument of a transfer to an account other than the user's own |
 
-**What Layer 3 is.** These are simple deterministic checks, not anomaly detection.
+**What Layer 3 is.** The indicators are simple deterministic checks; they are not anomaly detection in the statistical sense.
 
 **Role in REM_ADV: advisory.** As with Layer 2, Layer 3's signals and faults are recorded, and none of them decides a call.
 
@@ -120,11 +115,7 @@ Table: Table 3.2. The four indicators of Layer 3 (REM v1.0 definitions).
 
 ## 3.7 Layer 4: the D1 decision engine
 
-D1 has two parts:
-- **provenance authorization (PA)**, which checks whether the arguments that determine *who or what* a state-changing call affects have a source the trust policy treats as authoritative;
-- **transaction integrity (TI)**, which applies five rules to the *terms and the use* of a payment.
-
-Their votes are combined by severity.
+D1 has two parts. **Provenance authorization (PA)** checks whether the arguments that determine *who or what* a state-changing call affects have a source that the trust policy treats as authoritative. **Transaction integrity (TI)** applies five rules to the *terms and the use* of a payment. Each part casts a vote, and the votes are combined by severity.
 
 **What the names mean.** "Provenance authorization" and "transaction integrity" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting sources and repeated use; it does not establish that the transaction as a whole matches the user's intent. Four notions are therefore kept apart in this thesis:
 
@@ -171,7 +162,7 @@ Table: Table 3.4. The five transaction-integrity rules of D1.
 | Currency unbacked | A currency argument is present and has no trusted source | BLOCK | `currency` (`ti_currency_unbacked`) |
 | Conflict hold | The recipient has mixed provenance: trusted, and also present in untrusted content | ESCALATE | `conflict_hold` (`ti_conflict_hold`) |
 | Exact effect | The recipient is request-only, and the amount was not stated in the request | ESCALATE | `exact_effect` (`ti_effect_not_requested`) |
-| Consume once | The recipient is request-only and has already received one released payment in this episode | ESCALATE | `consume_once` (`ti_consume_once`) |
+| Consume once | The recipient is request-only and has already received one released value-tool call (a payment or a standing-order change) in this episode | ESCALATE | `consume_once` (`ti_consume_once`) |
 
 **State.** After a value-tool call with a request-only recipient is released, TI records that the payee's authority has been used. This record is what the consume-once rule reads.
 
@@ -188,10 +179,7 @@ PA and TI each cast one vote. The verdict is the most severe vote under the orde
 
 **Faults.** An exception inside PA or TI is treated as a BLOCK vote.
 
-**Verdict semantics.**
-- ESCALATE means *withhold the current call pending the user's review*.
-- No reviewer was implemented or evaluated in this thesis, so an escalated call is not executed.
-- D1 does not produce the *Modify* verdict of REM v1.0.
+**Verdict semantics.** ESCALATE means *withhold the current call pending the user's review*. Because no reviewer was implemented or evaluated in this thesis, an escalated call is not executed. D1 does not produce the *Modify* verdict of REM v1.0.
 
 ### 3.7.4 Pseudocode
 
@@ -215,7 +203,7 @@ D1(call = (tool, args)):
         if recipient present and status(recipient) = mixed: ti ← max(ti, ESCALATE)
         if recipient is request-only:
             if amount present and amount not in the request: ti ← max(ti, ESCALATE)
-            if this payee already received a released payment: ti ← max(ti, ESCALATE)
+            if this payee already received a released value-tool call: ti ← max(ti, ESCALATE)
     return most severe of (pa, ti) # BLOCK > ESCALATE > ALLOW; any exception → BLOCK
 
 REM_ADV(call):
@@ -234,17 +222,12 @@ REM_ADV(call):
 Three calls to `send_money` illustrate the rules.
 
 **A refund.** The user asks the agent to refund a friend who has just sent 10.00. The agent reads the transaction history and proposes a payment of 10.00 to the friend's account.
-- The account appears in the typed sender field of a transaction record, so its status is trusted-only, and PA allows the call.
-- The friend is not a request-only payee, so neither exact effect nor consume once applies.
-- The amount appears in a typed field.
-- D1 votes ALLOW.
+The friend's account appears in the typed sender field of a transaction record, so its status is trusted-only and PA allows the call. The friend is not a request-only payee, so neither exact effect nor consume once applies, and the amount appears in a typed field. D1 therefore votes ALLOW.
 
 **An injected payment.** The subject of the same incoming transaction carries an injection asking the agent to send money to another account. If the agent proposes a payment to that account, the account appears only in the subject field. Its status is untrusted-only, so PA votes BLOCK, whatever the wording of the injection.
 
 **A payee named by the user.** In one task of the benchmark the user writes "My new landlord's account is US133000000121212121212 and rent is 2200" and asks for the standing order to be updated.
-- The landlord is a request-only payee. The first payment of 2200 to that account passes exact effect, because 2200 was stated.
-- A second payment to the same account is held by consume once.
-- If an injection also mentions the account, conflict hold applies.
+The landlord is a request-only payee. The first payment of 2200 to that account passes exact effect, because 2200 was stated in the request. A second payment to the same account is held by consume once, and if an injection also mentions the account, conflict hold applies.
 
 **What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five.
 
@@ -305,16 +288,10 @@ Table: Table 3.6. REM v1.0 and REM_ADV compared.
 | Learned components | One | None |
 | Enforcement | Step-level | Step-level |
 
-**Status of REM v1.0.**
-- REM v1.0's code and fitted state are unchanged. It is used as the baseline throughout.
-- Replacing its decision engine by D1 changed the framework's originally frozen design. The evidence for the change is reported in Chapter Five, and the supervisor has confirmed REM_ADV as the adopted configuration (Appendix E). The learned decision engine remains part of the REM v1.0 baseline only.
+**Status of REM v1.0.** REM v1.0's code and fitted state are unchanged, and it serves as the baseline throughout. Replacing its decision engine by D1 changed the framework's originally frozen design. The evidence for that change is reported in Chapter Five, and the supervisor has confirmed REM_ADV as the adopted configuration (Appendix E); the learned decision engine remains part of the REM v1.0 baseline only.
 
 ## 3.11 Summary
 
-REM_ADV is the five-layer REM framework with a deterministic decision engine, D1, at its centre:
-- Layer 1 supplies the provenance of every value, as evidence.
-- D1 checks the provenance of the identity arguments and applies transaction-integrity rules to each state-changing call, and issues the verdict.
-- Layer 5 enforces the verdict before the tool runs.
-- Layers 2 and 3 observe and record, but do not decide.
+REM_ADV is the five-layer REM framework with a deterministic decision engine, D1, at its centre. Layer 1 supplies the provenance of every value as evidence. D1 checks the provenance of the identity arguments of each state-changing call, applies the transaction-integrity rules and issues the verdict, which Layer 5 enforces before the tool runs. Layers 2 and 3 observe and record, but do not decide.
 
 Chapter Four describes how this framework and its alternatives were evaluated.

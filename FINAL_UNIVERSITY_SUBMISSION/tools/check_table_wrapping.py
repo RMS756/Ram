@@ -8,6 +8,7 @@ its digits are extracted in visual order. A word that the PDF
 shows fewer times than the Markdown has been broken somewhere (or rendered differently) and is reported.
 Output: ../validation_logs/table_wrapping_check.json. Read-only.
 """
+import os
 import collections
 import json
 import re
@@ -17,7 +18,7 @@ from pathlib import Path
 D = Path(__file__).resolve().parents[1]
 MD = (D / "thesis" / "build" / "thesis.md").read_text(encoding="utf-8")
 MD = MD[:MD.rfind("الملخص")] if "الملخص" in MD else MD
-PDF = D / "thesis" / "REM_Thesis_Submission_2026.pdf"
+PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_HUMANIZED") + ".pdf")
 
 
 def clean(s):
