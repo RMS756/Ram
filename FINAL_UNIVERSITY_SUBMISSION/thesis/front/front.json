@@ -1,0 +1,37 @@
+{
+ "student": "Rawan Al-Lahham",
+ "supervisor": "Prof. Omar Ahmad Alzubi",
+ "cosupervisor": "Dr. Husam Fakhouri",
+ "degree": "[degree title as approved by the Faculty of Graduate Studies]",
+ "month_year": "[Month, Year]",
+ "defense_date": "[date]",
+ "committee": [
+  [
+   "Prof. Omar Ahmad Alzubi",
+   "Chairman",
+   "[Academic Rank, Specialization]"
+  ],
+  [
+   "Dr. Husam Fakhouri",
+   "Co-chairman",
+   "[Academic Rank, Specialization]"
+  ],
+  [
+   "[Name of Committee Member]",
+   "Member",
+   "[Academic Rank, Specialization]"
+  ],
+  [
+   "[Name of Committee Member]",
+   "Member",
+   "[Academic Rank, Specialization]"
+  ],
+  [
+   "[Name of External Examiner]",
+   "Member",
+   "[Academic Rank, Specialization, University]"
+  ]
+ ],
+ "dedication": null,
+ "acknowledgement": "[Acknowledgement: to be written by the author. The guide limits it to the supervision and examination committees and to persons who helped in preparing the thesis.]"
+}

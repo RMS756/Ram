@@ -1,0 +1,59 @@
+# University Submission Package: REM Thesis
+
+*Runtime Evaluation and Mitigation (REM): A Security Framework for Financial AI Agents*, by Rawan Al-Lahham. Al-Balqa Applied University, Faculty of Graduate Studies.
+
+**Date:** 1 December 2026. **Base:** `FINAL_THESIS_CONSOLIDATION/` at commit `c0a99d0`, left unchanged.
+
+## Verdict: **NOT YET READY** for official submission
+
+Mandatory criteria still failing:
+1. **PDF fonts.** The PDF embeds Liberation Serif and DejaVu Sans, not Times New Roman and Simplified Arabic. It must be exported where those fonts are installed (`10_Word_Export_Instructions.md`) and pass `tools/verify_pdf_fonts.py`.
+2. **14 placeholders.** University logo (2); degree title; month and year; defense date; three committee names; five ranks and specializations; acknowledgement (`02_Placeholder_Closure_Report.md`).
+3. **Unconfirmed personal details.** Arabic spelling of the student's name «روان اللحام». Supervisor and co-supervisor names and titles, filled from the student's repository record, including "Husam" versus "Hussam".
+4. **Faculty confirmations** (`01_Formatting_Compliance_Report.md` §3).
+5. **Physical deposit requirements**: binding, CDs, signatures, forms (`08_Student_Submission_Checklist.md`).
+
+Everything that could be completed with the available files and tools has been completed and checked.
+
+## Contents
+
+| # | Deliverable | Path |
+|---|---|---|
+| 1 | Editable thesis (DOCX), fonts declared correctly | `thesis/REM_Thesis_Submission_2026.docx` |
+| 2 | **Preview** PDF: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026.pdf` |
+| 3 | Formatting compliance report (all guide requirements) | `01_Formatting_Compliance_Report.md` |
+| 4 | Placeholder closure report and missing-information register | `02_Placeholder_Closure_Report.md` |
+| 5 | Reference verification report (52 entries) | `03_Reference_Verification_Report.md` |
+| 6 | Consistency report | `04_Consistency_Report.md` |
+| 7 | PDF font verification output | `05_PDF_Font_Verification.md`; `validation_logs/verify_pdf_fonts.out.txt`, `pdffonts.txt`, `pdf_font_verification.json` |
+| 8 | Document QC report, including defects found and fixed | `06_Document_QC_Report.md` |
+| 9 | Change log | `07_Change_Log.md`; `submission_edits_applied.json` |
+| 10 | Student submission checklist | `08_Student_Submission_Checklist.md` |
+| 11 | Required personal and institutional details | `09_Required_Personal_and_Institutional_Details.md` |
+| 12 | User-side build and Word export instructions | `10_Word_Export_Instructions.md` |
+| 13 | Sources, build tools, figures, architecture | `thesis/`, `tools/`, `architecture/` |
+| 14 | Validation logs | `validation_logs/` |
+| 15 | Integrity manifest | `INTEGRITY_MANIFEST.sha256` |
+
+## Key results
+
+| Item | Result |
+|---|---|
+| Pages | **135** in total; **120 excluding appendices** (limit 250) |
+| Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
+| Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
+| References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |
+| TOC and lists | 131 entries, all pointing to the right page (2 wrong entries inherited from the consolidation fixed) |
+| Tables | 0 broken numbers in 579 checked; no row split across pages; Table 5.9's 16 rows on one page |
+| Numbers | 95 of 95 Chapter 5 checks; 18 of 18 headline traces |
+| Software tests | 886 passed, 26 skipped, 1 expected failure |
+| Science | Chapters 1 and 3–6 and the appendices unchanged. Ch. 2 changes one table note; references change CASEL and add places. Abstracts are condensed with the same numbers. Figures 5.1 and 5.2 are relabelled only (`validation_logs/scientific_content_diff.txt`) |
+
+## Reproduce
+
+```
+FINAL_UNIVERSITY_SUBMISSION/tools/rebuild_and_check.sh     # from the repository root
+cd FINAL_UNIVERSITY_SUBMISSION && sha256sum -c INTEGRITY_MANIFEST.sha256
+```
+
+The software tests need the project's virtual environment (`FINAL_THESIS_CONSOLIDATION/BUILD_INSTRUCTIONS.md` §4).

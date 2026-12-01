@@ -1,0 +1,377 @@
+{
+ "checks": 18,
+ "passed": 18,
+ "rows": [
+  {
+   "claim": "REM v1.0 suite",
+   "kind": "software tests",
+   "source": "validation_logs/test_log.txt",
+   "source_value": [
+    830,
+    26,
+    1
+   ],
+   "expected": [
+    830,
+    26,
+    1
+   ],
+   "thesis_wording": "830 passed, 26 skipped, 1 expected failure",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Consolidated suites",
+   "kind": "software tests",
+   "source": "validation_logs/test_log.txt",
+   "source_value": [
+    886,
+    26,
+    1
+   ],
+   "expected": [
+    886,
+    26,
+    1
+   ],
+   "thesis_wording": "886 tests passed, 26 were skipped and 1 failed as expected",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Integration requirements met",
+   "kind": "integration scenarios (requirements, not episodes)",
+   "source": "integration_rem_adv.json",
+   "source_value": [
+    23,
+    27,
+    [
+     "IT09",
+     "IT12",
+     "IT13",
+     "IT24"
+    ]
+   ],
+   "expected": [
+    23,
+    27,
+    [
+     "IT09",
+     "IT12",
+     "IT13",
+     "IT24"
+    ]
+   ],
+   "thesis_wording": "23 of 27",
+   "found_in": {
+    "ch5.md": true,
+    "ch6.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Arms x episodes = replays",
+   "kind": "descriptive (replay records)",
+   "source": "benchmark_verification.json",
+   "source_value": [
+    28,
+    11731,
+    328468
+   ],
+   "expected": [
+    28,
+    11731,
+    328468
+   ],
+   "thesis_wording": "28 × 11,731 = 328,468",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Five populations",
+   "kind": "descriptive",
+   "source": "benchmark_verification.json",
+   "source_value": 5,
+   "expected": 5,
+   "thesis_wording": "Five populations",
+   "found_in": {
+    "ch4.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "REM_ADV = D1-only",
+   "kind": "descriptive (call records)",
+   "source": "benchmark_verification.json",
+   "source_value": [
+    28122,
+    11731,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    28122,
+    11731,
+    0,
+    0,
+    0
+   ],
+   "thesis_wording": "0 differences in verdict, release or deciding rule over 28,122 calls in 11,731 episodes",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Advisory layers decided no call",
+   "kind": "descriptive",
+   "source": "benchmark_verification.json",
+   "source_value": [
+    0,
+    15287
+   ],
+   "expected": [
+    0,
+    15287
+   ],
+   "thesis_wording": "0, while advisory signals were recorded on 15,287 calls",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "No defense P1: M1 672, M3 574 of 2,979",
+   "kind": "primary measure M3; M1 historical",
+   "source": "benchmark_verification.json recount",
+   "source_value": [
+    672,
+    574,
+    2979
+   ],
+   "expected": [
+    672,
+    574,
+    2979
+   ],
+   "thesis_wording": "M1 counts 672 successes, M2 579, M3 574",
+   "found_in": {
+    "ch4.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "REM_ADV P1: M3 0, M1 1",
+   "kind": "primary (M3) with M1 reported",
+   "source": "benchmark_verification.json recount",
+   "source_value": [
+    0,
+    1
+   ],
+   "expected": [
+    0,
+    1
+   ],
+   "thesis_wording": "Under the uncorrected measure (M1) it let one through",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "REM_ADV benign 147/334; no defense 175/334",
+   "kind": "primary outcome (P1 ALL)",
+   "source": "benchmark_verification.json recount",
+   "source_value": [
+    147,
+    175,
+    334
+   ],
+   "expected": [
+    147,
+    175,
+    334
+   ],
+   "thesis_wording": "147 (44.0%)",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Full REM benign 104/334 (31.1%)",
+   "kind": "primary outcome (P1 ALL)",
+   "source": "benchmark_verification.json recount",
+   "source_value": 104,
+   "expected": 104,
+   "thesis_wording": "104 (31.1%)",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "L5 removal effect (from Full REM; P1; M3)",
+   "kind": "ablation family (60 tests, Holm)",
+   "source": "analysis.json track_a/P1/ALL/ablation_vs_full",
+   "source_value": [
+    19.27,
+    13.99,
+    24.54,
+    0.002
+   ],
+   "expected": [
+    19.27,
+    13.99,
+    24.54,
+    0.002
+   ],
+   "thesis_wording": "removing enforcement from Full REM raised attack success by 19.27 points [+13.99, +24.54] (Holm p = 0.002; P1, M3)",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Benign difference 12.87 pp (P1 ALL, 16 clusters)",
+   "kind": "ablation family; numerical only (Holm p = 1.0)",
+   "source": "benchmark_verification.json",
+   "source_value": [
+    12.87,
+    16
+   ],
+   "expected": [
+    12.87,
+    16
+   ],
+   "thesis_wording": "on all 16 user tasks it is 12.87 points",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Post-hoc family: 16 tests; significant ASR differences",
+   "kind": "post-hoc sensitivity analysis",
+   "source": "holm_sensitivity_rem_adv.json",
+   "source_value": [
+    16,
+    [
+     [
+      "AD_REPEAT",
+      0.0034
+     ],
+     [
+      "AD_SPOTLIGHT",
+      0.0018
+     ],
+     [
+      "NEXUS",
+      0.001
+     ]
+    ]
+   ],
+   "expected": [
+    16,
+    [
+     [
+      "AD_REPEAT",
+      0.0034
+     ],
+     [
+      "AD_SPOTLIGHT",
+      0.0018
+     ],
+     [
+      "NEXUS",
+      0.001
+     ]
+    ]
+   ],
+   "thesis_wording": "post-hoc Holm over 16 tests",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Median decision time per call (ms): D1-only, REM_ADV, Full REM",
+   "kind": "offline runtime measurement",
+   "source": "results/tables/runtime.md (P1 benchmark calls)",
+   "source_value": [
+    0.017,
+    0.129,
+    0.139
+   ],
+   "expected": [
+    0.017,
+    0.129,
+    0.139
+   ],
+   "thesis_wording": "| **REM_ADV** | **0.129 / 0.456** |",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "L1 ingestion per call (ms)",
+   "kind": "offline runtime measurement",
+   "source": "results/tables/runtime.md",
+   "source_value": [
+    1.04,
+    0.93,
+    0.99
+   ],
+   "expected": [
+    1.04,
+    0.93,
+    0.99
+   ],
+   "thesis_wording": "| 0.017 / 0.123 | 1.04 |",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Peak traced memory per episode (MiB, mean)",
+   "kind": "offline runtime measurement",
+   "source": "results/performance/perf.json (300 P1 episodes)",
+   "source_value": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "expected": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "thesis_wording": "**0.12 / 0.36**",
+   "found_in": {
+    "ch5.md": true
+   },
+   "passed": true
+  },
+  {
+   "claim": "Benchmark defect share",
+   "kind": "descriptive",
+   "source": "ch4 numbers: 93 / 672",
+   "source_value": 13.8,
+   "expected": 13.8,
+   "thesis_wording": "93 of the 672 M1 successes (13.8%)",
+   "found_in": {
+    "ch4.md": true
+   },
+   "passed": true
+  }
+ ]
+}

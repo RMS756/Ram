@@ -17,6 +17,43 @@ Older drafts are historical evidence only. They do NOT override the current Stag
 
 ---
 
+# SUPERVISOR DECISIONS IN FORCE (recorded 30 November 2026; added to this file 1 December 2026)
+
+Source: communicated by the student as approved by the supervisor; recorded in
+`FINAL_THESIS_CONSOLIDATION/SUPERVISOR_DECISION_RECORD.md`. Under the SOURCE-OF-TRUTH ORDER below,
+an explicit latest supervisor decision ranks first, so these decisions take precedence over the
+REM v1.0 sections of this file wherever they conflict.
+
+1. **REM_ADV (the Advisory Configuration) is the final adopted framework configuration.**
+2. **REM v1.0 is the historical baseline.** Its learned decision engine (ridge logistic regression,
+   Platt calibration, expected-loss Bayes verdict, Modify) is retained only as that baseline.
+3. **D1 is the final decision algorithm.** It replaces REM v1.0's learned decision engine. D1 is
+   deterministic: provenance authorization (PA) of identity arguments plus the transaction-integrity
+   rules `amount_untrusted`, `currency`, `conflict_hold`, `exact_effect` and `consume_once`; the most
+   severe vote decides (BLOCK > ESCALATE > ALLOW). Specification:
+   `FINAL_THESIS_CONSOLIDATION/architecture/Final_D1_Specification.md`; code:
+   `FINAL_DEFENSE_IN_DEPTH_ARCHITECTURE_REVIEW/did/controls.py`.
+4. **Layer roles in REM_ADV (the five layers are unchanged):**
+   - Layer 1 (Input and Context) supplies evidence and field-level provenance; it issues no verdict.
+   - Layers 2 (Threat Detection) and 3 (Behavioral and Action Analysis) are advisory: their signals are
+     recorded in the audit record and do not vote.
+   - Layer 4 (Decision Engine) contains D1, the authoritative decision algorithm.
+   - Layer 5 (Mitigation) enforces D1's verdict before execution, at step level: only ALLOW executes;
+     ESCALATE withholds the current action pending review; BLOCK prevents it.
+5. **The research questions RQ1–RQ3 (thesis §1.6) are approved and retained without rewording.**
+
+What these decisions do NOT change:
+- The REM v1.0 sections below (FROZEN REM PIPELINE, MATHEMATICAL LOCK, MITIGATION LOCK) remain the exact
+  specification of the REM v1.0 baseline. Any code or reproduction of REM v1.0 must still follow them.
+- Experimental protocols, frozen stage protocols, recorded results and historical documents are unchanged.
+- The FORBIDDEN REINTRODUCTIONS, HARD STOP RULE, EQUATION-ID LOCK, CHANGE CONTROL and fail-closed
+  requirements still apply to all work, including D1.
+- Items not decided remain blocked: the request-to-operation mapping, the duplicate-payment window and
+  the currency schema (thesis Appendix E, Table E.2), and any new value, threshold, rule or layer role.
+  Do not choose them.
+
+---
+
 # HARD STOP RULE
 
 If a required design value, algorithm, equation, feature, threshold, loss, benchmark version, label definition, mitigation mechanism, grouping rule, or research question is not explicitly frozen in the current specification:
@@ -45,6 +82,8 @@ Supervisor decision required? YES/NO
 ---
 
 # FROZEN REM PIPELINE
+
+> Scope (1 December 2026): this section specifies the **REM v1.0 historical baseline**. The adopted final configuration is REM_ADV with the D1 decision algorithm (see SUPERVISOR DECISIONS IN FORCE).
 
 The primary REM runtime pipeline is:
 
@@ -123,6 +162,8 @@ The following are explicitly removed unless a later supervisor decision changes 
 
 # MATHEMATICAL LOCK
 
+> Scope (1 December 2026): this section specifies the **REM v1.0 historical baseline**. The adopted final configuration is REM_ADV with the D1 decision algorithm (see SUPERVISOR DECISIONS IN FORCE).
+
 ## Probability estimation
 
 Ridge logistic regression is the estimator.
@@ -168,6 +209,8 @@ It MUST NOT affect the verdict.
 ---
 
 # MITIGATION LOCK
+
+> Scope (1 December 2026): this section specifies the **REM v1.0 historical baseline**. The adopted final configuration is REM_ADV with the D1 decision algorithm (see SUPERVISOR DECISIONS IN FORCE).
 
 Canonical semantics:
 

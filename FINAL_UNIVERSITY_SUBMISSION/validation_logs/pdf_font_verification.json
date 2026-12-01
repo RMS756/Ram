@@ -1,0 +1,31 @@
+{
+ "pdf": "/home/user/Ram/FINAL_UNIVERSITY_SUBMISSION/thesis/REM_Thesis_Submission_2026.pdf",
+ "fonts": [
+  {
+   "font": "DejaVuSans",
+   "allowed": false,
+   "note": "substitute for Simplified Arabic (not installed)"
+  },
+  {
+   "font": "DejaVuSans-Bold",
+   "allowed": false,
+   "note": "substitute for Simplified Arabic (not installed)"
+  },
+  {
+   "font": "LiberationSerif",
+   "allowed": false,
+   "note": "substitute for Times New Roman (metric-compatible; Times New Roman not installed)"
+  },
+  {
+   "font": "LiberationSerif-Bold",
+   "allowed": false,
+   "note": "substitute for Times New Roman (metric-compatible; Times New Roman not installed)"
+  },
+  {
+   "font": "LiberationSerif-Italic",
+   "allowed": false,
+   "note": "substitute for Times New Roman (metric-compatible; Times New Roman not installed)"
+  }
+ ],
+ "compliant": false
+}

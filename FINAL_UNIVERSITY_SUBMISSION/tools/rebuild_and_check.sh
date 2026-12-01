@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Rebuild the submission edition from FINAL_THESIS_CONSOLIDATION and run every check. Run from the repository root.
+set -u
+S=FINAL_UNIVERSITY_SUBMISSION; L=$S/validation_logs; T=$S/thesis/tools
+PY='import sys; sys.modules["cryptography"]=None; import runpy; sys.argv=[sys.argv[1]]; runpy.run_path(sys.argv[0], run_name="__main__")'
+python3 $S/tools/apply_submission_edits.py
+python3 $S/tools/make_submission_figures.py
+python3 $T/make_appendix_c.py && python3 $T/references.py && python3 $T/check_citations.py > $L/citation_check.txt
+python3 -c "import sys; sys.modules['cryptography']=None; import runpy; sys.argv=['build_thesis.py']; runpy.run_path('$T/build_thesis.py', run_name='__main__')" > $L/build_log.txt 2>&1
+cp $S/thesis/build/page_map.json $L/page_map.json
+pdffonts $S/thesis/REM_Thesis_Submission_2026.pdf > $L/pdffonts.txt
+for f in verify_pdf_fonts check_list_pages check_table_wrapping check_thesis_numbers_final final_numeric_trace consistency_scan term_inventory; do
+  (cd $S/tools && python3 -c "import sys; sys.modules['cryptography']=None; import runpy; sys.argv=['$f.py']; runpy.run_path('$f.py', run_name='__main__')" > ../validation_logs/$f.out.txt 2>&1; echo "$f exit=$?")
+done
+grep "pass 2" $L/build_log.txt

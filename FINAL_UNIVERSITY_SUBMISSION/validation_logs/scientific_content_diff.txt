@@ -1,0 +1,95 @@
+Scientific-content comparison: FINAL_UNIVERSITY_SUBMISSION/thesis vs FINAL_THESIS_CONSOLIDATION/thesis at commit c0a99d0 (generated 2026-12-01T07:21:00Z)
+
+src/ch1.md: 0 changed lines
+src/ch2.md: 2 changed lines
+src/ch3.md: 0 changed lines
+src/ch4.md: 0 changed lines
+src/ch5.md: 0 changed lines
+src/ch6.md: 0 changed lines
+src/appendices.md: 0 changed lines
+src/references.md: 32 changed lines
+
+== src/ch2.md diff
+25c25
+< | Full text read (author-supplied copies, November 2026) | Seven papers: Progent (Shi *et al.*, 2026), MELON (Zhu *et al.*, 2025), Task Shield (Jia *et al.*, 2025), PROVISO (Yan *et al.*, 2026), CASEL (Zhang *et al.*, 2026b; the preprint version was read, and the reference gives the published version), the analysis of calibration and control by Zhang *et al.* (2026a) and AgentBoundary (Yang *et al.*, 2026) |
+---
+> | Full text read (author-supplied copies, November 2026) | Seven papers: Progent (Shi *et al.*, 2026), MELON (Zhu *et al.*, 2025), Task Shield (Jia *et al.*, 2025), PROVISO (Yan *et al.*, 2026), CASEL (Zhang *et al.*, 2026b; preprint), the analysis of calibration and control by Zhang *et al.* (2026a) and AgentBoundary (Yang *et al.*, 2026) |
+
+== src/references.md diff
+6c6
+< Chen, S., Piet, J., Sitawarin, C., and Wagner, D. (2025). StruQ: Defending against prompt injection with structured queries, **Proceedings of the 34th USENIX Security Symposium**, 2383–2400, USENIX Association.
+---
+> Chen, S., Piet, J., Sitawarin, C., and Wagner, D. (2025). StruQ: Defending against prompt injection with structured queries, **Proceedings of the 34th USENIX Security Symposium**, Seattle, WA, USA, 2383–2400, USENIX Association.
+18c18
+< Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., and Tramèr, F. (2024). AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents, **Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track**. https://doi.org/10.48550/arXiv.2406.13352
+---
+> Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., and Tramèr, F. (2024). AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents, **Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track**, Vancouver, Canada. https://doi.org/10.48550/arXiv.2406.13352
+22c22
+< Debenedetti, E., Shumailov, I., Fan, T., Hayes, J., Carlini, N., Fabian, D., Kern, C., Shi, C., Terzis, A., and Tramèr, F. (2026). Defeating prompt injections by design, **2026 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)**, 587–618. https://doi.org/10.1109/satml68715.2026.00040
+---
+> Debenedetti, E., Shumailov, I., Fan, T., Hayes, J., Carlini, N., Fabian, D., Kern, C., Shi, C., Terzis, A., and Tramèr, F. (2026). Defeating prompt injections by design, **2026 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)**, Munich, Germany, 587–618. https://doi.org/10.1109/satml68715.2026.00040
+34c34
+< Elkan, C. (2001). The foundations of cost-sensitive learning, **Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence (IJCAI-01)**, 973–977.
+---
+> Elkan, C. (2001). The foundations of cost-sensitive learning, **Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence (IJCAI-01)**, Seattle, WA, USA, 973–977.
+58c58
+< Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., and Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection, **Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security**, 79–90. https://doi.org/10.1145/3605764.3623985
+---
+> Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., and Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection, **Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security**, Copenhagen, Denmark, 79–90. https://doi.org/10.1145/3605764.3623985
+62c62
+< Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. (2017). On calibration of modern neural networks, **Proceedings of the 34th International Conference on Machine Learning**, PMLR 70, 1321–1330.
+---
+> Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. (2017). On calibration of modern neural networks, **Proceedings of the 34th International Conference on Machine Learning**, Sydney, Australia, PMLR 70, 1321–1330.
+78c78
+< Hossain, E., Nipu, M. M. H., Ornee, T. N., Rana, R., and Yousefi, N. (2026). NEXUS: Structured runtime safety for tool-using LLM agent, **Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026**, 2203–2232. https://doi.org/10.18653/2026.findings-aacl.112
+---
+> Hossain, E., Nipu, M. M. H., Ornee, T. N., Rana, R., and Yousefi, N. (2026). NEXUS: Structured runtime safety for tool-using LLM agent, **Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026**, Hengqin, China, 2203–2232. https://doi.org/10.18653/2026.findings-aacl.112
+86c86
+< Jia, F., Wu, T., Qin, X., and Squicciarini, A. (2025). The Task Shield: Enforcing task alignment to defend against indirect prompt injection in LLM agents, **Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)**, 29680–29697. https://doi.org/10.18653/v1/2025.acl-long.1435
+---
+> Jia, F., Wu, T., Qin, X., and Squicciarini, A. (2025). The Task Shield: Enforcing task alignment to defend against indirect prompt injection in LLM agents, **Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)**, Vienna, Austria, 29680–29697. https://doi.org/10.18653/v1/2025.acl-long.1435
+110c110
+< Li, H., Liu, X., Chiu, H.-C., Li, D., Zhang, N., and Xiao, C. (2025). DRIFT: Dynamic rule-based defense with injection isolation for securing LLM agents, **Advances in Neural Information Processing Systems 38 (NeurIPS 2025)**, 92825–92853. https://doi.org/10.52202/085713-2791
+---
+> Li, H., Liu, X., Chiu, H.-C., Li, D., Zhang, N., and Xiao, C. (2025). DRIFT: Dynamic rule-based defense with injection isolation for securing LLM agents, **Advances in Neural Information Processing Systems 38 (NeurIPS 2025)**, San Diego, CA, USA, 92825–92853. https://doi.org/10.52202/085713-2791
+130c130
+< Naeini, M. P., Cooper, G., and Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning, **Proceedings of the AAAI Conference on Artificial Intelligence**, 29(1). https://doi.org/10.1609/aaai.v29i1.9602
+---
+> Naeini, M. P., Cooper, G., and Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning, **Proceedings of the AAAI Conference on Artificial Intelligence**, Austin, TX, USA, 29(1). https://doi.org/10.1609/aaai.v29i1.9602
+182c182
+< Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., and Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models, **The Eleventh International Conference on Learning Representations (ICLR 2023)**.
+---
+> Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., and Cao, Y. (2023). ReAct: Synergizing reasoning and acting in language models, **The Eleventh International Conference on Learning Representations (ICLR 2023)**, Kigali, Rwanda.
+186c186
+< Zhan, Q., Liang, Z., Ying, Z., and Kang, D. (2024). InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents, **Findings of the Association for Computational Linguistics: ACL 2024**, 10471–10506. https://doi.org/10.18653/v1/2024.findings-acl.624
+---
+> Zhan, Q., Liang, Z., Ying, Z., and Kang, D. (2024). InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents, **Findings of the Association for Computational Linguistics: ACL 2024**, Bangkok, Thailand, 10471–10506. https://doi.org/10.18653/v1/2024.findings-acl.624
+190c190
+< Zhan, Q., Fang, R., Panchal, H. S., and Kang, D. (2025). Adaptive attacks break defenses against indirect prompt injection attacks on LLM agents, **Findings of the Association for Computational Linguistics: NAACL 2025**, 7101–7117. https://doi.org/10.18653/v1/2025.findings-naacl.395
+---
+> Zhan, Q., Fang, R., Panchal, H. S., and Kang, D. (2025). Adaptive attacks break defenses against indirect prompt injection attacks on LLM agents, **Findings of the Association for Computational Linguistics: NAACL 2025**, Albuquerque, NM, USA, 7101–7117. https://doi.org/10.18653/v1/2025.findings-naacl.395
+198c198
+< Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., and Zhang, Y. (2025). Agent Security Bench (ASB): Formalizing and benchmarking attacks and defenses in LLM-based agents, **The Thirteenth International Conference on Learning Representations (ICLR 2025)**. https://doi.org/10.48550/arXiv.2410.02644
+---
+> Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., and Zhang, Y. (2025). Agent Security Bench (ASB): Formalizing and benchmarking attacks and defenses in LLM-based agents, **The Thirteenth International Conference on Learning Representations (ICLR 2025)**, Singapore. https://doi.org/10.48550/arXiv.2410.02644
+202c202
+< Zhang, Y., Shen, F., Yan, T., and Zhang, H. (2026b). CASEL: Consequence-aware selective execution for reliable long-horizon tool-using agents, **2026 5th International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)**, 1076–1082. https://doi.org/10.1109/cbase71970.2026.11797251
+---
+> Zhang, Y., Shen, F., Yan, T., and Zhang, H. (2026b). CASEL: Consequence-aware selective execution for reliable long-horizon tool-using agents, **arXiv preprint arXiv:2610.36570**. https://doi.org/10.48550/arXiv.2610.36570
+206c206
+< Zhu, K., Yang, X., Wang, J., Guo, W., and Wang, W. Y. (2025). MELON: Provable defense against indirect prompt injection attacks in AI agents, **Proceedings of the 42nd International Conference on Machine Learning**, PMLR 267, 80310–80329. https://proceedings.mlr.press/v267/zhu25z.html
+---
+> Zhu, K., Yang, X., Wang, J., Guo, W., and Wang, W. Y. (2025). MELON: Provable defense against indirect prompt injection attacks in AI agents, **Proceedings of the 42nd International Conference on Machine Learning**, Vancouver, Canada, PMLR 267, 80310–80329. https://proceedings.mlr.press/v267/zhu25z.html
+
+== numbers in abstracts (new-not-in-old / old-not-in-new)
+abstract_en.md [] []
+abstract_ar.md [] []
+
+== figures
+fig_ablation_p1.png regenerated (labels only; tools/make_submission_figures.py --original reproduces the old image pixel for pixel)
+fig_security_utility_trackB.png regenerated (labels only; tools/make_submission_figures.py --original reproduces the old image pixel for pixel)
+fig_rem_adv_architecture.png identical
+fig_rem_v1_baseline.png identical
+
+== consolidation directory untouched since c0a99d0:
+0

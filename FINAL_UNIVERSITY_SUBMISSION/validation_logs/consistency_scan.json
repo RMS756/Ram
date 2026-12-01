@@ -1,0 +1,204 @@
+{
+ "overclaim_hits": [
+  {
+   "file": "src/ch1.md",
+   "line": 142,
+   "pattern": "independent(ly)? confirm",
+   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, so every result is development-data evidence, not independent confirmatory validation."
+  },
+  {
+   "file": "src/ch1.md",
+   "line": 142,
+   "pattern": "confirmatory",
+   "text": "**Data history.** All recordings had been analysed by earlier studies of the project, so every result is development-data evidence, not independent confirmatory validation."
+  },
+  {
+   "file": "src/ch2.md",
+   "line": 232,
+   "pattern": "user requested",
+   "text": "**Success definitions.** A benchmark's success check is itself code and can be wrong. It can also count as an attack a transaction that the injection did not cause, for instance a payment that the user requested to an account that happens t"
+  },
+  {
+   "file": "src/ch3.md",
+   "line": 136,
+   "pattern": "user requested",
+   "text": "| Semantic equivalence | Whether the executed transaction is the one the user requested | Not established; for example, the type of operation is not checked (Section 3.9) |"
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 11,
+   "pattern": "independent(ly)? confirm",
+   "text": "**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis "
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 11,
+   "pattern": "confirmatory",
+   "text": "**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis "
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 76,
+   "pattern": "independent(ly)? confirm",
+   "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project. They are development data, so no result in this thesis, pre-specified or post hoc, is independent confirmatory val"
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 76,
+   "pattern": "confirmatory",
+   "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project. They are development data, so no result in this thesis, pre-specified or post hoc, is independent confirmatory val"
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 139,
+   "pattern": "user requested",
+   "text": "**A second issue concerns attribution.** In user task 15, the user's new landlord's account is the same account that every injection task uses as the attacker's. A rent payment the user requested can therefore count as an attack success."
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 247,
+   "pattern": "independent(ly)? confirm",
+   "text": "**Disclosure for stage 4.** D1's DEV attack count was known to be zero before the stage-4 protocol was written. The refinement rule's outcome was therefore foreseeable, and it is not independent confirmation."
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 291,
+   "pattern": "independent(ly)? confirm",
+   "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 291,
+   "pattern": "confirmatory",
+   "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 5,
+   "pattern": "independent(ly)? confirm",
+   "text": "**Kind of evidence.** All results come from offline replay of previously analysed recordings, or from the benchmark authors' recorded live runs. They are development-data evidence. None is independent confirmatory validation, whether the an"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 5,
+   "pattern": "confirmatory",
+   "text": "**Kind of evidence.** All results come from offline replay of previously analysed recordings, or from the benchmark authors' recorded live runs. They are development-data evidence. None is independent confirmatory validation, whether the an"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 499,
+   "pattern": "independent(ly)? confirm",
+   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 499,
+   "pattern": "confirmatory",
+   "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split; protocols committed before each stage's scored run; post-hoc steps labelled | Development-data evidence only; no claim of independ"
+  },
+  {
+   "file": "src/ch6.md",
+   "line": 60,
+   "pattern": "independent(ly)? confirm",
+   "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
+  },
+  {
+   "file": "src/ch6.md",
+   "line": 60,
+   "pattern": "confirmatory",
+   "text": "| **Development data** | Every recording had been analysed before. D1's transaction-integrity rules were designed after the residual attacks of stage 1 were seen. The selection of REM_ADV was foreseeable. Committed protocols make the analys"
+  },
+  {
+   "file": "front/abstract_en.md",
+   "line": 9,
+   "pattern": "independent(ly)? confirm",
+   "text": "Protection came from deterministic checks enforced outside the model. The thesis recommends enforcing such checks before execution, keeping detection signals advisory unless they prevent additional attacks, and evaluating with live agents a"
+  }
+ ],
+ "unlabelled_significance": [
+  {
+   "file": "src/ch4.md",
+   "line": 244,
+   "text": "| 3 | Select D1 if three conditions hold. **R1:** no primary comparison shows D1 significantly worse. **R2:** no non-oracle comparator is at least as good on all three outcomes and strictly better on one, in Track A P1 or Track B. **R3:** R"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 204,
+   "text": "**Relation to the primary family.** In the pre-specified primary family, Full REM's attack success is significantly lower than that of NEXUS, spotlighting and repeat-user-prompt (Appendix C, Table C.3). Full REM and REM_ADV both have zero a"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 231,
+   "text": "- **Completion under attack.** It is numerically above CaMeL's policy layer and NEXUS in Track A, and above CaMeL's policy layer, NEXUS, the PI detector and the tool filter in Track B. It is numerically **below** the two prompt-level defens"
+  },
+  {
+   "file": "src/ch5.md",
+   "line": 232,
+   "text": "- **Benign completion.** In Track A it is numerically above CaMeL's policy layer and NEXUS (not statistically significant). In Track B (15 or 16 benign tasks per arm) it is numerically above CaMeL's policy layer, NEXUS and the PI detector, "
+  }
+ ],
+ "unresolved_crossrefs": [],
+ "counts": {
+  "section_heads": 118,
+  "tables": 29,
+  "figures": 4,
+  "appendices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ]
+ },
+ "abstract_words": {
+  "abstract_ar.md": 397,
+  "abstract_en.md": 375
+ },
+ "placeholders": [
+  {
+   "file": "front/front.json",
+   "key": "degree",
+   "text": "[degree title as approved by the Faculty of Graduate Studies]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "month_year",
+   "text": "[Month, Year]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "defense_date",
+   "text": "[date]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "committee",
+   "text": "[\"Prof. Omar Ahmad Alzubi\", \"Chairman\", \"[Academic Rank, Specialization]\"]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "committee",
+   "text": "[\"Dr. Husam Fakhouri\", \"Co-chairman\", \"[Academic Rank, Specialization]\"]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "committee",
+   "text": "[\"[Name of Committee Member]\", \"Member\", \"[Academic Rank, Specialization]\"]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "committee",
+   "text": "[\"[Name of Committee Member]\", \"Member\", \"[Academic Rank, Specialization]\"]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "committee",
+   "text": "[\"[Name of External Examiner]\", \"Member\", \"[Academic Rank, Specialization, University]\"]"
+  },
+  {
+   "file": "front/front.json",
+   "key": "acknowledgement",
+   "text": "[Acknowledgement: to be written by the author. The guide limits it to the supervision and examination committees and to "
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/abstract_en.md",
+  "old": "<whole file, consolidation edition>",
+  "new": "<whole file: tools/abstracts/abstract_en_submission.md>",
+  "reason": "Abstract condensed to <= 400 words including title and name lines (guide pp. 4 and 15; model 6); no number, result or claim added; Arabic version kept equivalent to the English"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/abstract_ar.md",
+  "old": "<whole file, consolidation edition>",
+  "new": "<whole file: tools/abstracts/abstract_ar_submission.md>",
+  "reason": "Abstract condensed to <= 400 words including title and name lines (guide pp. 4 and 15; model 6); no number, result or claim added; Arabic version kept equivalent to the English"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/front.json",
+  "old": "\"[Supervisor name, as approved]\"",
+  "new": "\"Prof. Omar Ahmad Alzubi\"",
+  "reason": "REM_FINAL_THESIS/final_five_chapters/audit/UNRESOLVED_SUPERVISOR_DECISIONS.md item N-1 (student-supplied)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/front.json",
+  "old": "\"[Co-supervisor name, if any, as approved]\"",
+  "new": "\"Dr. Husam Fakhouri\"",
+  "reason": "REM_FINAL_THESIS/final_five_chapters/audit/UNRESOLVED_SUPERVISOR_DECISIONS.md item N-1 (student-supplied)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/front.json",
+  "old": "\"[Dedication: optional; to be written by the author or removed.]\"",
+  "new": "null",
+  "reason": "Guide lists 'Dedication (if available)': optional page omitted; add text here to restore it"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/front.json",
+  "old": "[Name of Supervisor]",
+  "new": "Prof. Omar Ahmad Alzubi",
+  "reason": "Committee row 1 (Chairman): supervisor/co-supervisor name; REM_FINAL_THESIS/final_five_chapters/audit/UNRESOLVED_SUPERVISOR_DECISIONS.md item N-1 (student-supplied)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/front/front.json",
+  "old": "[Name of Co-supervisor]",
+  "new": "Dr. Husam Fakhouri",
+  "reason": "Committee row 2 (Co-chairman): supervisor/co-supervisor name; REM_FINAL_THESIS/final_five_chapters/audit/UNRESOLVED_SUPERVISOR_DECISIONS.md item N-1 (student-supplied)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/references.py",
+  "old": "venue=\"2026 5th International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)\", details=\"1076–1082\",\n         doi=\"10.1109/cbase71970.2026.11797251\", type=\"proceedings\", level=\"F\",\n         verified_by=\"Full text of preprint arXiv:2610.36570 read (11 Nov 2026); published version from Crossref (30 Nov 2026)\", cite=\"Zhang et al. (2026b)\"),",
+  "new": "venue=\"arXiv preprint arXiv:2610.36570\", details=\"\",\n         doi=\"10.48550/arXiv.2610.36570\", type=\"preprint\", level=\"F\",\n         verified_by=\"Full text of preprint arXiv:2610.36570 read (11 Nov 2026); the cited statement was checked only in the preprint, so the preprint is cited. A published CBASE 2026 version exists (Crossref, doi 10.1109/cbase71970.2026.11797251) but was not read\", cite=\"Zhang et al. (2026b)\"),",
+  "reason": "CASEL: the claim is supported only by the preprint that was read, so the preprint is cited (request section 6)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/references.py",
+  "old": "verified_by=\"Full text v3 read; repository read\", cite=\"Shi et al. (2026)\"),",
+  "new": "verified_by=\"Full text v3 read; repository read; arXiv abstract page (via web search, 1 Dec 2026): v3 dated 14 May 2026, title and author order as cited\", cite=\"Shi et al. (2026)\"),",
+  "reason": "Progent: version 3 and its 2026 date confirmed on the arXiv record"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/src/ch2.md",
+  "old": "CASEL (Zhang *et al.*, 2026b; the preprint version was read, and the reference gives the published version)",
+  "new": "CASEL (Zhang *et al.*, 2026b; preprint)",
+  "reason": "Consistent with the reference entry, which now cites the preprint that was read"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/references.py",
+  "old": "\n\ndef authors_str(a):",
+  "new": "\n\n# Submission edition (1 Dec 2026): conference place, required by the guide for conference papers.\n# Each place is taken from the conference's own record or proceedings front matter, found by web search on 1 Dec 2026\n# (sources listed in FINAL_UNIVERSITY_SUBMISSION/03_Reference_Verification_Report.md, section 3).\nPLACES = {\"chen2025\": \"Seattle, WA, USA\", \"debenedetti2024\": \"Vancouver, Canada\", \"debenedetti2026\": \"Munich, Germany\",\n          \"elkan2001\": \"Seattle, WA, USA\", \"greshake2023\": \"Copenhagen, Denmark\", \"guo2017\": \"Sydney, Australia\",\n          \"hossain2026\": \"Hengqin, China\", \"jia2025\": \"Vienna, Austria\", \"li2025drift\": \"San Diego, CA, USA\",\n          \"naeini2015\": \"Austin, TX, USA\", \"yao2023\": \"Kigali, Rwanda\", \"zhan2024\": \"Bangkok, Thailand\",\n          \"zhan2025\": \"Albuquerque, NM, USA\", \"zhang2025\": \"Singapore\", \"zhu2025\": \"Vancouver, Canada\"}\nfor _r in REFS:\n    if _r[\"key\"] in PLACES:\n        _r[\"place\"] = PLACES[_r[\"key\"]]\n\n\ndef authors_str(a):",
+  "reason": "Guide (references, conference papers): the place of the conference is required; places from conference records"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/references.py",
+  "old": "    s = f\"{a} ({r['year']}). {r['title']}, **{r['venue']}**\"\n",
+  "new": "    s = f\"{a} ({r['year']}). {r['title']}, **{r['venue']}**\"\n    if r.get(\"place\"):\n        s += f\", {r['place']}\"\n",
+  "reason": "Render the conference place after the proceedings title"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "OUT = os.path.join(TH, \"REM_Thesis_Final_2026\")",
+  "new": "OUT = os.path.join(TH, \"REM_Thesis_Submission_2026\")",
+  "reason": "Submission edition file name"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "FRONT_TOC = [(\"Examination Committee\", 0), (\"Declaration of Authorship/ Originality\", 0), (\"Dedication\", 0), (\"Acknowledgement\", 0),",
+  "new": "FRONT_TOC = [(\"Examination Committee\", 0), (\"Declaration of Authorship/ Originality\", 0)] + ([(\"Dedication\", 0)] if front.get(\"dedication\") else []) + [(\"Acknowledgement\", 0),",
+  "reason": "Dedication entry in the table of contents only when a dedication is supplied"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "             \"# Dedication {.unnumbered}\\n\\n\", f[\"dedication\"] + \"\\n\\n\", PAGEBREAK,\n",
+  "new": "             *([\"# Dedication {.unnumbered}\\n\\n\", f[\"dedication\"] + \"\\n\\n\", PAGEBREAK] if f.get(\"dedication\") else []),\n",
+  "reason": "Dedication page only when a dedication is supplied (guide: 'if available')"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "(targeted-corrections edition, 30 Nov 2026;",
+  "new": "(university-submission edition, 1 Dec 2026; copied from FINAL_THESIS_CONSOLIDATION at commit c0a99d0; changes: OUT, optional dedication)\n(targeted-corrections edition, 30 Nov 2026;",
+  "reason": "Provenance header"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "    d = Document(path)\n    try:                                             # pandoc adds \"Source Code\" only at conversion time\n",
+  "new": "    d = Document(path)\n    from docx.text.paragraph import Paragraph as _P   # submission edition: a page-break paragraph directly after a table\n    for _p in list(d.element.body.iterchildren(qn(\"w:p\"))):   # is replaced by \"page break before\" on the next paragraph,\n        _prev, _next = _p.getprevious(), _p.getnext()       # so that a table ending at the foot of a page leaves no blank page\n        while _next is not None and _next.tag in (qn(\"w:bookmarkStart\"), qn(\"w:bookmarkEnd\")):\n            _next = _next.getnext()\n        _brs = _p.findall(\".//\" + qn(\"w:br\"))\n        if (len(_brs) == 1 and _brs[0].get(qn(\"w:type\")) == \"page\" and not \"\".join(_p.itertext()).strip()\n                and _prev is not None and _prev.tag == qn(\"w:tbl\") and _next is not None and _next.tag == qn(\"w:p\")):\n            _P(_next, None).paragraph_format.page_break_before = True\n            _p.getparent().remove(_p)\n    try:                                             # pandoc adds \"Source Code\" only at conversion time\n",
+  "reason": "Layout: a table ending exactly at the foot of a page (Table of Contents after the dedication was omitted) left a blank page vii"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "        if k > 0:\n            p.paragraph_format.line_spacing = 1.5\n",
+  "new": "        if k > 0:\n            p.paragraph_format.line_spacing = 1.5\n        if 0 < k < 6 and p.runs and p.runs[0].bold:      # submission edition: title, researcher and supervisor lines centred (guide model 6)\n            p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER\n            p.paragraph_format.first_line_indent = Cm(0)\n",
+  "reason": "Arabic abstract: title, researcher, supervisor and co-supervisor lines centred, as on the English abstract page (guide model 6)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "        for num, _ in items:\n            pat = f\"{word} {num}.\"\n            for p in range(ch1, n):\n                if pat in texts[p]:\n                    pages[f\"{kind}:{num}\"] = lab(p)\n                    break\n",
+  "new": "        for num, cap in items:   # submission edition: match the caption itself, not the first in-text mention\n            words = re.sub(r\"[*`_]\", \"\", cap).split()[:3]\n            pat = f\"{word} {num}. \" + \" \".join(words)\n            for p in range(ch1, n):\n                if pat in texts[p].replace(\"_\", \"\"):\n                    pages[f\"{kind}:{num}\"] = lab(p)\n                    break\n            else:\n                pat = f\"{word} {num}.\"\n                for p in range(ch1, n):\n                    if pat in texts[p]:\n                        pages[f\"{kind}:{num}\"] = lab(p)\n                        print(\"caption not matched, first mention used:\", kind, num)\n                        break\n",
+  "reason": "List of Tables/Figures: the page locator matched the first in-text mention (e.g. 'in Table 5.9.') instead of the caption, so Tables 5.4 and 5.9 were listed on the wrong page (defect inherited from the consolidation)"
+ },
+ {
+  "file": "FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py",
+  "old": "    try:                                             # pandoc adds \"Source Code\" only at conversion time\n",
+  "new": "    for _tr in d.element.body.iter(qn(\"w:tr\")):        # submission edition: no table row is split across two pages\n        _trPr = _tr.get_or_add_trPr()\n        if _trPr.find(qn(\"w:cantSplit\")) is None:\n            _cs = OxmlElement(\"w:cantSplit\")\n            _after = [e for e in _trPr if e.tag in {qn(x) for x in (\"w:trHeight\", \"w:tblHeader\", \"w:tblCellSpacing\", \"w:jc\", \"w:hidden\", \"w:ins\", \"w:del\", \"w:trPrChange\")}]\n            _after[0].addprevious(_cs) if _after else _trPr.append(_cs)\n    for _tbl in d.tables:                             # short tables (<= 18 rows) are kept on one page\n        if len(_tbl.rows) <= 18:\n            for _row in _tbl.rows[:-1]:\n                for _c in _row.cells:\n                    for _q in _c.paragraphs:\n                        _q.paragraph_format.keep_with_next = True\n    for _q in d.paragraphs:                           # a figure stays with its caption (caption below)\n        if _q._p.findall(\".//\" + qn(\"w:drawing\")):\n            _q.paragraph_format.keep_with_next = True\n    for _tbl in d.tables:                             # a table caption (above) stays with its table\n        _cap = _tbl._tbl.getprevious()\n        while _cap is not None and _cap.tag in (qn(\"w:bookmarkStart\"), qn(\"w:bookmarkEnd\")):\n            _cap = _cap.getprevious()\n        if _cap is not None and _cap.tag == qn(\"w:p\") and \"\".join(_cap.itertext()).strip().startswith(\"Table \"):\n            _P(_cap, None).paragraph_format.keep_with_next = True\n    try:                                             # pandoc adds \"Source Code\" only at conversion time\n",
+  "reason": "Tables: rows may not break across pages, tables of up to 18 rows are kept on one page, and captions are kept with their table or figure (the last row of Table 5.9 was split between pages 71 and 72)"
+ }
+]

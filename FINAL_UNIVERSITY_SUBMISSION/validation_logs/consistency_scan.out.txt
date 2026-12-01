@@ -1,0 +1,22 @@
+{
+ "overclaim_hits": 19,
+ "unlabelled_significance": 4,
+ "unresolved_crossrefs": 0,
+ "counts": {
+  "section_heads": 118,
+  "tables": 29,
+  "figures": 4,
+  "appendices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ]
+ },
+ "abstract_words": {
+  "abstract_ar.md": 397,
+  "abstract_en.md": 375
+ },
+ "placeholders": 9
+}

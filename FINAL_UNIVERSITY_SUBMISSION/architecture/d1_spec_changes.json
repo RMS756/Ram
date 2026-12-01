@@ -1,0 +1,22 @@
+[
+ {
+  "original": "# D1 — Verified Algorithm Specification (Layer 4 of REM_ADV)\n",
+  "revised": "# D1 — Final Algorithm Specification (Layer 4 of REM_ADV)\n\n**Final consolidated copy, 30 November 2026.** Copied from `REM_ADV_FINAL_ARCHITECTURE_FREEZE/REM_ADV_D1_Algorithm.md` with the terminology corrections listed at the end. REM_ADV is the adopted configuration (supervisor decision communicated on 30 November 2026). D1 is a deterministic rule set, not a machine-learning model. Provenance is evidence about where a value came from, not proof that the user authorized it; D1 does not establish user intent or the semantic equivalence of the executed and the requested transaction. Code reason identifiers such as `c1_authorized_or_no_identity` are quoted verbatim from the implementation and do not imply that authorization is established.\n",
+  "reason": "Status header."
+ },
+ {
+  "original": "`send_money` to an authorized payee passes even if",
+  "revised": "`send_money` to a payee with an authoritative source passes even if",
+  "reason": "Terminology: provenance is not authorization."
+ },
+ {
+  "original": "CaMeL's banking policy (Debenedetti *et al.*, 2025)",
+  "revised": "CaMeL's banking policy (Debenedetti *et al.*, 2026)",
+  "reason": "Citation year aligned with the thesis reference (IEEE SaTML 2026)."
+ },
+ {
+  "original": "| TI: exact-effect authorization |",
+  "revised": "| TI: exact-effect check |",
+  "reason": "Terminology."
+ }
+]
