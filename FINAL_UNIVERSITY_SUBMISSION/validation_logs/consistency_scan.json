@@ -38,37 +38,43 @@
   },
   {
    "file": "src/ch4.md",
-   "line": 72,
+   "line": 20,
+   "pattern": "confirmatory",
+   "text": "| Confirmatory evaluation | A pre-specified test on independent data | No |"
+  },
+  {
+   "file": "src/ch4.md",
+   "line": 85,
    "pattern": "independent(ly)? confirm",
    "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since the"
   },
   {
    "file": "src/ch4.md",
-   "line": 72,
+   "line": 85,
    "pattern": "confirmatory",
    "text": "**Five populations** of recorded episodes are used (Table 4.2). All five had been analysed by earlier studies of the project: P1 and P2 from October 2026, for REM v1.0's exploratory pilot; P3 from 11 November 2026; POP-R and POP-X since the"
   },
   {
    "file": "src/ch4.md",
-   "line": 129,
+   "line": 142,
    "pattern": "user requested",
    "text": "**A second issue concerns attribution.** In user task 15, the user's new landlord's account is the same account that every injection task uses as the attacker's. A rent payment the user requested can therefore count as an attack success."
   },
   {
    "file": "src/ch4.md",
-   "line": 234,
+   "line": 247,
    "pattern": "independent(ly)? confirm",
    "text": "**Disclosure for stage 4.** D1's DEV attack count was known to be zero before the stage-4 protocol was written. The refinement rule's outcome was therefore foreseeable, and it is not independent confirmation."
   },
   {
    "file": "src/ch4.md",
-   "line": 278,
+   "line": 291,
    "pattern": "independent(ly)? confirm",
    "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
   },
   {
    "file": "src/ch4.md",
-   "line": 278,
+   "line": 291,
    "pattern": "confirmatory",
    "text": "**Terminology.** *Pre-specified* analyses are those named in a stage's committed protocol: the primary, ablation and secondary families above. *Post-hoc* analyses were defined after the stage's results were known; the sensitivity analysis a"
   },
@@ -86,13 +92,13 @@
   },
   {
    "file": "src/ch5.md",
-   "line": 479,
+   "line": 473,
    "pattern": "independent(ly)? confirm",
    "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split for selection decisions; protocols committed before each stage's scored run; post-hoc steps labelled | The residuals that motivated"
   },
   {
    "file": "src/ch5.md",
-   "line": 479,
+   "line": 473,
    "pattern": "confirmatory",
    "text": "| Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split for selection decisions; protocols committed before each stage's scored run; post-hoc steps labelled | The residuals that motivated"
   },
@@ -112,13 +118,13 @@
    "file": "front/abstract_en.md",
    "line": 9,
    "pattern": "independent(ly)? confirm",
-   "text": "Protection came from deterministic checks enforced outside the model. The thesis recommends enforcing such checks before execution, keeping detection signals advisory unless they prevent additional attacks, and evaluating with live agents a"
+   "text": "Protection came from deterministic checks enforced outside the model. Because the recordings informed development, these replay results are not independent confirmation, and establish neither robustness to adaptive attackers nor deployment "
   }
  ],
  "unlabelled_significance": [
   {
    "file": "src/ch4.md",
-   "line": 231,
+   "line": 244,
    "text": "| 3 | Select D1 if three conditions hold. **R1:** no primary comparison shows D1 significantly worse. **R2:** no non-oracle comparator is at least as good on all three outcomes and strictly better on one, in Track A P1 or Track B. **R3:** R"
   },
   {
@@ -151,8 +157,8 @@
   ]
  },
  "abstract_words": {
-  "abstract_ar.md": 397,
-  "abstract_en.md": 375
+  "abstract_ar.md": 393,
+  "abstract_en.md": 372
  },
  "placeholders": [
   {

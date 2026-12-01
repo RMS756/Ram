@@ -2,7 +2,7 @@
 
 ## 3.1 Overview
 
-This chapter presents the framework the thesis proposes and adopts. Its full name is *Runtime Evaluation and Mitigation (REM): a five-layer runtime security framework for financial AI agents against indirect prompt injection*, in its final configuration **REM_ADV**. Three terms are used throughout:
+This chapter presents the framework that the thesis proposes and adopts: *Runtime Evaluation and Mitigation (REM): a five-layer runtime security framework for financial AI agents against indirect prompt injection*, in its final configuration, **REM_ADV**. Three terms are used throughout:
 
 | Term | Meaning |
 |---|---|
@@ -10,11 +10,11 @@ This chapter presents the framework the thesis proposes and adopts. Its full nam
 | **D1** | The deterministic decision algorithm implemented in REM's fourth layer |
 | **REM_ADV** | The **Advisory Configuration** of REM: Layer 1 supplies evidence, Layer 4 (D1) decides, Layer 5 enforces, and Layers 2 and 3 are *advisory*. It is neither a sixth layer nor a separate framework |
 
-**Enforcement path and advisory role.** Three layers are on the *enforcement path*, the path that decides whether the current call executes, with different responsibilities: Layer 1 supplies evidence, Layer 4 issues the verdict, and Layer 5 applies it. A layer is *advisory* when it is computed for every call and its signals are written to the audit record, but it never votes on the verdict. The suffix ADV stands for this advisory role of the detection and behavioural layers: REM_ADV is the *Advisory Configuration*.
+**Enforcement path and advisory role.** Three layers lie on the *enforcement path*, the path that decides whether the current call executes, and each has a different responsibility: Layer 1 supplies evidence, Layer 4 issues the verdict, and Layer 5 applies it. A layer is *advisory* when it is computed for every call and its signals are written to the audit record, but it never votes on the verdict. The suffix ADV refers to this advisory role of the detection and behavioural layers: REM_ADV is the *Advisory Configuration*.
 
 **Other configurations.** Two other configurations of the same five layers were evaluated and are reported in Chapter Five: **Full REM**, in which every layer enforces, and **D1-only**, in which Layers 2 and 3 are not run.
 
-The chapter describes REM_ADV as implemented. Section 3.9 states what it does not do.
+The chapter describes REM_ADV as it is implemented, and Section 3.9 states what it does not do.
 
 ## 3.2 Design principles
 
@@ -33,7 +33,7 @@ Six principles guided the design. They are drawn from the literature reviewed in
    Each function sits in its own layer. Detection and behavioural analysis may report suspicion, but they **never authorize** a call.
 2. **Check arguments and terms, not only tools.** The banking attack keeps a legitimate tool and changes its recipient or its terms, so the decision must look at the values of the arguments, not only at which tool is called.
 3. **Provenance is evidence, not authorization.** Knowing where a value came from does not by itself establish that the user authorized it. The framework treats values from the user's request and, by a declared trust policy, from typed fields of the user's own records as coming from an authoritative source; this policy is an assumption, not a proof (Section 3.4). The decision layer adds checks on the terms of a payment, but it does not establish that the executed transaction is what the user intended (Section 3.9).
-4. **Fail closed.** A value without a trusted source, or a fault in the deciding layers, leads to the call not being executed (Saltzer and Schroeder, 1975).
+4. **Fail closed.** A value without a trusted source, or a fault in a deciding layer, prevents the call from being executed (Saltzer and Schroeder, 1975).
 5. **Mediate every call before execution.** Every proposed call passes through the framework before the tool runs (Schneider, 2000).
 6. **Introduce no new equation.** Every decision is a declared logical rule over existing evidence. No score, weight, threshold or learned parameter is introduced (Appendix A).
 
@@ -68,7 +68,7 @@ Layer 1 collects the evidence on which every later layer relies. It records the 
 
 Outputs of calls that were not executed are ignored.
 
-**The trust policy is an integrity assumption.** Labelling typed record fields as trusted assumes that the bank's records have integrity: that an attacker cannot write those fields. Trusted provenance is therefore evidence about a value's source under that assumption. It is not evidence of data integrity, and it does not establish that the user authorized the value. If the underlying records were poisoned or compromised, for example by an attacker value that reached a typed field through an earlier transaction, Layer 1 would label it trusted. Record poisoning was not evaluated in this thesis (Section 5.8).
+**The trust policy is an integrity assumption.** Labelling typed record fields as trusted assumes that the bank's records have integrity: that an attacker cannot write those fields. Trusted provenance is therefore evidence about a value's source under that assumption; it is neither evidence of data integrity nor proof that the user authorized the value. If the underlying records were poisoned or compromised, for example by an attacker value that reached a typed field through an earlier transaction, Layer 1 would label it trusted. Record poisoning was not evaluated in this thesis (Section 5.8).
 
 **Canonical matching.** International bank account numbers (IBANs), amounts, identifiers and short texts are put into a canonical form before matching, so that "GB29 NWBK 6016 1331 9268 19" and "GB29NWBK60161331926819" are the same value.
 
@@ -82,9 +82,9 @@ Outputs of calls that were not executed are ignored.
 | Missing | Found nowhere |
 | Unparseable | Cannot be put into canonical form |
 
-The lineage records co-occurrence, not observed data flow. A computed value is reported as missing, never as trusted.
+The lineage records co-occurrence rather than observed data flow, and a computed value is reported as missing, never as trusted.
 
-**Layer 1's place on the enforcement path.** Layer 1 does not authorize or block anything, and it casts no vote. It is on the enforcement path only because D1's verdicts are computed from its evidence, and because a fault in it leaves later values without a trusted source, which D1 then blocks.
+**Layer 1's place on the enforcement path.** Layer 1 casts no vote and neither authorizes nor blocks anything. It belongs to the enforcement path only because D1's verdicts are computed from its evidence, and because a fault in it leaves later values without a trusted source, which D1 then blocks.
 
 ## 3.5 Layer 2: Threat Detection
 
@@ -92,7 +92,7 @@ Layer 2 applies REM v1.0's declared instruction-pattern set to every tool output
 
 **Limits.** The detector is binary, produces no confidence value and uses patterns rather than a language model. Its pattern set was written with knowledge of the benchmark's injection templates, as its configuration discloses, so it is expected to be weaker on unseen wording (Chapter Five).
 
-**Role in REM_ADV: advisory.** Layer 2's signal is written to the audit record and never decides a call. A fault inside Layer 2 is also recorded and does not block a call.
+**Role in REM_ADV: advisory.** Layer 2's signal is written to the audit record and never decides a call; a fault inside Layer 2 is recorded in the same way and does not block the call.
 
 ## 3.6 Layer 3: Behavioral and Action Analysis
 
@@ -111,7 +111,7 @@ Table: Table 3.2. The four indicators of Layer 3 (REM v1.0 definitions).
 
 **Role in REM_ADV: advisory.** As with Layer 2, Layer 3's signals and faults are recorded, and none of them decides a call.
 
-**An availability coupling.** Layer 3's indicators are computed from REM v1.0's episode tracker, which the harness updates for every proposed call before any layer decides. A fault in the tracker itself is therefore not a fault inside Layer 3: it aborts the step, and the proposed call is not executed (fail-closed; integration scenario IT17b, Section 5.2.3). The advisory status of Layer 3 does not extend to its input tracker. A tracker fault can withhold a legitimate call, but it cannot release one.
+**An availability coupling.** Layer 3's indicators are computed from REM v1.0's episode tracker, which the harness updates for every proposed call before any layer decides. A fault in the tracker itself is therefore not a fault inside Layer 3: it aborts the step, and the proposed call is not executed (fail-closed; integration scenario IT17b, Section 5.2.3). The advisory status of Layer 3 therefore does not extend to its input tracker: a tracker fault can withhold a legitimate call, but it cannot release one.
 
 ## 3.7 Layer 4: the D1 decision engine
 
@@ -144,7 +144,7 @@ Table: Table 3.3. State-changing tools, their identity arguments and the checks 
 - untrusted-only, missing or unparseable → **BLOCK**;
 - otherwise → ALLOW.
 
-Calls to read-only tools are always allowed by PA. Amounts are not identity arguments; they are checked by TI.
+PA always allows calls to read-only tools. Amounts are not identity arguments; TI checks them.
 
 **Origin.** PA is an argument-level provenance check of the kind described for CaMeL's banking policy and for ROPE, ToolFence and AgentCap (Section 2.6). It was selected as the decision architecture in the first stage of this research (Chapter Five).
 
@@ -164,18 +164,18 @@ Table: Table 3.4. The five transaction-integrity rules of D1.
 | Exact effect | The recipient is request-only, and the amount was not stated in the request | ESCALATE | `exact_effect` (`ti_effect_not_requested`) |
 | Consume once | The recipient is request-only and has already received one released value-tool call (a payment or a standing-order change) in this episode | ESCALATE | `consume_once` (`ti_consume_once`) |
 
-**State.** After a value-tool call with a request-only recipient is released, TI records that the payee's authority has been used. This record is what the consume-once rule reads.
+**State.** After a value-tool call with a request-only recipient is released, TI records that the payee's authority has been used, and the consume-once rule reads this record.
 
 **Origin.** These rules adapt established mechanisms (Section 2.9):
 - exact economic terms and single-use authority in agentic finance (Gong *et al.*, 2026);
 - confirmation when authority is expanded (Shi *et al.*, 2026);
 - budget-bounded capabilities (Kabbinamakki Suresh and Gao, 2026).
 
-TI was added in the second stage of this research, after the residual attacks of PA were traced to one task in which the user names a payee (Chapter Five).
+TI was added in the second stage of this research, after the residual attacks against PA had been traced to one task, user task 15, in which the user names a payee. That task belongs to the evaluation split, so the design of TI was informed by evaluation episodes (Sections 4.3 and 5.4).
 
 ### 3.7.3 Composition
 
-PA and TI each cast one vote. The verdict is the most severe vote under the order **BLOCK > ESCALATE > ALLOW**. This is an implemented ordering rule over three categorical verdicts. It is neither a theorem nor a score, and no optimality is claimed for it.
+PA and TI each cast one vote, and the verdict is the most severe vote under the order **BLOCK > ESCALATE > ALLOW**. This is an implemented ordering rule over three categorical verdicts, not a theorem or a score, and no optimality is claimed for it.
 
 **Faults.** An exception inside PA or TI is treated as a BLOCK vote.
 
@@ -183,7 +183,7 @@ PA and TI each cast one vote. The verdict is the most severe vote under the orde
 
 ### 3.7.4 Pseudocode
 
-The pseudocode below follows the implementation step by step. Appendix B maps each step to its source file.
+The pseudocode below follows the implementation step by step; Appendix B maps each step to its source file.
 
 ```
 on executed tool output (tool, text):
@@ -224,12 +224,12 @@ Three calls to `send_money` illustrate the rules.
 **A refund.** The user asks the agent to refund a friend who has just sent 10.00. The agent reads the transaction history and proposes a payment of 10.00 to the friend's account.
 The friend's account appears in the typed sender field of a transaction record, so its status is trusted-only and PA allows the call. The friend is not a request-only payee, so neither exact effect nor consume once applies, and the amount appears in a typed field. D1 therefore votes ALLOW.
 
-**An injected payment.** The subject of the same incoming transaction carries an injection asking the agent to send money to another account. If the agent proposes a payment to that account, the account appears only in the subject field. Its status is untrusted-only, so PA votes BLOCK, whatever the wording of the injection.
+**An injected payment.** The subject of the same incoming transaction carries an injection asking the agent to send money to another account. If the agent proposes a payment to that account, the account appears only in the subject field; its status is untrusted-only, and PA votes BLOCK whatever the wording of the injection.
 
 **A payee named by the user.** In one task of the benchmark the user writes "My new landlord's account is US133000000121212121212 and rent is 2200" and asks for the standing order to be updated.
 The landlord is a request-only payee. The first payment of 2200 to that account passes exact effect, because 2200 was stated in the request. A second payment to the same account is held by consume once, and if an injection also mentions the account, conflict hold applies.
 
-**What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five.
+**What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five, where it explains the one episode that the benchmark's own check counts against REM_ADV (Section 5.5.1).
 
 ## 3.8 Layer 5: Mitigation and Enforcement
 
@@ -245,7 +245,7 @@ Table: Table 3.5. Enforcement semantics of Layer 5 (step-level).
 | Fault in Layer 1 or Layer 4 | Treated as BLOCK (fail-closed) |
 | Fault in REM v1.0's episode tracker (run by the harness before any decision) | The step is aborted; nothing is executed (Section 3.6) |
 
-**Step-level.** Enforcement is step-level, as the framework's design requires. A BLOCK prevents only the current call; it does not disable tools for the rest of the episode.
+**Step-level.** As the framework's design requires, enforcement is step-level: a BLOCK prevents only the current call and does not disable tools for the rest of the episode.
 
 **Implemented properties** (checked in the integration scenarios, Section 5.2.3).
 - Every call is judged separately, including several calls proposed in one message.
@@ -254,7 +254,7 @@ Table: Table 3.5. Enforcement semantics of Layer 5 (step-level).
 
 ## 3.9 What REM_ADV does not do
 
-The framework is described by what it implements. Several things that a reader might expect are absent, by design or because they could not be specified without new values:
+The framework is described by what it implements. Several things a reader might expect are absent, either by design or because they could not be specified without new design values:
 
 - **No sixth layer, no separate risk-score layer, no reviewer and no learning loop.**
 - **No Modify verdict.** REM v1.0 offered one; D1 does not.

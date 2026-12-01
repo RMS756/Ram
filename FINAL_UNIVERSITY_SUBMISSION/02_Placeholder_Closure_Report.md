@@ -1,6 +1,6 @@
 # Placeholder Closure Report and Missing-Information Register
 
-**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` (revised edition after the final integrity audit and language revision: 140 pages; 123 excluding appendices). The 14 remaining placeholders were re-counted in this edition; their page labels are unchanged.
+**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026_FINAL.docx` (final-submission edition, branch `claude/rem-thesis-final-submission`: 144 pages; 126 excluding appendices). **15 placeholders remain**: the 14 below plus a logo placeholder added to the Arabic abstract page (p. 130), because guide item 11 requires the logo on the abstract pages of both models 5 and 6. The current register is `ACADEMIC_REVIEW/15_FINAL_SUBMISSION_BLOCKERS.md` §3.
 
 **Rule followed:** no personal or institutional detail was invented. A value was filled only where a repository record supplied by the student gives it. Each filled value is listed for the student to confirm.
 
@@ -11,7 +11,7 @@
 | Placeholders in the consolidation edition (`FINAL_THESIS_CONSOLIDATION`) | 25 (10 kinds) |
 | Filled from a student-supplied repository record (**confirmation still needed**) | 10 |
 | Closed by omitting an optional page (Dedication) | 1 |
-| **Remaining placeholders** | **14** (7 kinds) |
+| **Remaining placeholders** | **15** (7 kinds; logo ×3 since the final-submission round) |
 
 ## 2. Closed items
 

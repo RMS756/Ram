@@ -1,7 +1,7 @@
 # Document Quality-Control Report
 
 **Date:** 1 December 2026.
-**Files:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` and `.pdf` (preview) (revised edition after the final integrity audit and language revision: 140 pages; 123 excluding appendices). Final checks: `ACADEMIC_REVIEW/16_FINAL_VALIDATION_REPORT.md`.
+**Files:** `thesis/REM_Thesis_Submission_2026_FINAL.docx` and `.pdf` (preview) (final-submission edition, branch `claude/rem-thesis-final-submission`: 144 pages; 126 excluding appendices). Final checks: `ACADEMIC_REVIEW/16_FINAL_VALIDATION_REPORT.md`.
 **Rebuild and check:** `tools/rebuild_and_check.sh`, run from the repository root.
 
 ## 1. Defects found and fixed in this round
@@ -21,7 +21,7 @@
 
 | Check | Result |
 |---|---|
-| Page count | 140 in total; 123 excluding appendices (limit 250) |
+| Page count | 144 in total; 126 excluding appendices (limit 250) |
 | Blank pages | 0 |
 | Pages with little text | iv (acknowledgement placeholder), xi (5-row list), 36 (full-page figure), 75 (end of §5.5 before a table kept whole) |
 | TOC, List of Tables, List of Figures, List of Appendices | 131 entries, 0 wrong pages; every list row prints the page in the page map |
@@ -33,7 +33,7 @@
 | Right-to-left | Arabic abstract: `bidi`/`rtl` set; correct order in the rendering |
 | Fonts declared in the DOCX | Times New Roman; Simplified Arabic for the Arabic abstract |
 | Fonts embedded in the PDF | **Liberation Serif and DejaVu Sans: non-compliant** (`05_PDF_Font_Verification.md`) |
-| Visual inspection | All 135 pages of the submission build (changed pages of the later 136-, 139- and 140-page builds re-inspected), as contact sheets, plus close-ups of the cover, both abstracts, Tables 5.8–5.9 and Figures 3.1, 5.1 and 5.2 |
+| Visual inspection | All 135 pages of the submission build (changed pages of the later 136-, 139-, 140- and 144-page builds re-inspected), as contact sheets, plus close-ups of the cover, both abstracts, Tables 5.8–5.9 and Figures 3.1, 5.1 and 5.2 |
 
 ## 3. Integrity lock
 

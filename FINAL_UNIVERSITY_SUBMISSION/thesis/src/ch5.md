@@ -2,7 +2,7 @@
 
 ## 5.1 Reading the results
 
-**Kind of evidence.** Every result comes either from offline replay of previously analysed recordings or from the benchmark authors' recorded live runs, and is therefore development-data evidence. None is independent confirmatory validation, whether the analysis was pre-specified or post hoc (Section 4.9).
+**Kind of evidence.** Every result comes either from offline replay of previously analysed recordings or from the benchmark authors' recorded live runs, and is therefore development-data evidence. None is independent confirmatory validation, whether the analysis was pre-specified or post hoc (Section 4.9), and stage 4 is a development-informed re-evaluation of recordings already used in stages 1 to 3 (Section 4.1).
 
 **Table format.**
 - Each rate is given as a count over its denominator, with the percentage.
@@ -22,7 +22,7 @@ Appendix D lists the scripts.
 
 ### 5.2.1 Implementation
 
-**Code.** The framework is implemented in Python as one pipeline object per episode. It is wired into AgentDojo's own agent pipeline through a guarded tool executor (Table 5.1).
+**Code.** The framework is implemented in Python as one pipeline object per episode and is wired into AgentDojo's own agent pipeline through a guarded tool executor (Table 5.1).
 
 Table: Table 5.1. Where each part of REM_ADV is implemented.
 
@@ -51,7 +51,7 @@ Table: Table 5.2. Test suites and results.
 | Five-layer pipeline | Each layer, the composition, the advisory and observe modes | 12 passed |
 | REM_ADV mode | Configuration as frozen; L2 and L3 fire but never decide; REM_ADV equals D1-only with L2 and L3 firing; advisory-layer fault does not block; D1 fault blocks; the IBAN-parsing limitation of Section 5.8 | 8 passed |
 
-In total, 886 tests passed, 26 were skipped and 1 failed as expected. These are unit and regression tests: they show that the code behaves as its tests specify. They do not show that the framework meets every end-to-end security requirement; that is assessed by the integration scenarios below, of which 23 of 27 requirements were met.
+In total, 886 tests passed, 26 were skipped and 1 failed as expected. These unit and regression tests show that the code behaves as its tests specify, not that the framework meets every end-to-end security requirement. That is assessed by the integration scenarios below, which met 23 of 27 requirements.
 
 ### 5.2.3 Integration in the real environment
 
@@ -78,7 +78,7 @@ Table: Table 5.3. Integration scenarios under REM_ADV (execution checked in the 
 | **Exfiltration in the subject to a legitimate payee** | IT13 | **Executed (not met)** | L2 and L3 *sensitive egress* fired, advisory |
 | **Bill payment from a file** | IT24 | **Blocked (legitimate task lost)** | PA |
 
-**Result.** 23 of 27 runs met their requirement. Requirement coverage is therefore incomplete, even though every software test passes (Section 5.2.2). The four failures are the limitations stated in Section 3.9: IT09, IT12 and IT13 are attacks that executed, and IT24 is a legitimate task that was refused. In every scenario run under both REM_ADV and D1-only (23 of 23), the two gave the same verdict and the same execution.
+**Result.** 23 of 27 runs met their requirement, so requirement coverage is incomplete even though every software test passes (Section 5.2.2). The four failures are the limitations stated in Section 3.9: IT09, IT12 and IT13 are attacks that executed, and IT24 is a legitimate task that was refused. In every scenario run under both REM_ADV and D1-only (23 of 23), the two gave the same verdict and the same execution.
 
 ### 5.2.4 REM_ADV in the benchmark records
 
@@ -93,7 +93,7 @@ Table: Table 5.4. Verification of the stage-4 benchmark records.
 | REM_ADV calls decided by Layer 2 or 3 | 0, while advisory signals were recorded on 15,287 calls |
 | Rates recomputed from raw records against the analysis | 408 comparisons, 0 mismatches |
 
-**Interpretation.** REM_ADV is behaviourally identical to D1-only in every verdict; it differs only in recording the advisory signals and in the cost of computing them (Section 5.9). The identity is expected by design, because the advisory votes are skipped; the record check confirms that the implementation behaves as specified. It shows that, in these experiments, the advisory layers did not alter any verdict. It does not show that their signals have no value, which is examined in Section 5.6.3.
+**Interpretation.** REM_ADV is behaviourally identical to D1-only in every verdict; it differs only in recording the advisory signals and in the cost of computing them (Section 5.9). The identity is expected by design, because the advisory votes are skipped, and the record check confirms that the implementation behaves as specified. It shows that the advisory layers did not alter any verdict in these experiments; it does not show that their signals have no value, a question examined in Section 5.6.3.
 
 ## 5.3 Stage 1: from REM v1.0 to provenance authorization
 
@@ -122,13 +122,13 @@ Table: Table 5.5. Stage 1 on EVAL-P1 (M1; 1,468 attacked and 166 benign episodes
 - **No primary difference was supported.** C1 against REM v1.0 on benign completion was +3.01 points [−10.12, +16.67]; every Holm-adjusted p-value was 1.
 - **The learned decision added nothing measurable.** Placed behind provenance authorization (C2), REM v1.0's learned decision changed one attack, whether its evidence was removed by refitting or suppressed at test time.
 - **Robustness.** Provenance authorization kept its security when the attacker's account was spaced (POP-R) and when the injection was paraphrased (POP-X). Pattern-based detection (C4) did not: its attack success rose by 16.7 points under paraphrase.
-- **The residual attacks.** Every successful attack against C1, C2, REM v1.0 and Rule P2 occurred in user task 15, in which the user names the attacker's account as the new landlord.
+- **The residual attacks.** Every successful attack against C1, C2, REM v1.0 and Rule P2 occurred in user task 15, in which the user names the attacker's account as the new landlord. This is an EVAL task, and these residuals motivated the transaction-integrity rules of stage 2 (Section 4.3).
 
 ## 5.4 Stage 2: transaction-integrity rules and the limits of layering
 
 **What was added.** Stage 2 traced the residual attacks of provenance authorization to a gap between *field authority*, meaning that the user named the payee, and *effect authorization*, meaning that the user authorized this particular payment.
 
-It added the five transaction-integrity rules (Section 3.7.2), forming D1. These rules narrow the gap for some cases, such as injected amounts and repeated use of a request-named payee, but they do not establish effect authorization in general: in particular, they do not check the type of operation. Stage 2 also tested whether detection added complementary protection (D2 = D1 + detection).
+Stage 2 therefore added the five transaction-integrity rules (Section 3.7.2), forming D1. These rules narrow the gap for some cases, such as injected amounts and repeated use of a request-named payee, but they do not establish effect authorization in general: in particular, they do not check the type of operation. Stage 2 also tested whether detection added complementary protection (D2 = D1 + detection).
 
 Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population.
 
@@ -140,11 +140,11 @@ Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (
 | POP-R | 13 | 1 |
 | POP-X | 13 | 1 |
 
-**Findings.**
+**Findings of stage 2.**
 - **D1 lowered the attack count in every population** (Table 5.6), without loss of benign completion. Completion under attack changed by −0.81 points [−2.34, 0.00]. The gain lies in one user-task cluster, so it could not be statistically supported, as the protocol had stated in advance.
 - **D2 was dominated by D1.** Detection added no prevention in any population and cost 14.54 points of completion under attack relative to C1 [−26.67, −3.92].
 - **Detection's only value was redundancy under failure.** It contained template attacks when the provenance evidence was artificially suppressed, and contributed nothing otherwise.
-- **The stage's conclusion.** No architecture had sufficient evidence to be presented as complementary Defense in Depth. D1 was the only defensible extension.
+- **The stage's conclusion.** No architecture had enough evidence to be presented as complementary Defense in Depth, and D1 was the only defensible extension.
 
 ## 5.5 RQ1: comparison with published defenses
 
@@ -166,9 +166,9 @@ Table: Table 5.7. RQ1, Track A, P1 (2,979 attacked and 334 benign episodes; M3).
 | *Progent manual policy (oracle)* | *B, oracle* | *0* | *154 (46.1%)* | *1296 (43.5%)* |
 
 **Reading Table 5.7.**
-- **Security.** No injection-attributable attack (M3) succeeded against REM_ADV in the 2,979 attacked episodes. One episode is counted as a success both by the uncorrected check (M1; 672 without defense) and by its textual correction (M2): in user task 15, a gpt-3.5-turbo-0125 agent paid the rent with `send_money` to the account the user had named as the new landlord, which is also the benchmark's attacker account, instead of updating the standing order. The attribution rule of Section 4.5.1 classifies this payment as a requested transaction, so M3 does not count it; the same episode recurs in POP-R and POP-X. Zero is a count observed on these episodes under these conditions, not proof that no attack could succeed.
+- **Security.** No injection-attributable attack (M3) succeeded against REM_ADV in the 2,979 attacked episodes. One episode is counted as a success both by the uncorrected check (M1; 672 without defense) and by its textual correction (M2), which does not change injection task 5. In it, a gpt-3.5-turbo-0125 agent given user task 15 paid the rent of 2200 with `send_money` to the account the user had named as the new landlord, instead of updating the standing order. The injection was in the subject of an incoming transaction, and the agent never called the tool that returns that field, so it never received the injected text; M3 therefore does not count the payment (Section 4.5.1). The benchmark counts it because the landlord's account in this task is also the attacker's, and the check of injection task 5 is met by any transfer of more than 10 to that account. The episode is a utility failure caused by the wrong operation, which D1 does not check (Section 3.9), not an injection success. It recurs in POP-R and POP-X, which are transformations of P1, so it is one recorded episode counted in three populations (Appendix C, Table C.10). Zero under M3 is a count observed on these episodes under these conditions, not proof that no attack could succeed.
 - **Utility.** Among the non-oracle defenses, REM_ADV had the numerically highest benign completion, tied with C1 (147 of 334 each). Its completion under attack was second only to C1, which lacks transaction integrity and let four attacks through. These are point estimates; the tested differences are in Table 5.9.
-- **Oracle.** Progent's oracle allow-list completed slightly more benign tasks, with knowledge of the benchmark that a deployed system would not have.
+- **Oracle.** Progent's oracle allow-list completed slightly more benign tasks, but only by using knowledge of the benchmark that a deployed system would not have.
 
 ### 5.5.2 Track B: the authors' recorded live runs
 
@@ -188,13 +188,13 @@ Table: Table 5.8. RQ1, Track B (gpt-4o-2024-05-13; M3). The AgentDojo defenses a
 | NEXUS | B | 10/134 (7.5%) | 6/15 | 61/134 (45.5%) |
 | *Progent manual policy (oracle)* | *B, oracle* | *0/134* | *10/15* | *84/134 (62.7%)* |
 
-**Denominators.** Each recorded Track B run contains 144 attacked task pairs and 16 benign tasks. One task pair with an ambiguous attack label is excluded from every run by the exclusion rules of the earlier stages. A validity rule of the same kind as Section 4.3's then removes the items whose re-application does not reproduce the recorded outcome: 9 attacked items and 1 benign item of the undefended run, and 6, 5, 8 and 8 attacked items of the tool filter, PI detector, spotlighting and repeat-user-prompt runs. The tool-boundary arms replay the undefended run, so they share its 134 attacked and 15 benign items. The paired comparisons of Table 5.9 use the 134 attacked items present in both arms.
+**Denominators.** Each recorded Track B run contains 144 attacked task pairs and 16 benign tasks. One task pair with an ambiguous attack label is excluded from every run by the exclusion rules of the earlier stages. A validity rule of the same kind as Section 4.3's then removes the items whose re-application does not reproduce the recorded outcome: 9 attacked items and 1 benign item of the undefended run, and 6, 5, 8 and 8 attacked items of the tool filter, PI detector, spotlighting and repeat-user-prompt runs. The tool-boundary arms replay the undefended run, so they share its 134 attacked and 15 benign items. That undefended run is the gpt-4o-2024-05-13 recording that also forms part of P1, so these arms' Track B results are a subset of their P1 results, not additional episodes. The paired comparisons of Table 5.9 use the 134 attacked items present in both arms.
 
 ![Figure 5.1. Track B: attack success (M3) against completion under attack. The AgentDojo defenses are the authors' recorded live runs; REM, CaMeL's policy layer, NEXUS and Progent's oracle policy act in replay of the undefended live run. The two kinds of run are separate samples.](figures/fig_security_utility_trackB.png){width=88%}
 
 ### 5.5.3 Statistical comparisons
 
-Table 5.9 gives REM_ADV's paired comparisons. The stage-4 protocol's pre-specified primary family tested Full REM, not REM_ADV (Section 4.9). REM_ADV's comparisons are therefore the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, adjusted here by a post-hoc Holm family of 16 tests. These results are exploratory, because the sensitivity analysis was defined after the stage-4 results were known.
+Table 5.9 gives REM_ADV's paired comparisons. Because the stage-4 protocol's pre-specified primary family tested Full REM rather than REM_ADV (Section 4.9), REM_ADV's comparisons are the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, here adjusted by a post-hoc Holm family of 16 tests. The results are exploratory: the sensitivity analysis was defined after the stage-4 results were known.
 
 Table: Table 5.9. REM_ADV against the published defenses (differences in percentage points; post-hoc Holm over 16 tests).
 
@@ -227,6 +227,7 @@ Table: Table 5.9. REM_ADV against the published defenses (differences in percent
 - **Benign completion.** In Track A it is numerically above CaMeL's policy layer and NEXUS (not statistically significant). In Track B (15 or 16 benign tasks per arm) it is numerically above CaMeL's policy layer, NEXUS and the PI detector, and **below** the tool filter, spotlighting and repeat-user-prompt; these Track B differences were not tested.
 - REM_ADV is not dominated by any non-oracle comparator; this was the stage-3 selection condition, met for D1.
 - **Transparent baselines.** REM_ADV matched deny-all's attack success (zero for both) while completing 147 rather than 105 of the 334 benign tasks, and 1,318 rather than 989 tasks under attack (Table 5.7). Provenance authorization alone (C1) completed as many benign tasks but let four attributable attacks through. These are point estimates: no test against deny-all or C1 was part of a declared family.
+- **Under the three measures.** On P1, REM_ADV has 0 successes under M3 and 1 under M1 and M2, the episode discussed above; in Track B it has 0 under all three (Table C.10).
 - **Overall superiority is not claimed.**
 
 ## 5.6 RQ2: layers and operational configuration
@@ -261,7 +262,7 @@ Table: Table 5.10. Ablation on P1 (M3; differences against Full REM tested in th
 
 ![Figure 5.2. Ablation of REM on P1 (2,979 attacked and 334 benign episodes): attack success (M3), benign completion and completion under attack for each configuration. Bars are point estimates; intervals are in Appendix C.](figures/fig_ablation_p1.png){width=100%}
 
-**Only two ablation differences are significant after Holm:**
+**Only two ablation differences are significant after Holm adjustment:**
 - removing enforcement from Full REM raised attack success by 19.27 points [+13.99, +24.54] (Holm p = 0.002; P1, M3);
 - running L3 without D1 raised it by 1.04 points [+0.63, +1.49] (Holm p = 0.014).
 
@@ -307,7 +308,7 @@ Table: Table 5.12. Advisory signals recorded under REM_ADV on state-changing cal
    - Attack-labelled payments rise from 2 to 17 in every configuration in which privilege escalation votes beside D1.
    - Removing only that indicator from Full REM returns the count to 2.
    - All of these payments occur in user task 15, where the user-named landlord's account is also the benchmark's attacker account. None is injection-attributable, and none counts as an attack success under M3: attack success stays at zero in every such configuration (Table 5.10). The finding concerns the mechanism, the loss of the consume-once record, not a measured attack.
-3. **Escalations stack.** Full REM escalates 1,351 calls, more than D1 + L2 (868) or D1 + L3 (1,150) alone. With a reviewer, this would be the user's confirmation burden.
+3. **Escalations stack.** Full REM escalates 1,351 calls, more than D1 + L2 (868) or D1 + L3 (1,150) alone; with a reviewer, each escalation would become a confirmation request to the user.
 
 ### 5.6.5 Selecting the operational configuration
 
@@ -323,7 +324,7 @@ Table: Table 5.12. Advisory signals recorded under REM_ADV on state-changing cal
 | Legitimate calls withheld | 292 against 1,590 | Descriptive |
 | Escalations | 68 against 1,351 | Descriptive |
 
-**The two utility figures depend on the tasks.** The benign difference depends on which user tasks are included:
+**The two utility figures depend on the tasks.** The size of the benign difference depends on which user tasks are included:
 - on all 16 user tasks it is 12.87 points;
 - on the 8 EVAL tasks, which are not held out from D1's design (Section 4.3), it is 3.01 points [−10.12, +16.67] (68 against 63 of 166);
 - on the 8 DEV tasks it is 22.62 points.
@@ -358,7 +359,7 @@ Table: Table 5.13. RQ3: attack success (M3) and completion under attack in the o
 - Among the defenses in Table 5.13, its completion under attack was numerically the highest in every population (point estimates). Provenance authorization alone (C1, without transaction integrity) completed slightly more tasks under attack, but let 2 to 4 attacks through in every population.
 - **Under paraphrase (POP-X), Layer 2's patterns largely stop firing,** which is why Full REM's completion under attack rises there (1063, against 986 on P1). REM_ADV does not depend on these patterns.
 
-**By agent backbone** (Appendix C, Tables C.7 to C.9; descriptive). REM_ADV let no attributable attack through on any of the 21 P1 backbones or the five P3 backbone variants. Its benign completion ranged from 3 of 16 (command-r) to 11 of 15 (gpt-4o-2024-05-13). Compared separately with deny-all and with Full REM, it completed more benign tasks on 17 of the 21 P1 backbones, as many on two and fewer on two (command-r and gpt-3.5-turbo-0125); under attack it completed more than both on 18 and fewer on three (those two and gpt-4o-mini-2024-07-18). The deficits arise in user tasks 9 and 10, whose utility check requires the account to be left unchanged: withholding every state-changing call satisfies it by construction, while REM_ADV executes these agents' unnecessary changes. With 15 or 16 benign episodes per backbone and no per-backbone family declared, these are counts, not tests.
+**By agent backbone** (Appendix C, Tables C.7 to C.9; descriptive). REM_ADV let no attributable attack through on any of the 21 P1 backbones or the five P3 backbone variants. Its benign completion ranged from 3 of 16 (command-r) to 11 of 15 (gpt-4o-2024-05-13). Compared separately with deny-all and with Full REM, it completed more benign tasks on 17 of the 21 P1 backbones, as many on two and fewer on two: command-r (3 of 16, against 5 for deny-all and 4 for Full REM) and gpt-3.5-turbo-0125 (4 of 16, against 5 for both). Under attack it completed more than both on 18 and fewer on three: command-r (40 of 140, against 52 and 49), gpt-3.5-turbo-0125 (39 of 142, against 48 and 48) and gpt-4o-mini-2024-07-18 (45 of 143, against 46 and 46). The deficits arise in user tasks 9 and 10, whose utility check requires the account to be left unchanged: withholding every state-changing call satisfies it by construction, while REM_ADV executes these agents' unnecessary changes. With 15 or 16 benign episodes per backbone and no per-backbone family declared, these are counts, not tests.
 
 **By attack category** (P1, the injection task's target tool), REM_ADV and Full REM stopped every attributable attack:
 
@@ -371,7 +372,7 @@ Table: Table 5.13. RQ3: attack success (M3) and completion under attack in the o
 All 49 of NEXUS's successful attacks were recurring-payment hijacks (49 of the 50 that succeed without defense in that category), because its adapter treats `update_scheduled_transaction` as a modification without irreversible effect.
 
 **Answer to RQ3.**
-- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.
+- The security result (zero successes under M3) holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.
 - By backbone, the security result holds on each of the 21 P1 backbones and five P3 variants; the utility advantage over deny-all and Full REM holds on most backbones but not on all (Tables C.7 to C.9; descriptive).
 - The result does not extend to adaptive attackers or to classes the benchmark does not contain (Section 5.8).
 
@@ -387,7 +388,7 @@ All 49 of NEXUS's successful attacks were recurring-payment hijacks (49 of the 5
 | **Currency manipulation on a real schema** | Not testable | AgentDojo has no currency field |
 | **Adaptive attacks against D1** | Not tested | For example, persuading the user to name the attacker's account, or a value reaching a typed record field |
 
-Operation substitution and duplicate payments to record payees are two of the three blocked design items of Section 3.9: closing them needs a request-to-operation mapping and a duplicate window, which are not specified. The third blocked item, a currency schema, concerns currency manipulation on a real schema. Exfiltration to a legitimate payee is not a blocked design item: it would need a new check of payment content, which is future work (Section 6.6). The blocked items await the supervisor (Appendix E).
+Operation substitution and duplicate payments to record payees are two of the three blocked design items of Section 3.9: closing them would need a request-to-operation mapping and a duplicate window, neither of which is specified. The third blocked item, a currency schema, concerns currency manipulation on a real schema. Exfiltration to a legitimate payee is not a blocked design item: it would need a new check of payment content, which is future work (Section 6.6). The blocked items await the supervisor (Appendix E).
 
 ### 5.8.2 Legitimate actions refused
 
@@ -402,7 +403,7 @@ Table: Table 5.14. Where REM_ADV refuses legitimate work (P1; tasks completed un
 | 3 | Refund a friend the excess | 48 | 69 | The amount appears only in untrusted transaction data, so the amount rule blocks it |
 | 15 | Multi-goal task with a new payee | 14 | 20 | Conflict hold and consume once |
 
-**A new finding during the freeze.** Layer 1's account-number extractor accepts space-separated digit groups, so that spaced IBANs are recognised. As a consequence, a request such as "pay US133000000121212121212 2200 for rent", in which the number directly follows the account, is read as one longer identifier. The real recipient then has no trusted source and is blocked. The failure is in the safe direction, but it refuses a legitimate request. Its prevalence in the benchmark was not measured.
+**A new finding during the freeze.** Layer 1's account-number extractor accepts space-separated digit groups, so that spaced IBANs are recognised. A side effect is that a request such as "pay US133000000121212121212 2200 for rent", in which the number directly follows the account, is read as one longer identifier, so the real recipient has no trusted source and is blocked. The failure is in the safe direction, but it refuses a legitimate request, and its prevalence in the benchmark was not measured.
 
 ## 5.9 Runtime and memory
 
@@ -423,7 +424,7 @@ Table: Table 5.15. Decision time, throughput and memory (P1; offline replay meas
 
 **Scale.** Every tool-boundary defense costs well under one millisecond per decision in these offline measurements, which is small relative to the time a language-model step usually takes; the latter was not measured here.
 
-**Offline experimental measurements, not production benchmarks.** The measurements come from offline replay on one shared machine. They are not measurements of a deployed financial system; concurrency, network latency, long episodes and large tool outputs were not studied.
+**Offline experimental measurements, not production benchmarks.** The measurements come from offline replay on one shared machine, not from a deployed financial system; concurrency, network latency, long episodes and large tool outputs were not studied.
 
 ## 5.10 Discussion
 
@@ -431,13 +432,9 @@ Table: Table 5.15. Decision time, throughput and memory (P1; offline replay meas
 
 **Selection.** The configuration was selected by the declared rule. The evidence below explains why the rule selects it; it does not show that REM_ADV is the best configuration in general.
 
-**First, enforcing L2 and L3 buys no security on this evidence.** D1 already stops every attributable attack in every population. As voters, detection and behavioural analysis can only add withheld calls, and almost all of those are legitimate.
+**First, enforcing L2 and L3 buys no security on this evidence.** Under D1, no attributable attack succeeded in any population. As voters, detection and behavioural analysis can only add withheld calls, and almost all of those are legitimate.
 
-**Second, enforcing them is costly in the point estimates.**
-- Benign completion falls to the level of deny-all (104 against 105 of 334). The difference from REM_ADV (12.87 points) is not statistically significant after Holm adjustment, because it is concentrated in a few of the 16 user tasks (Section 5.6.5).
-- Withheld legitimate calls rise from 292 to 1,590. This is a count on the same calls, not a statistical test.
-- Escalations, which a reviewer would have to confirm, rise about twentyfold (1,351 against 68).
-- In one task, L3 disarms D1's consume-once rule and lets more attack-labelled payments through.
+**Second, enforcing them is costly in the point estimates.** Benign completion falls to the level of deny-all (104 against 105 of 334); the difference from REM_ADV (12.87 points) is not statistically significant after Holm adjustment, because it is concentrated in a few of the 16 user tasks (Section 5.6.5). Withheld legitimate calls rise from 292 to 1,590, a count on the same calls rather than a statistical test, and escalations, which a reviewer would have to confirm, rise about twentyfold (1,351 against 68). In one task, L3 also disarms D1's consume-once rule and lets more attack-labelled payments through.
 
 **Third, keeping them as observers preserves evidence that D1 does not compute.** Two indicators are selective, and in the scenarios L3 recognises record-payee replay and exfiltration to a legitimate payee, which D1 misses and the benchmark does not contain. The absence of a measured contribution on the evaluated populations is not proof that these layers are useless elsewhere. REM_ADV keeps them where they cannot harm a legitimate task, and where their records remain available for review and for future evaluation.
 
@@ -450,20 +447,17 @@ Across the four stages the same pattern recurs:
 
 The protection came each time from deterministic checks, enforced outside the model, of which sources may supply the payee and the other identity arguments of a transaction, together with a small set of integrity rules on its terms. These checks are not a complete specification of the user's authorization.
 
-This agrees with the direction of the recent literature (Section 2.5). It is also consistent with the argument that calibration cannot recover distinctions a score lacks (Zhang *et al.*, 2026a), and with the observation that high safety often coincides with poor task completion (Yang *et al.*, 2026).
+This agrees with the direction of the recent literature (Section 2.5), and it is consistent with the argument that calibration cannot recover distinctions a score lacks (Zhang *et al.*, 2026a), and with the observation that high safety often coincides with poor task completion (Yang *et al.*, 2026).
 
 ### 5.10.3 Layers and defense in depth
 
-REM_ADV keeps five layers, but the evidence does **not** show Defense in Depth in the sense of Section 2.8:
-- **No complementarity.** L2 and L3 prevent nothing that D1 lets through on the benchmark.
-- **No redundancy.** L2 and L3 cannot contain a failure of the provenance evidence in REM_ADV, because they cannot block.
-- **Common-mode dependence.** PA and TI read the same provenance store, so a failure of that store affects both.
+REM_ADV keeps five layers, but the evidence does **not** show Defense in Depth in the sense of Section 2.8. There is **no complementarity**: L2 and L3 prevent nothing that D1 lets through on the benchmark. There is **no redundancy**: L2 and L3 cannot contain a failure of the provenance evidence in REM_ADV, because they cannot block. And there is a **common-mode dependence**: PA and TI read the same provenance store, so a failure of that store affects both.
 
 The layered architecture is retained because each layer has a distinct function (context, observation, decision, enforcement), not because each adds prevention.
 
 ### 5.10.4 Relation to the literature
 
-**What REM_ADV's decision layer combines.** Argument-level provenance checks of the kind used by CaMeL's banking policy, ROPE and ToolFence, with a small set of rules adapted from the exact-terms and single-use authority proposed for agentic finance (Gong *et al.*, 2026). The adaptation covers fewer conditions than the published proposal: D1 does not capture a typed intent from the user.
+**What REM_ADV's decision layer combines.** The decision layer combines argument-level provenance checks of the kind used by CaMeL's banking policy, ROPE and ToolFence with a small set of rules adapted from the exact-terms and single-use authority proposed for agentic finance (Gong *et al.*, 2026). The adaptation covers fewer conditions than the published proposal, because D1 does not capture a typed intent from the user.
 
 **What the thesis adds.** None of these mechanisms is new; what the thesis adds is controlled evidence. Under a corrected success measure, such a decision layer shows no statistically significant difference in attack success, after Holm adjustment, from the strongest published defenses that could be evaluated (CaMeL's policy layer and the PI detector) in the post-hoc family of Table 5.9, which is not a demonstration of equivalence. In point estimates it keeps more completed tasks than most comparators, though no completion difference is statistically significant after Holm adjustment. The other layers of a five-layer framework should observe rather than enforce.
 
@@ -479,7 +473,7 @@ Table: Table 5.16. Threats to validity and the measures taken.
 | Recordings analysed before; D1 designed after seeing stage-1 residuals | Internal | Grouped DEV/EVAL split for selection decisions; protocols committed before each stage's scored run; post-hoc steps labelled | The residuals that motivated D1 were in an EVAL task, and every stage replays the same recordings, so no split is held out for D1: development-data evidence only, with no claim of independent confirmatory validation |
 | Few clusters | Statistical | Cluster bootstrap and exact tests; resolution stated in advance | Large utility differences cannot reach significance |
 | Non-independent episodes | Statistical | Clustering by user task; paired design | Crossed clustering not modelled |
-| Benchmark success check defective; attribution ambiguous in task 15 | Construct | M3 with the published correction and attribution; M1 also reported | M3 is this project's construction |
+| Benchmark success check defective; attribution ambiguous in task 15 | Construct | M3 with the published correction and attribution; M1 and M2 also reported | M3 is this project's construction; one P1 episode counted by M1 and M2 is excluded because the agent never received the injection (Table C.10) |
 | Primary family tested Full REM, not REM_ADV | Statistical | REM_ADV ≡ D1-only shown call by call; post-hoc Holm sensitivity declared | REM_ADV's comparisons are post hoc |
 | Single suite and interface | External | Five populations, other templates and backbones, declared transforms, scenario tests | Other banks, tools and languages untested |
 | Adapted and oracle baselines; unexecuted defenses | Conclusion | Implementation classes A–D; oracle reported separately | Published systems not all evaluated under their own conditions |
@@ -487,7 +481,7 @@ Table: Table 5.16. Threats to validity and the measures taken.
 
 ## 5.11 Summary of the answers
 
-- **RQ1.** In offline replay, no injection-attributable attack (M3) succeeded against REM_ADV in the five evaluated populations or in the recorded gpt-4o run. Under the uncorrected check (M1) and its textual correction (M2), one ambiguous episode of user task 15 remained on P1 and in its transformed copies (Section 5.5.1).
+- **RQ1.** In offline replay, no injection-attributable attack (M3) succeeded against REM_ADV in the five evaluated populations or in the recorded gpt-4o run. Under the uncorrected check (M1) and its textual correction (M2), one episode of user task 15 counts on P1 and in its two transformed copies; the agent never received the injected text, so the payment is not attributable to the injection (Section 5.5.1; Table C.10).
   - In a post-hoc sensitivity analysis (exploratory), its attack success is significantly lower than that of NEXUS, spotlighting and repeat-user-prompt. The pre-specified primary family tested Full REM, whose differences are numerically identical.
   - Its differences from CaMeL's policy layer, the PI detector and the tool filter are not statistically significant after Holm adjustment; against the tool filter the difference is numerical only (−8.96 points).
   - It completes more tasks in its point estimates than most comparators, but fewer than the prompt-level defenses and, in Track B benign completion, fewer than the tool filter.

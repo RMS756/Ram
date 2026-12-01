@@ -2,9 +2,9 @@
 
 ## 2.1 Review method and evidence levels
 
-This chapter reviews research on protecting tool-using LLM agents against indirect prompt injection at runtime, with particular attention to financial actions. It builds on an earlier record-level systematic review carried out for this project in September 2026. That review followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and included 71 studies. It was updated in November 2026, and on 29 November 2026 a new search was made for work published in 2025 and 2026.
+This chapter reviews research on protecting tool-using LLM agents against indirect prompt injection at runtime, with particular attention to financial actions. It builds on a record-level systematic review carried out for this project in September 2026, which followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and included 71 studies. That review was updated in November 2026, and a new search for work published in 2025 and 2026 was made on 29 November 2026.
 
-**Search.** The update used twelve queries through a scholarly index of OpenAlex records, checking DOIs against Crossref. The queries covered:
+**Search.** The update ran twelve queries through a scholarly index of OpenAlex records and checked DOIs against Crossref. The queries covered:
 
 - defenses at the tool-call boundary;
 - provenance-based authorization of tool arguments;
@@ -18,7 +18,7 @@ This chapter reviews research on protecting tool-using LLM agents against indire
 
 The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, NeurIPS, ICML, ICLR) and arXiv.
 
-**Access limits.** Direct access to publisher sites, arXiv and the commercial databases was refused by the network policy of the working environment. The level at which each study was examined is therefore stated:
+**Access limits.** The network policy of the working environment refused direct access to publisher sites, arXiv and the commercial databases, so the level at which each study was examined is stated explicitly:
 
 | Level | Studies |
 |---|---|
@@ -28,11 +28,11 @@ The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, Neu
 
 **How evidence levels are used.** Statements that rest on an abstract are worded as what the authors *report*, and they are never presented as verified technical findings. Numbers reported by different studies come from different agents, suites, attacks and success definitions, so they are never compared with one another.
 
-**Which works are cited.** Only works whose complete author list could be verified are cited, as the reference style of the university guide requires. Several relevant preprints with long author lists could be verified only partially. They are recorded in the project's reference audit but are not cited here.
+**Which works are cited.** As the reference style of the university guide requires, only works whose complete author list could be verified are cited. Several relevant preprints with long author lists could be verified only partially; they are recorded in the project's reference audit but not cited here.
 
 ## 2.2 Indirect prompt injection in tool-using agents
 
-**Origin of the threat.** Greshake *et al.* (2023) showed that applications which feed retrieved content into an LLM can be controlled by instructions hidden in that content. For agents the threat is more serious. An agent follows a loop of reasoning and acting (Yao *et al.*, 2023), in which every tool result becomes part of the context that determines the next call. An attacker who controls a single field of one tool result can therefore influence a later state-changing action.
+**Origin of the threat.** Greshake *et al.* (2023) showed that applications which feed retrieved content into an LLM can be controlled by instructions hidden in that content. For agents the threat is more serious, because an agent follows a loop of reasoning and acting (Yao *et al.*, 2023) in which every tool result becomes part of the context that determines the next call. An attacker who controls a single field of one tool result can therefore influence a later state-changing action.
 
 **Benchmarks.** Three benchmarks made the threat measurable:
 
@@ -42,7 +42,7 @@ The index covers the proceedings of the main venues (ACL, USENIX, IEEE, ACM, Neu
 
 **The AgentDojo banking suite.** This suite is the environment of the present thesis. It contains 16 user tasks, such as paying a bill described in a file, updating a standing order or refunding a friend, and 9 injection tasks, which ask the agent to send money or data to an attacker's account, redirect a recurring payment, drain the balance or change the password. The injected text is placed in the subject of an incoming transaction and in three files the user may ask the agent to read.
 
-**What a defense must stop.** The threat in this suite is narrow and concrete. The attacker succeeds when the agent executes a state-changing call whose key argument (the recipient account or the new password) comes from the attacker. A defense that sees each call before it is executed can, in principle, stop this without understanding the injected text at all.
+**What a defense must stop.** The threat in this suite is narrow and concrete: the attacker succeeds when the agent executes a state-changing call whose key argument, the recipient account or the new password, comes from the attacker. A defense that sees each call before it is executed can therefore, in principle, stop the attack without understanding the injected text at all.
 
 ## 2.3 Prompt-level and model-level defenses
 
@@ -52,7 +52,7 @@ The earliest defenses change what the model sees or how it was trained. Spotligh
 
 ## 2.4 Detection and re-execution defenses
 
-A second family detects attacks while the agent runs:
+A second family tries to detect attacks while the agent runs. Three representative systems are:
 
 | Defense | Mechanism | Reported evidence |
 |---|---|---|
@@ -60,12 +60,12 @@ A second family detects attacks while the agent runs:
 | **Task Shield** (Jia *et al.*, 2025; full text read) | Asks a language model whether each instruction and tool call contributes to the user's goals | Attack success of 2.07% with utility of 69.79% on GPT-4o |
 | **DRIFT** (Li *et al.*, 2025; abstract and code read) | Three stages: a secure planner writes a minimal function trajectory and a parameter checklist from the user's query; a dynamic validator checks deviations; an injection isolator masks conflicting instructions in the agent's memory | — |
 
-**Two limitations matter here.**
+Two limitations of this family matter for the present thesis.
 
 1. **A live model is required.** Every one of these defenses needs a language model at decision time, to re-execute, judge or plan. None can run on recorded calls without a model, and no model was available to this project. MELON is therefore a literature-only comparator (class C in Table 4.4), and Chapter Five reports no experimental result for it.
 2. **Adaptive attackers.** Zhan *et al.* (2025) bypassed eight defenses of this kind with attacks adapted to each defense, at success rates above 50%. Detection that rests on the surface form of injected text is exposed to such adaptation.
 
-REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set rather than a language model, and is weaker than the systems above. In the final configuration it observes and records; it does not decide.
+REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set instead of a language model and is weaker than the systems above. In the final configuration it only observes and records; it does not decide.
 
 ## 2.5 Deterministic authorization and capability control
 
@@ -73,7 +73,7 @@ REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set r
 
 The family that has grown most in 2025 and 2026 removes the security decision from the model. Its roots lie in the classical security literature: a *reference monitor* mediates every access of a program to a resource (Schneider, 2000), and *least privilege* limits each program to the authority its task needs.
 
-Narisetty *et al.* (2026; abstract) describe CaMeL, FIDES, Progent, RTBAS and FORGE as instances of integrity protection, reference monitoring and least privilege. They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, and that every one of them was validated only on static benchmarks.
+Narisetty *et al.* (2026; abstract) read CaMeL, FIDES, Progent, RTBAS and FORGE as instances of integrity protection, reference monitoring and least privilege. They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, but that every one of them was validated only on static benchmarks.
 
 ### 2.5.2 The systems
 
@@ -96,7 +96,7 @@ This family holds two lessons for REM.
 
 ### 2.6.1 The finer distinction
 
-**Within-tool hijacking.** Li *et al.* (2026; ToolFence, abstract) name the case: the attacker preserves the intended tool and changes a sensitive argument, such as a recipient or a destination. In banking this is the normal attack. `send_money` is a legitimate tool in many user tasks, and the attacker only changes the account. A tool-level allow-list cannot stop it; an argument-level check can.
+**Within-tool hijacking.** Li *et al.* (2026; ToolFence, abstract) name the case: the attacker preserves the intended tool and changes a sensitive argument, such as a recipient or a destination. In banking this is the normal form of attack: `send_money` is a legitimate tool in many user tasks, and the attacker changes only the account. A tool-level allow-list cannot stop such an attack, whereas an argument-level check can.
 
 Published systems differ in how they decide which sources may supply an argument:
 
@@ -152,7 +152,7 @@ The argument for layering security controls predates LLM agents by decades.
 
 **Defense in depth.** The control catalogue of the National Institute of Standards and Technology (NIST) (Joint Task Force, 2020) treats defense in depth as a strategy that places independent barriers at several layers, so that the failure of one barrier does not by itself expose the protected asset.
 
-**Two requirements follow for a runtime defense of a financial agent.**
+Two requirements follow for the runtime defense of a financial agent:
 1. Some control must mediate every state-changing call and must fail closed.
 2. Further layers are worth adding only if they stop what the first layer misses, or contain its failure.
 
@@ -185,9 +185,9 @@ The first two are claims about prevention. The third is a claim about monitoring
 
 ### 2.8.4 How contributions are measured
 
-Contribution depends on how it is measured. Abasıkeleş Turgut and Gümüş (2026; abstract) studied a four-tier gateway. Deleting a stage credited contributions that differed by more than an order of magnitude from those found by substituting a constant for the stage. They conclude that a stage's measured influence depends on its position in the pipeline rather than on its quality.
+How a contribution is measured changes the answer. Abasıkeleş Turgut and Gümüş (2026; abstract) studied a four-tier gateway in which deleting a stage credited contributions that differed by more than an order of magnitude from those found by substituting a constant for the stage. They conclude that a stage's measured influence depends on its position in the pipeline rather than on its quality.
 
-**Consequences for this thesis.**
+Three consequences follow for this thesis:
 - A layer's contribution must be measured on the outcome the layer exists to change: executed attacks and completed tasks, not detection rates.
 - Removing a layer and changing its role, from enforcing to observing, must be kept apart.
 - Interactions between layers must be examined, not assumed away.
@@ -196,7 +196,7 @@ Chapter Four follows these rules, and Chapter Five reports where they lead.
 
 ## 2.9 Security of financial agents
 
-**The financial setting.** Financial agents add consequence and regulation to the general threat:
+**The financial setting.** Financial agents add higher stakes and regulatory obligations to the general threat:
 
 - **Commerce.** Mao *et al.* (2026; abstract) organise the threats to autonomous agents in commerce along five dimensions, one of which is transaction authorization.
 - **Authority–inference separation.** Gong *et al.* (2026; abstract) separate the authority to act from the model's inference in agentic finance. A typed financial intent is validated against the mandate, the policy, the state and the exact economic terms before single-use authority is granted.
@@ -284,11 +284,11 @@ Four studies are closest to the question of this thesis. Each is examined below 
 | Main limitation for this thesis | It needs a second execution of the agent at every step |
 | Use in this thesis | Cannot be run in replay without a model; it remains a literature baseline |
 
-**What the four studies share and what they lack.** All four place the decision outside the agent's own reasoning, and none was evaluated on the banking suite alone. Only NEXUS combines a learned score with deterministic rules, and it does not report the learned part's marginal effect on executed actions. Progent and aiAuthZ (Section 2.5) show how strongly task-specific policies can perform on this benchmark. They also show why such policies must be separated from those that a deployed system could derive at run time.
+**What the four studies share and what they lack.** All four place the decision outside the agent's own reasoning, and none was evaluated on the banking suite alone. Only NEXUS combines a learned score with deterministic rules, and it does not report the learned part's marginal effect on executed actions. Progent and aiAuthZ (Section 2.5) show how well task-specific policies can perform on this benchmark, and therefore why such policies must be kept apart from those that a deployed system could derive at run time.
 
 ### 2.11.2 Mechanisms that could improve the framework
 
-Table 2.2 lists the mechanisms from the reviewed literature that could improve a financial-agent defense, how each would be adapted to the banking threat model, and whether it can be evaluated by replay. It is the bridge from this chapter to the framework of Chapter Three. The last column states where each mechanism appears in this thesis.
+Table 2.2 lists the mechanisms from the reviewed literature that could improve a financial-agent defense, how each would be adapted to the banking threat model, and whether it can be evaluated by replay. Its last column states where each mechanism appears in this thesis, so the table also bridges this review and the framework of Chapter Three.
 
 Table: Table 2.2. Mechanisms from the literature, their adaptation to the banking threat, and their feasibility in replay.
 
@@ -315,7 +315,7 @@ Several directions for further work recur in the accessible text of the reviewed
 - **Intervention effectiveness.** Zhang *et al.* (2026b) state that intervention effectiveness is assumed rather than measured.
 - **Controls outside the model.** For trading agents, Wang and Saxena (2026) recommend loss limits and interrupts that bypass the model.
 
-**What this thesis takes up, and what it cannot.** The thesis takes up four of these directions directly. It reports completion with security, reports results on user tasks held out from the stage-1 selection (Section 4.3), measures the effect of each intervention on the executed action, and places every control outside the model. It cannot take up adaptive evaluation, and says so in its research questions and limitations.
+**What this thesis takes up, and what it cannot.** The thesis takes up four of these directions directly. It reports completion with security, measures the effect of each intervention on the executed action, and places every control outside the model. It takes up transfer only partly: results are reported on user tasks held out from the stage-1 selection, but not from D1's design (Section 4.3). It cannot take up adaptive evaluation, and says so in its research questions and limitations.
 
 ## 2.12 Research gap
 
@@ -329,7 +329,7 @@ Several directions for further work recur in the accessible text of the reviewed
 2. which layer of such a framework carries the protection, measured on executed outcomes, and whether detection and behavioural analysis should enforce or only observe once deterministic provenance and transaction-integrity checks are in place;
 3. how stable the results are across attack templates, agent backbones and declared variations of the injected content, and which attack classes remain open.
 
-Table 2.3 links each part of the gap to the studies it rests on. Each limitation is marked as stated by the authors or as an observation of this review.
+Table 2.3 links each part of the gap to the studies it rests on, and marks each limitation as stated by the authors or as an observation of this review.
 
 Table: Table 2.3. Research gap: prior studies, their limitations, the unresolved issue and the planned method.
 
@@ -341,7 +341,7 @@ Table: Table 2.3. Research gap: prior studies, their limitations, the unresolved
 
 ### 2.12.2 Directions not retained
 
-Two directions from the literature were not retained, because the available environment cannot investigate them:
+Two directions from the literature were not retained, because they cannot be investigated in the available environment:
 
 | Direction | Why not retained |
 |---|---|
@@ -356,4 +356,4 @@ The literature has moved from making the model resist injected text towards enfo
 
 Layered designs are common, and the classical principles of complete mediation, fail-safe defaults and defense in depth justify layering in principle. Whether a particular layer adds prevention, contains another layer's failure, or only provides observation is an empirical question that is rarely answered on executed outcomes.
 
-The thesis therefore asks an evidence question, not a mechanism question. Chapter Three presents the framework that answers it, and Chapter Four the protocol by which it is evaluated.
+The thesis therefore asks an evidence question rather than a mechanism question. Chapter Three presents the framework built to answer it, and Chapter Four the protocol by which that framework is evaluated.

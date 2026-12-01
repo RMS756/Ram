@@ -180,3 +180,28 @@ Full output: `scientific_content_diff_vs_9c7c2f3.txt`.
 ## 9. Checks
 
 See `16_FINAL_VALIDATION_REPORT.md`. All checks pass except PDF fonts (NOT COMPLIANT). All 886 tests were rerun and pass.
+
+---
+
+# Part 4: Final-submission round (against `9dc4047`)
+
+**Branch:** `claude/rem-thesis-final-submission`.
+**Script:** `tools/apply_final_submission_revision.py`, which runs after the Part 3 script. Every edit is logged in `final_submission_revision_edits.json`.
+**Output:** `thesis/REM_Thesis_Submission_2026_FINAL.docx` (144 pages; 126 excluding appendices).
+**Kept unchanged:** the `9dc4047` and `74b0d88` editions.
+
+| Group | IDs | Kind | Changes scientific meaning? |
+|---|---|---|---|
+| Stage-4 characterisation; check for an untouched population | F01–F06 | Methodological clarification | **Narrows claims.** Classifies stage 4 as a development-informed re-evaluation; records that no independent population exists |
+| Disputed M1/M2 episode | F07–F11, F14, F22 | Correction (including of the previous round's wording) | **Corrects the explanation.** M3 excludes the episode because the payload was never received. No result changes |
+| Track B overlap with P1 | F12, F13 | Disclosure | No result changes; clarifies that Track B adds no new episodes for the tool-boundary arms |
+| Absolute wording | F15, F16, F21 | Removes overstatement | Narrows claims |
+| Per-backbone counts | F17, F18 | Clarification from existing data | No |
+| Limitations in §6.3; future work | F19, F20 | Disclosure | No |
+| Table C.10 (Appendix C.7) | F23 | New table from existing records | No new result: stored M1/M2/M3 counts shown by population, with unique-recording totals |
+| Platt (2000) reference | F24 | Bibliographic correction (Crossref) | No |
+| Editing pass | E101–E701 (85) | Editorial | **No**: preservation check passed on every file |
+| Abstracts | `abstract_*_final.md` | Rewritten | Reflect F01–F24. Both ≤ 400 words |
+| Arabic abstract logo placeholder | — | Format (guide item 11) | No |
+
+**Diff:** `scientific_content_diff_vs_9dc4047.txt`.

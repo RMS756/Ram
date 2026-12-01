@@ -1,6 +1,6 @@
 # Final Thesis Readiness Checklist
 
-> **Note (1 December 2026, final integrity audit).** Page numbers in this document refer to the `74b0d88` edition (139 pages). The revised edition (`REM_Thesis_Submission_2026_HUMANIZED`, 140 pages) moves later pages by up to two. Current page numbers, corrected wording and the final verdicts are in `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`, `14_FINAL_DEFENSIBILITY_MATRIX.md` and `17_FINAL_DEFENSE_RISK_REGISTER.md`. Where they differ, those documents supersede this one. In particular, say "no attributable attack succeeded in the replayed episodes" (not "prevented every attack"), and do not call the EVAL tasks "held out" for D1.
+> **Note (1 December 2026, final integrity audit).** Page numbers in this document refer to the `74b0d88` edition (139 pages). The FINAL edition (`REM_Thesis_Submission_2026_FINAL`, 144 pages) moves later pages by up to six. Current page numbers, corrected wording and the final verdicts are in `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`, `14_FINAL_DEFENSIBILITY_MATRIX.md` and `17_FINAL_DEFENSE_RISK_REGISTER.md`. Where they differ, those documents supersede this one. In particular, say "no attributable attack succeeded in the replayed episodes" (not "prevented every attack"), and do not call the EVAL tasks "held out" for D1. The one M1/M2 episode is excluded from M3 because the agent never received the injected text (not because it was a "requested transaction").
 
 **Date:** 1 December 2026. **Build:** `thesis/REM_Thesis_Submission_2026.docx`, 139 pages, 122 excluding appendices.
 

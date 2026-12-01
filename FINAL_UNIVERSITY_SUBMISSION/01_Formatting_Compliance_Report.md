@@ -3,8 +3,8 @@
 **Guide:** Al-Balqa Applied University, Faculty of Graduate Studies, thesis-writing guide (2024, 26 pages). The PDF supplied by the student is kept at `FINAL_THESIS_CONSOLIDATION/validation_logs/university_guide_2024.pdf`. Page numbers below refer to that PDF.
 
 **Document checked:**
-- `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`, built 1 December 2026 (revised edition after the final integrity audit and language revision: 140 pages; 123 excluding appendices);
-- its LibreOffice rendering `thesis/REM_Thesis_Submission_2026_HUMANIZED.pdf` (preview).
+- `thesis/REM_Thesis_Submission_2026_FINAL.docx`, built 1 December 2026 (final-submission edition, branch `claude/rem-thesis-final-submission`: 144 pages; 126 excluding appendices);
+- its LibreOffice rendering `thesis/REM_Thesis_Submission_2026_FINAL.pdf` (preview).
 
 **Method.**
 - Each requirement was checked against the DOCX properties (python-docx), the rendered PDF (pdftotext, pdffonts) and a page-by-page visual inspection of all 131 pages.
@@ -20,7 +20,7 @@ Status key:
 
 | # | Requirement (guide page) | Measured in this edition | Status |
 |---|---|---|---|
-| 1 | At most 250 pages, appendices excluded (p. 4) | 140 pages in total in the revised edition. Excluding appendices: 123 (13 preliminary + 110 from Chapter 1 to the end of References) | **PASS** |
+| 1 | At most 250 pages, appendices excluded (p. 4) | 144 pages in total in the FINAL edition. Excluding appendices: 126 (13 preliminary + 113 from Chapter 1 to the end of References) | **PASS** |
 | 2 | English font Times New Roman; Arabic font Simplified Arabic (p. 4) | DOCX declares only TNR, plus Simplified Arabic for the Arabic abstract. **The preview PDF embeds Liberation Serif and DejaVu Sans** (`05_PDF_Font_Verification.md`) | DOCX **PASS**; PDF **FAIL** |
 | 3 | Size 12 body, 14 main headings (English); 14/16 (Arabic); smaller allowed in tables (p. 4) | Normal 12 pt; Heading 1 and Heading 2 14 pt bold; Heading 3 12 pt bold; tables 10.5 pt (Table 2.1 9 pt, Table 5.10 10 pt). Arabic abstract 14 pt, heading 16 pt | **PASS**. Heading 3 at 12 pt: **CONFIRM** |
 | 4 | Line spacing double (English), 1.5 (Arabic) (p. 4) | Body styles 2.0; Arabic abstract 1.5; tables and pseudocode single or 1.15 | **PASS** |
@@ -44,7 +44,7 @@ Status key:
 
 ## 2. Layout inspection (page by page)
 
-All 135 pages of the submission build were rendered (the later 136-, 139- and 140-page builds: changed pages re-inspected) and inspected (contact sheets at 40 dpi; cover, abstracts, Table 5.8–5.9 pages and figures at 60–70 dpi).
+All 135 pages of the submission build were rendered (the later 136-, 139-, 140- and 144-page builds: changed pages re-inspected) and inspected (contact sheets at 40 dpi; cover, abstracts, Table 5.8–5.9 pages and figures at 60–70 dpi).
 
 | Check | Result |
 |---|---|

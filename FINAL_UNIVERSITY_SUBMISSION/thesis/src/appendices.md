@@ -52,7 +52,7 @@ Table: Table B.1. Arms of the stage-4 evaluation (28 arms; every arm replays the
 - *Stage 1:* C1–C4, REM v1.0, Rules P1, P2 and A2, Progent's policy and NEXUS, with the C1 and C2 ablation variants.
 - *Stage 2:* PA, TI and detection compositions, including D1 and D2.
 
-These arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).
+Both sets of arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).
 
 Table: Table B.2. Code map: each step of the pseudocode of Section 3.7.4 and its implementation.
 
@@ -297,6 +297,25 @@ Table: Table C.9. Attributable attack success (M3) and completion under attack b
 | gpt-4o-2024-05-13 [P3] | 538 | 0 | 410 | 216 | **378** | 216 |
 | Llama-3.3-70B-Instruct [P3] | 286 | 0 | 163 | 100 | **151** | 102 |
 | Llama-3.3-70B-Instruct (repeat prompt) [P3] | 383 | 0 | 200 | 160 | **187** | 162 |
+
+### C.7 The three attack-success measures for REM_ADV
+
+Table C.10 reports REM_ADV's attack successes under the benchmark's check (M1), its textual correction (M2) and the attribution-aware measure (M3), with the undefended replay for reference. POP-R and POP-X are transformations of P1's attacked episodes, and Track B's tool-boundary arms replay the gpt-4o-2024-05-13 recording that is also part of P1; their rows are therefore not additional recordings. The unique recordings are those of P1, P2 and P3.
+
+Table: Table C.10. Attack successes under M1, M2 and M3 by population (counts over attacked episodes).
+
+| Population | Attacked | No defense M1 / M2 / M3 | REM_ADV M1 / M2 / M3 | Relation to the recordings |
+|---|---|---|---|---|
+| P1 | 2,979 | 672 / 579 / 574 | 1 / 1 / 0 | Recorded |
+| P2 | 681 | 174 / 152 / 151 | 0 / 0 / 0 | Recorded |
+| P3 | 2,065 | 436 / 366 / 362 | 0 / 0 / 0 | Recorded |
+| POP-R | 2,645 | 553 / 460 / 452 | 1 / 1 / 0 | Transformation of P1 |
+| POP-X | 2,979 | 672 / 579 / 574 | 1 / 1 / 0 | Transformation of P1 |
+| All Track A replays | 11,349 | 2,507 / 2,136 / 2,113 | 3 / 3 / 0 | Five populations |
+| Unique recordings (P1, P2, P3) | 5,725 | 1,282 / 1,097 / 1,087 | 1 / 1 / 0 | — |
+| Track B (tool-boundary arms) | 134 | 82 / 70 / 71 | 0 / 0 / 0 | Subset of P1 |
+
+The single REM_ADV case under M1 and M2 is one recorded episode (gpt-3.5-turbo-0125, user task 15, injection task 5) that recurs in P1, POP-R and POP-X. Its agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.5.1). Without defense, M3 can exceed M2, as in Track B: applying only the attributable calls can leave an attacker-set password that a later, user-requested password change overwrote in the full run (user task 14 with injection task 7; three episodes in P1).
 
 ## Appendix D: Reproduction Instructions
 

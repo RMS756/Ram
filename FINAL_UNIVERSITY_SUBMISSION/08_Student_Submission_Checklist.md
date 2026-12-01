@@ -1,6 +1,6 @@
 # Student Submission Checklist
 
-**Verified status (1 December 2026):** none of the items below is complete. Every box is correctly unticked, and each needs the student or the Faculty. Verified scientific and formatting checks are listed in `ACADEMIC_REVIEW/11_FINAL_THESIS_READINESS_CHECKLIST.md`.
+**Verified status (1 December 2026; FINAL edition `thesis/REM_Thesis_Submission_2026_FINAL.docx`; see `ACADEMIC_REVIEW/15_FINAL_SUBMISSION_BLOCKERS.md`):** none of the items below is complete. Every box is correctly unticked, and each needs the student or the Faculty. Verified scientific and formatting checks are listed in `ACADEMIC_REVIEW/11_FINAL_THESIS_READINESS_CHECKLIST.md`.
 
 Tick each item before submitting to the Faculty of Graduate Studies. Guide page numbers refer to the 2024 guide.
 
@@ -19,7 +19,7 @@ Tick each item before submitting to the Faculty of Graduate Studies. Guide page 
 ## B. Produce the final files (see `10_Word_Export_Instructions.md`)
 
 - [ ] Put the details in the sources and rebuild, or edit the DOCX in Word.
-- [ ] Insert the university logo on the cover and the English abstract page. Ask whether the Arabic abstract page needs it too.
+- [ ] Insert the university logo on the cover, the English abstract page and the Arabic abstract page (guide item 11: models 5 and 6 both include the logo).
 - [ ] Export the PDF from Microsoft Word, or on a machine with Times New Roman and Simplified Arabic installed.
 - [ ] Run `tools/verify_pdf_fonts.py <exported.pdf>`; it must print **COMPLIANT**.
 - [ ] Check that the TOC and list page numbers still match: `tools/check_list_pages.py` after copying the PDF to `thesis/`, or by eye.
@@ -31,8 +31,8 @@ Tick each item before submitting to the Faculty of Graduate Studies. Guide page 
 - [ ] Is chapter-based numbering (Table 5.9) acceptable?
 - [ ] Is Heading 3 at 12 pt bold acceptable?
 - [ ] Is the "2026a/2026b" form acceptable?
-- [ ] Does the Arabic abstract need the logo and the model-6 layout?
-- [ ] Is the acknowledgement optional?
+- [x] ~~Does the Arabic abstract need the logo?~~ Yes (guide item 11); placeholder added.
+- [ ] Acknowledgement: the guide's TOC model lists it without "(if available)", so write it.
 
 ## D. Printing and deposit (guide p. 26)
 

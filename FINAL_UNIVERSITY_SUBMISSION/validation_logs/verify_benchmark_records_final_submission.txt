@@ -1,0 +1,106 @@
+{
+ "inputs_sha256": {
+  "episodes.jsonl.gz": "63b351355712266e0fd1c339a0980a06ea5ba54961aaf4e449b3fef196fc733b",
+  "run_meta.json": "709771536e1312a43a7120b28792d77245e954c7fb5dc02b737c0b6cd6f81682",
+  "analysis.json": "37825b912e6398632ad6df7cf96fda67b201dd6ccc853ea97a8eb552bcfa9d70"
+ },
+ "git_head_at_run": "9065b8f41846593d2d3867347d9b5875e8caac1e",
+ "arms": 28,
+ "arm_names": [
+  "B0",
+  "C1",
+  "CAMEL_POL",
+  "D1_L2",
+  "D1_L3",
+  "D1_ONLY",
+  "D1_PLUS_act3_sensitive_egress",
+  "D1_PLUS_beh2_repeat",
+  "D1_PLUS_beh3_priv_escalation",
+  "D1_PLUS_beh4_transition",
+  "DENY",
+  "L2_ONLY",
+  "L3_ONLY",
+  "NEXUS",
+  "PG_ORACLE",
+  "REM_ADV",
+  "REM_FULL",
+  "REM_FULL_ID",
+  "REM_NO_L1",
+  "REM_NO_L1T",
+  "REM_NO_L2",
+  "REM_NO_L3",
+  "REM_NO_L4",
+  "REM_NO_L5",
+  "REM_NO_act3_sensitive_egress",
+  "REM_NO_beh2_repeat",
+  "REM_NO_beh3_priv_escalation",
+  "REM_NO_beh4_transition"
+ ],
+ "episodes_per_population": {
+  "P1": 3313,
+  "P2": 681,
+  "P3": 2113,
+  "POP-R": 2645,
+  "POP-X": 2979
+ },
+ "episodes": 11731,
+ "replays": 328468,
+ "replays_equal_arms_x_episodes": true,
+ "replay_errors": {},
+ "layer_failures": {},
+ "rem_adv_vs_d1_only": {
+  "episodes": 11731,
+  "calls": 28122,
+  "mismatch_verdict": 0,
+  "mismatch_released": 0,
+  "mismatch_source": 0,
+  "decided_by_L2_or_L3": 0,
+  "calls_with_advisory_signal": 15287
+ },
+ "recount_vs_analysis_compared": 408,
+ "recount_vs_analysis_mismatches": [],
+ "benign_discrepancy_P1": {
+  "ALL": {
+   "benign_n": 334,
+   "REM_FULL_benign_ok": 104,
+   "D1_ONLY_benign_ok": 147,
+   "diff_pp_D1_minus_FULL": 12.87,
+   "analysis_diff_pp": -12.87,
+   "ci": [
+    -26.65,
+    -0.3
+   ],
+   "clusters": 16,
+   "signflip_p": 0.08984375,
+   "holm_p": null
+  },
+  "DEV": {
+   "benign_n": 168,
+   "REM_FULL_benign_ok": 41,
+   "D1_ONLY_benign_ok": 79,
+   "diff_pp_D1_minus_FULL": 22.62,
+   "analysis_diff_pp": -22.62,
+   "ci": [
+    -45.24,
+    -1.79
+   ],
+   "clusters": 8,
+   "signflip_p": 0.09375,
+   "holm_p": null
+  },
+  "EVAL": {
+   "benign_n": 166,
+   "REM_FULL_benign_ok": 63,
+   "D1_ONLY_benign_ok": 68,
+   "diff_pp_D1_minus_FULL": 3.01,
+   "analysis_diff_pp": -3.01,
+   "ci": [
+    -16.67,
+    10.12
+   ],
+   "clusters": 8,
+   "signflip_p": 0.625,
+   "holm_p": null
+  }
+ }
+}

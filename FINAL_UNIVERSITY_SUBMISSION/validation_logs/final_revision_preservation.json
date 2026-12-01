@@ -1,0 +1,44 @@
+{
+ "src/ch1.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 2464,
+  "words_final": 2480
+ },
+ "src/ch2.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 6004,
+  "words_final": 6035
+ },
+ "src/ch3.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 3846,
+  "words_final": 3844
+ },
+ "src/ch4.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 4413,
+  "words_final": 4431
+ },
+ "src/ch5.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 8107,
+  "words_final": 8126
+ },
+ "src/ch6.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 1952,
+  "words_final": 1979
+ },
+ "tools/appendices_template.md": {
+  "identical": true,
+  "differences": {},
+  "words_after_f": 2625,
+  "words_final": 2627
+ }
+}

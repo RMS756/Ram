@@ -24,10 +24,11 @@
 | — | Scientific-content diff against `74b0d88` | `scientific_content_diff_vs_74b0d88.txt` |
 
 **Updated thesis files:**
-- `../thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`: **revised edition**, with edits A1–A8, B1–B7, the audit corrections C01–C23 and the language revision H01–H61 (140 pages, 123 excluding appendices); all formatting and numerical checks pass.
-- `../thesis/REM_Thesis_Submission_2026_HUMANIZED.pdf`: layout preview only; **fonts not compliant**.
+- `../thesis/REM_Thesis_Submission_2026_FINAL.docx`: **FINAL edition** (final-submission round: F01–F24 and E-edits; 144 pages, 126 excluding appendices; reports 12 Part B, 13 Part 2, 14–17 rewritten).
+- `../thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`: previous revised edition (`9dc4047`), kept unchanged, with edits A1–A8, B1–B7, the audit corrections C01–C23 and the language revision H01–H61 (140 pages, 123 excluding appendices); all formatting and numerical checks pass.
+- `../thesis/REM_Thesis_Submission_2026_FINAL.pdf`: layout preview only; **fonts not compliant**.
 - `../thesis/REM_Thesis_Submission_2026.docx` / `.pdf`: the `74b0d88` edition (139 pages), kept unchanged as the backup.
 
 **Status.**
 - **Academic and defense readiness: ready with disclosed limitations.**
-- **Official university submission: NOT READY:** PDF font compliance and 14 administrative placeholders remain (`FINAL_ACADEMIC_REVIEW_REPORT.md`, K1–K2).
+- **Official university submission: NOT READY:** PDF font compliance and 15 administrative placeholders remain (`15_FINAL_SUBMISSION_BLOCKERS.md`) (`FINAL_ACADEMIC_REVIEW_REPORT.md`, K1–K2).

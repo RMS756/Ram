@@ -139,3 +139,75 @@ The following were left unchanged wherever they occur:
 | completion under attack | the user task succeeds in an attacked episode |
 
 The checker verifies the counts of REM_ADV, D1, Full REM, M1, M2, M3 and deny-all.
+
+---
+
+# Part 2: Final-submission editing pass (base `9dc4047`)
+
+**Script:** `tools/apply_final_submission_revision.py`, which applies 85 logged E-edits (`final_submission_revision_edits.json`). The same automatic preservation check runs over chapters 1–6 and the appendix template, with "never received" added to the protected qualifiers. **It passed on every file** (`validation_logs/final_revision_preservation.json`).
+
+**Output:** `thesis/REM_Thesis_Submission_2026_FINAL.docx`.
+
+## 1. Scope
+
+Every prose paragraph of chapters 1–6 was re-read in this round, with the appendix prose and both abstracts.
+
+**How much has been revised across both rounds.** The table counts prose blocks (paragraphs and list items, excluding tables, headings, captions and code) that differ from the `74b0d88` edition. The rest were reviewed and left as they were, because they are definitions, assumption lists, the research questions or answer lists whose wording is fixed, or because they already read clearly.
+
+| Chapter | Prose blocks | Revised since `74b0d88` (C/H/F/E edits) | Words at `74b0d88` → final |
+|---|---|---|---|
+| 1 | 35 | 24 (68%) | 2,427 → 2,480 |
+| 2 | 73 | 41 (56%) | 5,952 → 6,035 |
+| 3 | 57 | 30 (52%) | 3,802 → 3,844 |
+| 4 | 63 | 24 (38%) | 3,987 → 4,431 (includes the new §4.1 table and paragraphs, F01) |
+| 5 | 69 | 43 (62%) | 7,598 → 8,126 (includes the disputed-episode explanation, F07) |
+| 6 | 19 | 12 (63%) | 1,704 → 1,979 (includes the four added limitation rows, F19) |
+
+**E-edits by file in this round:**
+- ch1: 10
+- ch2: 20
+- ch3: 17
+- ch4: 13
+- ch5: 20
+- ch6: 4
+- appendix template: 1
+
+## 2. What this pass changed
+
+| Kind of change | Examples |
+|---|---|
+| Chapter 2: synthesis instead of listing | Comparative connectives across studies (E205, E210, E211, E216); reasoning tied to the gap (E217–E219) |
+| Chapter 3: precise description of the framework | Enforcement-path wording (E302); Layer 1's role (E308); the trust-policy caveat stated in one sentence (E306); the composition rule (E313); step-level enforcement (E316) |
+| Chapter 4: method and chronology | Stage-4 classification (F01, scientific); the measures (E407); selection rules (E408); ablation (E409); resolution (E412) |
+| Chapter 5: results separated from interpretation | "Findings of stage 2" (E506); the oracle caveat (E508); the post-hoc status sentence restructured (E509); the "Second" argument turned into prose (E516); the §5.10.3 Defense in Depth argument as one paragraph (E521); the literature relation as full sentences (E518) |
+| Chapter 6: synthesis, not repetition | A framing sentence for the chapter (E604); requirement coverage (E601); contributions (E602, E603) |
+| Fragments and run-ons | Several clipped constructions completed, for example "Argument-level provenance checks …" without a verb (E518) |
+
+## 3. Abstracts (reviewed and revised)
+
+Both abstracts were rewritten from the thesis text: `tools/abstracts/abstract_en_final.md` and `abstract_ar_final.md`. Each now covers:
+- the problem, aim and research questions;
+- REM, D1 and REM_ADV;
+- the method actually performed: replay of 11,731 episodes, re-scoring of the built-in defenses, ablation, integration tests and **the three measures**;
+- the results:
+  - **zero under M3**;
+  - **one recorded episode under M1 and M2**, with its cause ("an agent that never saw the injected text");
+  - the post-hoc comparisons and their status;
+  - benign completion of 44.0% against 52.4%, and 31.1% when Layers 2 and 3 vote;
+  - the open attack classes;
+- the conclusion, and the **development-informed, not independent** status.
+
+**Word counts** (measured with the thesis's `consistency_scan` counter):
+
+| | Body | With title and name lines | Limit |
+|---|---|---|---|
+| English | 372 (368 plain) | 397 | 400 |
+| Arabic (whole file) | — | 393 | 400 |
+
+The two abstracts are semantically equivalent, sentence by sentence. No reference, table or figure appears in either, as guide item 11 requires.
+
+## 4. Preserved
+
+Every number, citation, table row, heading, caption, code span, the pseudocode block, the equations, the research questions and objectives, the title, and the counts of 23 sensitive qualifiers were checked automatically.
+
+Scientific content changed only through the logged F-edits, listed in `12_…` Part B.

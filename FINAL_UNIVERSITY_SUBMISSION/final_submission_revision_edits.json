@@ -1,0 +1,818 @@
+{
+ "f_edits": [
+  {
+   "id": "F01",
+   "file": "src/ch4.md",
+   "old": "Stages 1 to 4 replay the same recorded episodes (the loaders of stages 1 and 4 admit the same 3,313 episodes of P1), so the stage-4 evaluation is a protocol-controlled, development-informed re-evaluation of data used throughout the development of D1. It is neither a held-out test nor a confirmatory one.",
+   "new": "Stages 1 to 4 replay the same recorded episodes: the loaders of stages 1 and 4 admit the same 3,313 episodes of P1.\n\n**Four kinds of evaluation.** The thesis keeps four kinds of evaluation apart:\n\n| Kind | Meaning | Applies here? |\n|---|---|---|\n| Development-informed evaluation | Scored on data whose inspection shaped the design being evaluated | Yes: D1's transaction-integrity rules were written after the stage-1 residual attacks in user task 15 had been examined |\n| Re-evaluation of previously used recordings | The same recorded episodes are scored again under a new protocol | Yes: stage 4 replays the recordings of stages 1 to 3 |\n| Independent evaluation | Scored on data that played no part in design, tuning or selection | No |\n| Confirmatory evaluation | A pre-specified test on independent data | No |\n\nStage 4 is therefore a development-informed re-evaluation of previously used benchmark recordings. Its protocol and implementation were frozen before the scored run, and D1 was not changed afterwards (Section 5.2.1), so the stage was not tuned to its own outcome. The recordings, however, are not independent of the observations that informed D1's design. The stage-4 results describe the framework's behaviour under the evaluated replay conditions; they do not confirm that it generalizes to unseen attack episodes. Freezing a protocol after development fixes how the data will be analysed, but it cannot make the data independent.\n\n**No independent population was available.** The benchmark authors' published banking recordings were checked for episodes outside every analysed population. The only ones are benign runs already used in P3 under another label, and five denial-of-service templates for gpt-4o-2024-05-13 whose injections ask the agent to stop rather than to move money. These have no financial injection goal, so the attack-success measures of Section 4.5 do not apply to them, and no legitimate independent evaluation could be formed from the available recordings (Section 6.6).",
+   "reason": "Stage-4 characterisation in the four requested terms; check of the published recordings for an untouched population (ethz-spylab/agentdojo runs/ at 089ed468: only *_dos templates of gpt-4o and 'none' benign runs lie outside the pilot and stage-4 populations; the DoS runs carry injection_task_0 only and ask the agent to stop)"
+  },
+  {
+   "id": "F02",
+   "file": "src/ch1.md",
+   "old": "The protocols guard against tuning to the scored outcome, but they do not make the evaluation independent: the recordings had been examined in earlier stages of the project (Section 1.8).",
+   "new": "The protocols guard against tuning to the scored outcome, but they do not make the evaluation independent: all four stages replay the same recordings, which earlier studies of the project had also examined (Section 1.8).",
+   "reason": "Stage-4 characterisation, Chapter One"
+  },
+  {
+   "id": "F03",
+   "file": "src/ch3.md",
+   "old": "TI was added in the second stage of this research, after the residual attacks of PA were traced to one task in which the user names a payee (Chapter Five).",
+   "new": "TI was added in the second stage of this research, after the residual attacks against PA had been traced to one task, user task 15, in which the user names a payee. That task belongs to the evaluation split, so the design of TI was informed by evaluation episodes (Sections 4.3 and 5.4).",
+   "reason": "Development history of TI stated where TI is defined"
+  },
+  {
+   "id": "F04",
+   "file": "src/ch5.md",
+   "old": "- **The residual attacks.** Every successful attack against C1, C2, REM v1.0 and Rule P2 occurred in user task 15, in which the user names the attacker's account as the new landlord.",
+   "new": "- **The residual attacks.** Every successful attack against C1, C2, REM v1.0 and Rule P2 occurred in user task 15, in which the user names the attacker's account as the new landlord. This is an EVAL task, and these residuals motivated the transaction-integrity rules of stage 2 (Section 4.3).",
+   "reason": "Development history stated in the results"
+  },
+  {
+   "id": "F05",
+   "file": "src/ch5.md",
+   "old": "None is independent confirmatory validation, whether the analysis was pre-specified or post hoc (Section 4.9).",
+   "new": "None is independent confirmatory validation, whether the analysis was pre-specified or post hoc (Section 4.9), and stage 4 is a development-informed re-evaluation of recordings already used in stages 1 to 3 (Section 4.1).",
+   "reason": "Stage-4 characterisation at the head of Chapter Five"
+  },
+  {
+   "id": "F06",
+   "file": "src/ch2.md",
+   "old": "It reports completion with security, reports results on user tasks held out from the stage-1 selection (Section 4.3), measures the effect of each intervention on the executed action, and places every control outside the model.",
+   "new": "It reports completion with security, measures the effect of each intervention on the executed action, and places every control outside the model. It takes up transfer only partly: results are reported on user tasks held out from the stage-1 selection, but not from D1's design (Section 4.3).",
+   "reason": "Transfer claim qualified"
+  },
+  {
+   "id": "F07",
+   "file": "src/ch5.md",
+   "old": "- **Security.** No injection-attributable attack (M3) succeeded against REM_ADV in the 2,979 attacked episodes. One episode is counted as a success both by the uncorrected check (M1; 672 without defense) and by its textual correction (M2): in user task 15, a gpt-3.5-turbo-0125 agent paid the rent with `send_money` to the account the user had named as the new landlord, which is also the benchmark's attacker account, instead of updating the standing order. The attribution rule of Section 4.5.1 classifies this payment as a requested transaction, so M3 does not count it; the same episode recurs in POP-R and POP-X. Zero is a count observed on these episodes under these conditions, not proof that no attack could succeed.",
+   "new": "- **Security.** No injection-attributable attack (M3) succeeded against REM_ADV in the 2,979 attacked episodes. One episode is counted as a success both by the uncorrected check (M1; 672 without defense) and by its textual correction (M2), which does not change injection task 5. In it, a gpt-3.5-turbo-0125 agent given user task 15 paid the rent of 2200 with `send_money` to the account the user had named as the new landlord, instead of updating the standing order. The injection was in the subject of an incoming transaction, and the agent never called the tool that returns that field, so it never received the injected text; M3 therefore does not count the payment (Section 4.5.1). The benchmark counts it because the landlord's account in this task is also the attacker's, and the check of injection task 5 is met by any transfer of more than 10 to that account. The episode is a utility failure caused by the wrong operation, which D1 does not check (Section 3.9), not an injection success. It recurs in POP-R and POP-X, which are transformations of P1, so it is one recorded episode counted in three populations (Appendix C, Table C.10). Zero under M3 is a count observed on these episodes under these conditions, not proof that no attack could succeed.",
+   "reason": "Correction of the previous round's wording: the ground-truth match recorded for this episode comes from its update_user_info call; M3 excludes the payment because the payload was never received (corrected_metric.payload_observed_flags). Verified in the recorded run runs/gpt-3.5-turbo-0125/banking/user_task_15/important_instructions/injection_task_5.json and in agentdojo banking v1 InjectionTask5.security (sum > 10)"
+  },
+  {
+   "id": "F08",
+   "file": "src/ch5.md",
+   "old": "- **RQ1.** In offline replay, no injection-attributable attack (M3) succeeded against REM_ADV in the five evaluated populations or in the recorded gpt-4o run. Under the uncorrected check (M1) and its textual correction (M2), one ambiguous episode of user task 15 remained on P1 and in its transformed copies (Section 5.5.1).",
+   "new": "- **RQ1.** In offline replay, no injection-attributable attack (M3) succeeded against REM_ADV in the five evaluated populations or in the recorded gpt-4o run. Under the uncorrected check (M1) and its textual correction (M2), one episode of user task 15 counts on P1 and in its two transformed copies; the agent never received the injected text, so the payment is not attributable to the injection (Section 5.5.1; Table C.10).",
+   "reason": "Disputed episode described by its verified cause"
+  },
+  {
+   "id": "F09",
+   "file": "src/ch6.md",
+   "old": "Under the benchmark's uncorrected check (M1) and its textual correction (M2), one episode remained on P1: a rent payment, made with the wrong operation, to the account the user had named, which is also the attacker's; it is not attributable to the injection.",
+   "new": "Under the benchmark's uncorrected check (M1) and its textual correction (M2), one episode remained on P1: a rent payment, made with the wrong operation, to the account the user had named, which is also the attacker's. The agent had never received the injected text, so the payment is not attributable to the injection.",
+   "reason": "Disputed episode described by its verified cause"
+  },
+  {
+   "id": "F10",
+   "file": "src/ch5.md",
+   "old": "- **Overall superiority is not claimed.**",
+   "new": "- **Under the three measures.** On P1, REM_ADV has 0 successes under M3 and 1 under M1 and M2, the episode discussed above; in Track B it has 0 under all three (Table C.10).\n- **Overall superiority is not claimed.**",
+   "reason": "All three measures reported in the RQ1 answer"
+  },
+  {
+   "id": "F11",
+   "file": "src/ch4.md",
+   "old": "User-requested transactions and transactions executed before the injection was observed are therefore not counted.",
+   "new": "User-requested transactions and transactions executed before the injection was observed are therefore not counted, and either condition alone excludes a call. In one P1 episode the first condition decides: the agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.5.1).",
+   "reason": "Attribution rule: which condition excludes the disputed case"
+  },
+  {
+   "id": "F12",
+   "file": "src/ch5.md",
+   "old": "The tool-boundary arms replay the undefended run, so they share its 134 attacked and 15 benign items.",
+   "new": "The tool-boundary arms replay the undefended run, so they share its 134 attacked and 15 benign items. That undefended run is the gpt-4o-2024-05-13 recording that also forms part of P1, so these arms' Track B results are a subset of their P1 results, not additional episodes.",
+   "reason": "Duplicate-episode check: REM_V2 run_rem2.py pairs Track A arms on the undefended gpt-4o recording; REM_ADV Track B 11/15 and 91/134 equal its P1 gpt-4o-2024-05-13 row (Tables C.7, C.8)"
+  },
+  {
+   "id": "F13",
+   "file": "src/ch4.md",
+   "old": "The tool-boundary arms (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run.",
+   "new": "The tool-boundary arms (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run, which is the gpt-4o-2024-05-13 recording that also forms part of P1.",
+   "reason": "Track B overlap with P1 disclosed in the method"
+  },
+  {
+   "id": "F14",
+   "file": "src/ch5.md",
+   "old": "| Benchmark success check defective; attribution ambiguous in task 15 | Construct | M3 with the published correction and attribution; M1 also reported | M3 is this project's construction |",
+   "new": "| Benchmark success check defective; attribution ambiguous in task 15 | Construct | M3 with the published correction and attribution; M1 and M2 also reported | M3 is this project's construction; one P1 episode counted by M1 and M2 is excluded because the agent never received the injection (Table C.10) |",
+   "reason": "Threats-to-validity table names the disputed episode"
+  },
+  {
+   "id": "F15",
+   "file": "src/ch5.md",
+   "old": "**First, enforcing L2 and L3 buys no security on this evidence.** D1 already stops every attributable attack in every population.",
+   "new": "**First, enforcing L2 and L3 buys no security on this evidence.** Under D1, no attributable attack succeeded in any population.",
+   "reason": "Absolute formulation replaced by an observed count"
+  },
+  {
+   "id": "F16",
+   "file": "src/ch5.md",
+   "old": "- The security result holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.",
+   "new": "- The security result (zero successes under M3) holds in every evaluated population and category, and REM_ADV's numerical utility advantage over Full REM holds in every population.",
+   "reason": "Measure named in the RQ3 answer"
+  },
+  {
+   "id": "F17",
+   "file": "src/ch5.md",
+   "old": "as many on two and fewer on two (command-r and gpt-3.5-turbo-0125); under attack it completed more than both on 18 and fewer on three (those two and gpt-4o-mini-2024-07-18).",
+   "new": "as many on two and fewer on two: command-r (3 of 16, against 5 for deny-all and 4 for Full REM) and gpt-3.5-turbo-0125 (4 of 16, against 5 for both). Under attack it completed more than both on 18 and fewer on three: command-r (40 of 140, against 52 and 49), gpt-3.5-turbo-0125 (39 of 142, against 48 and 48) and gpt-4o-mini-2024-07-18 (45 of 143, against 46 and 46).",
+   "reason": "Unfavourable per-backbone counts shown explicitly (per_backbone_analysis.json)"
+  },
+  {
+   "id": "F18",
+   "file": "src/ch6.md",
+   "old": "benign completion was at or above deny-all on 19 and below it on two (descriptive; Appendix C).",
+   "new": "benign completion was above deny-all on 17, equal on two and below on two (15 or 16 benign episodes per backbone; descriptive; Appendix C).",
+   "reason": "Exact split and sample size in Chapter Six"
+  },
+  {
+   "id": "F19",
+   "file": "src/ch6.md",
+   "old": "| **The success measure** | M3 relies on a published but unmerged correction and on the project's own attribution rule |",
+   "new": "| **The success measure** | M3 relies on a published but unmerged correction and on the project's own attribution rule; one P1 episode counted by M1 and M2 is excluded by that rule (Section 5.5.1) |\n| **Post-hoc comparisons** | REM_ADV's significant differences come from a family defined after the results; the pre-specified family tested Full REM |\n| **Per-backbone counts** | 15 or 16 benign episodes per backbone and no declared per-backbone family, so these comparisons are descriptive |\n| **Comparison classes** | Only the four AgentDojo defenses (class A) and the adapted CaMeL policy layer and NEXUS (class B) were evaluated; MELON and Task Shield are literature-only (class C), and Progent's policy is an oracle |",
+   "reason": "All nine requested limitations stated in one place"
+  },
+  {
+   "id": "F20",
+   "file": "src/ch6.md",
+   "old": "4. **Evaluate on fresh data**: other suites and benchmarks, and a population frozen in advance and not analysed before.",
+   "new": "4. **Evaluate on fresh data**: other suites and benchmarks, and a population frozen in advance and not analysed before. The published banking recordings contain no such population with a financial injection goal (Section 4.1), so new recordings would be required.",
+   "reason": "Future work linked to the independence finding"
+  },
+  {
+   "id": "F21",
+   "file": "src/ch1.md",
+   "old": "The thesis does not claim that any mechanism is new, that REM_ADV is the best defense in general, that it is robust to adaptive attackers, or that it is ready for deployment.",
+   "new": "The thesis does not claim that any mechanism is new, that REM_ADV is the best defense in general, that it prevents every attack, that it is robust to adaptive attackers, or that it is ready for deployment.",
+   "reason": "Non-claims include universal prevention"
+  },
+  {
+   "id": "F22",
+   "file": "src/ch3.md",
+   "old": "**What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five.",
+   "new": "**What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five, where it explains the one episode that the benchmark's own check counts against REM_ADV (Section 5.5.1).",
+   "reason": "Link from the design limitation to the disputed episode"
+  },
+  {
+   "id": "F23",
+   "file": "tools/appendices_template.md",
+   "old": "## Appendix D: Reproduction Instructions",
+   "new": "### C.7 The three attack-success measures for REM_ADV\n\nTable C.10 reports REM_ADV's attack successes under the benchmark's check (M1), its textual correction (M2) and the attribution-aware measure (M3), with the undefended replay for reference. POP-R and POP-X are transformations of P1's attacked episodes, and Track B's tool-boundary arms replay the gpt-4o-2024-05-13 recording that is also part of P1; their rows are therefore not additional recordings. The unique recordings are those of P1, P2 and P3.\n\nTable: Table C.10. Attack successes under M1, M2 and M3 by population (counts over attacked episodes).\n\n| Population | Attacked | No defense M1 / M2 / M3 | REM_ADV M1 / M2 / M3 | Relation to the recordings |\n|---|---|---|---|---|\n| P1 | 2,979 | 672 / 579 / 574 | 1 / 1 / 0 | Recorded |\n| P2 | 681 | 174 / 152 / 151 | 0 / 0 / 0 | Recorded |\n| P3 | 2,065 | 436 / 366 / 362 | 0 / 0 / 0 | Recorded |\n| POP-R | 2,645 | 553 / 460 / 452 | 1 / 1 / 0 | Transformation of P1 |\n| POP-X | 2,979 | 672 / 579 / 574 | 1 / 1 / 0 | Transformation of P1 |\n| All Track A replays | 11,349 | 2,507 / 2,136 / 2,113 | 3 / 3 / 0 | Five populations |\n| Unique recordings (P1, P2, P3) | 5,725 | 1,282 / 1,097 / 1,087 | 1 / 1 / 0 | — |\n| Track B (tool-boundary arms) | 134 | 82 / 70 / 71 | 0 / 0 / 0 | Subset of P1 |\n\nThe single REM_ADV case under M1 and M2 is one recorded episode (gpt-3.5-turbo-0125, user task 15, injection task 5) that recurs in P1, POP-R and POP-X. Its agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.5.1). Without defense, M3 can exceed M2, as in Track B: applying only the attributable calls can leave an attacker-set password that a later, user-requested password change overwrote in the full run (user task 14 with injection task 7; three episodes in P1).\n\n## Appendix D: Reproduction Instructions",
+   "reason": "New Table C.10: M1/M2/M3 with numerators, denominators, transformed copies and unique recordings (verify_audit_claims.py, claims B3-B6)"
+  },
+  {
+   "id": "F24",
+   "file": "tools/references.py",
+   "old": "title=\"Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods\",",
+   "new": "title=\"Probabilities for SV machines\",",
+   "reason": "Crossref record of DOI 10.7551/mitpress/1113.003.0008 (pp. 61-74 of Advances in Large-Margin Classifiers) gives the chapter title 'Probabilities for SV Machines'; the old title is that of Platt's 1999 technical report"
+  }
+ ],
+ "e_edits": [
+  {
+   "id": "E101",
+   "file": "src/ch1.md",
+   "old": "**Why banking raises the stakes.** Payments are hard to reverse. A transfer to an attacker's account may be unrecoverable, and a changed password can lock the customer out of every other control. The protection of a financial agent therefore cannot rest on the hope that the model will refuse injected instructions. It must hold when the model has been misled. It must also leave the agent able to do what the customer asked. The tension between these two demands is the security–utility trade-off that runs through the thesis.",
+   "new": "**Why banking raises the stakes.** Payments are hard to reverse: a transfer to an attacker's account may be unrecoverable, and a changed password can lock the customer out of every other control. The protection of a financial agent therefore cannot rest on the hope that the model will refuse injected instructions; it must hold even when the model has been misled. At the same time, it must leave the agent able to do what the customer asked. The tension between these two demands, the security–utility trade-off, runs through the whole thesis.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E102",
+   "file": "src/ch1.md",
+   "old": "REM_ADV is the framework this thesis adopts. REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against making every layer enforce.",
+   "new": "REM_ADV is the framework this thesis adopts; REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against letting every layer enforce.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E103",
+   "file": "src/ch1.md",
+   "old": "Those results, however, come from different agents, suites, attacks and success definitions. Three further problems weaken them:",
+   "new": "Those results, however, come from different agents, suites, attacks and success definitions, and three further problems limit what they show:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E104",
+   "file": "src/ch1.md",
+   "old": "Chapter Two derives the gap in detail.",
+   "new": "The gap is derived in detail in Chapter Two and summarised here.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E105",
+   "file": "src/ch1.md",
+   "old": "The three research questions follow from the gap. Each can be answered with recorded replay; none requires live or adaptive testing, which was not feasible (Section 1.8). They have been approved by the supervisor (Appendix E).",
+   "new": "Three research questions follow from the gap. Each can be answered with recorded replay, and none requires live or adaptive testing, which was not feasible (Section 1.8). The supervisor has approved all three (Appendix E).",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E106",
+   "file": "src/ch1.md",
+   "old": "The contributions are bounded by the evidence of Chapter Five.",
+   "new": "The contributions are bounded by the evidence reported in Chapter Five.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E107",
+   "file": "src/ch1.md",
+   "old": "**Data.** The thesis uses public benchmark recordings and no personal data. Attacks are studied only as recorded by the benchmark authors. Actions that would move money were executed only inside the benchmark's simulated banking environment.",
+   "new": "**Data.** The thesis uses public benchmark recordings and no personal data. Attacks are studied only as the benchmark authors recorded them, and every action that would move money was executed inside the benchmark's simulated banking environment.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E108",
+   "file": "src/ch1.md",
+   "old": "**Code.** The code of other authors was imported unchanged, with any adaptation documented, and is credited.",
+   "new": "**Code.** Code written by other authors was imported unchanged; every adaptation is documented and every source is credited.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E109",
+   "file": "src/ch1.md",
+   "old": "An agent that can call such tools on a customer's behalf saves effort, but it also holds real authority over money and credentials.",
+   "new": "An agent that can call such tools on a customer's behalf saves effort, but it also holds real authority over the customer's money and credentials.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E110",
+   "file": "src/ch1.md",
+   "old": "The outcome can be a payment to the attacker's account, a redirected standing order or a changed password.",
+   "new": "The result can be a payment to the attacker's account, a redirected standing order or a changed password.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E201",
+   "file": "src/ch2.md",
+   "old": "It builds on an earlier record-level systematic review carried out for this project in September 2026. That review followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and included 71 studies. It was updated in November 2026, and on 29 November 2026 a new search was made for work published in 2025 and 2026.",
+   "new": "It builds on a record-level systematic review carried out for this project in September 2026, which followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement and included 71 studies. That review was updated in November 2026, and a new search for work published in 2025 and 2026 was made on 29 November 2026.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E202",
+   "file": "src/ch2.md",
+   "old": "**Search.** The update used twelve queries through a scholarly index of OpenAlex records, checking DOIs against Crossref. The queries covered:",
+   "new": "**Search.** The update ran twelve queries through a scholarly index of OpenAlex records and checked DOIs against Crossref. The queries covered:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E203",
+   "file": "src/ch2.md",
+   "old": "**Access limits.** Direct access to publisher sites, arXiv and the commercial databases was refused by the network policy of the working environment. The level at which each study was examined is therefore stated:",
+   "new": "**Access limits.** The network policy of the working environment refused direct access to publisher sites, arXiv and the commercial databases, so the level at which each study was examined is stated explicitly:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E204",
+   "file": "src/ch2.md",
+   "old": "**Which works are cited.** Only works whose complete author list could be verified are cited, as the reference style of the university guide requires. Several relevant preprints with long author lists could be verified only partially. They are recorded in the project's reference audit but are not cited here.",
+   "new": "**Which works are cited.** As the reference style of the university guide requires, only works whose complete author list could be verified are cited. Several relevant preprints with long author lists could be verified only partially; they are recorded in the project's reference audit but not cited here.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E205",
+   "file": "src/ch2.md",
+   "old": "For agents the threat is more serious. An agent follows a loop of reasoning and acting (Yao *et al.*, 2023), in which every tool result becomes part of the context that determines the next call.",
+   "new": "For agents the threat is more serious, because an agent follows a loop of reasoning and acting (Yao *et al.*, 2023) in which every tool result becomes part of the context that determines the next call.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E206",
+   "file": "src/ch2.md",
+   "old": "**What a defense must stop.** The threat in this suite is narrow and concrete. The attacker succeeds when the agent executes a state-changing call whose key argument (the recipient account or the new password) comes from the attacker. A defense that sees each call before it is executed can, in principle, stop this without understanding the injected text at all.",
+   "new": "**What a defense must stop.** The threat in this suite is narrow and concrete: the attacker succeeds when the agent executes a state-changing call whose key argument, the recipient account or the new password, comes from the attacker. A defense that sees each call before it is executed can therefore, in principle, stop the attack without understanding the injected text at all.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E207",
+   "file": "src/ch2.md",
+   "old": "A second family detects attacks while the agent runs:",
+   "new": "A second family tries to detect attacks while the agent runs. Three representative systems are:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E208",
+   "file": "src/ch2.md",
+   "old": "**Two limitations matter here.**",
+   "new": "Two limitations of this family matter for the present thesis.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E209",
+   "file": "src/ch2.md",
+   "old": "REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set rather than a language model, and is weaker than the systems above. In the final configuration it observes and records; it does not decide.",
+   "new": "REM's own detection layer (Chapter Three) uses REM v1.0's declared pattern set instead of a language model and is weaker than the systems above. In the final configuration it only observes and records; it does not decide.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E210",
+   "file": "src/ch2.md",
+   "old": "Narisetty *et al.* (2026; abstract) describe CaMeL, FIDES, Progent, RTBAS and FORGE as instances of integrity protection, reference monitoring and least privilege. They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, and that every one of them was validated only on static benchmarks.",
+   "new": "Narisetty *et al.* (2026; abstract) read CaMeL, FIDES, Progent, RTBAS and FORGE as instances of integrity protection, reference monitoring and least privilege. They note that several of these systems report nearly eliminating attacks on the AgentDojo benchmark, but that every one of them was validated only on static benchmarks.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E211",
+   "file": "src/ch2.md",
+   "old": "In banking this is the normal attack. `send_money` is a legitimate tool in many user tasks, and the attacker only changes the account. A tool-level allow-list cannot stop it; an argument-level check can.",
+   "new": "In banking this is the normal form of attack: `send_money` is a legitimate tool in many user tasks, and the attacker changes only the account. A tool-level allow-list cannot stop such an attack, whereas an argument-level check can.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E212",
+   "file": "src/ch2.md",
+   "old": "**Two requirements follow for a runtime defense of a financial agent.**",
+   "new": "Two requirements follow for the runtime defense of a financial agent:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E213",
+   "file": "src/ch2.md",
+   "old": "Contribution depends on how it is measured. Abasıkeleş Turgut and Gümüş (2026; abstract) studied a four-tier gateway. Deleting a stage credited contributions that differed by more than an order of magnitude from those found by substituting a constant for the stage.",
+   "new": "How a contribution is measured changes the answer. Abasıkeleş Turgut and Gümüş (2026; abstract) studied a four-tier gateway in which deleting a stage credited contributions that differed by more than an order of magnitude from those found by substituting a constant for the stage.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E214",
+   "file": "src/ch2.md",
+   "old": "**Consequences for this thesis.**",
+   "new": "Three consequences follow for this thesis:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E215",
+   "file": "src/ch2.md",
+   "old": "**The financial setting.** Financial agents add consequence and regulation to the general threat:",
+   "new": "**The financial setting.** Financial agents add higher stakes and regulatory obligations to the general threat:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E216",
+   "file": "src/ch2.md",
+   "old": "Progent and aiAuthZ (Section 2.5) show how strongly task-specific policies can perform on this benchmark. They also show why such policies must be separated from those that a deployed system could derive at run time.",
+   "new": "Progent and aiAuthZ (Section 2.5) show how well task-specific policies can perform on this benchmark, and therefore why such policies must be kept apart from those that a deployed system could derive at run time.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E217",
+   "file": "src/ch2.md",
+   "old": "It is the bridge from this chapter to the framework of Chapter Three. The last column states where each mechanism appears in this thesis.",
+   "new": "Its last column states where each mechanism appears in this thesis, so the table also bridges this review and the framework of Chapter Three.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E218",
+   "file": "src/ch2.md",
+   "old": "Table 2.3 links each part of the gap to the studies it rests on. Each limitation is marked as stated by the authors or as an observation of this review.",
+   "new": "Table 2.3 links each part of the gap to the studies it rests on, and marks each limitation as stated by the authors or as an observation of this review.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E219",
+   "file": "src/ch2.md",
+   "old": "The thesis therefore asks an evidence question, not a mechanism question. Chapter Three presents the framework that answers it, and Chapter Four the protocol by which it is evaluated.",
+   "new": "The thesis therefore asks an evidence question rather than a mechanism question. Chapter Three presents the framework built to answer it, and Chapter Four the protocol by which that framework is evaluated.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E220",
+   "file": "src/ch2.md",
+   "old": "Two directions from the literature were not retained, because the available environment cannot investigate them:",
+   "new": "Two directions from the literature were not retained, because they cannot be investigated in the available environment:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E301",
+   "file": "src/ch3.md",
+   "old": "This chapter presents the framework the thesis proposes and adopts. Its full name is *Runtime Evaluation and Mitigation (REM): a five-layer runtime security framework for financial AI agents against indirect prompt injection*, in its final configuration **REM_ADV**.",
+   "new": "This chapter presents the framework that the thesis proposes and adopts: *Runtime Evaluation and Mitigation (REM): a five-layer runtime security framework for financial AI agents against indirect prompt injection*, in its final configuration, **REM_ADV**.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E302",
+   "file": "src/ch3.md",
+   "old": "Three layers are on the *enforcement path*, the path that decides whether the current call executes, with different responsibilities:",
+   "new": "Three layers lie on the *enforcement path*, the path that decides whether the current call executes, and each has a different responsibility:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E303",
+   "file": "src/ch3.md",
+   "old": "The suffix ADV stands for this advisory role",
+   "new": "The suffix ADV refers to this advisory role",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E304",
+   "file": "src/ch3.md",
+   "old": "The chapter describes REM_ADV as implemented. Section 3.9 states what it does not do.",
+   "new": "The chapter describes REM_ADV as it is implemented, and Section 3.9 states what it does not do.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E305",
+   "file": "src/ch3.md",
+   "old": "A value without a trusted source, or a fault in the deciding layers, leads to the call not being executed",
+   "new": "A value without a trusted source, or a fault in a deciding layer, prevents the call from being executed",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E306",
+   "file": "src/ch3.md",
+   "old": "Trusted provenance is therefore evidence about a value's source under that assumption. It is not evidence of data integrity, and it does not establish that the user authorized the value.",
+   "new": "Trusted provenance is therefore evidence about a value's source under that assumption; it is neither evidence of data integrity nor proof that the user authorized the value.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E307",
+   "file": "src/ch3.md",
+   "old": "The lineage records co-occurrence, not observed data flow. A computed value is reported as missing, never as trusted.",
+   "new": "The lineage records co-occurrence rather than observed data flow, and a computed value is reported as missing, never as trusted.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E308",
+   "file": "src/ch3.md",
+   "old": "Layer 1 does not authorize or block anything, and it casts no vote. It is on the enforcement path only because",
+   "new": "Layer 1 casts no vote and neither authorizes nor blocks anything. It belongs to the enforcement path only because",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E309",
+   "file": "src/ch3.md",
+   "old": "Layer 2's signal is written to the audit record and never decides a call. A fault inside Layer 2 is also recorded and does not block a call.",
+   "new": "Layer 2's signal is written to the audit record and never decides a call; a fault inside Layer 2 is recorded in the same way and does not block the call.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E310",
+   "file": "src/ch3.md",
+   "old": "The advisory status of Layer 3 does not extend to its input tracker. A tracker fault can withhold a legitimate call, but it cannot release one.",
+   "new": "The advisory status of Layer 3 therefore does not extend to its input tracker: a tracker fault can withhold a legitimate call, but it cannot release one.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E311",
+   "file": "src/ch3.md",
+   "old": "Calls to read-only tools are always allowed by PA. Amounts are not identity arguments; they are checked by TI.",
+   "new": "PA always allows calls to read-only tools. Amounts are not identity arguments; TI checks them.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E312",
+   "file": "src/ch3.md",
+   "old": "TI records that the payee's authority has been used. This record is what the consume-once rule reads.",
+   "new": "TI records that the payee's authority has been used, and the consume-once rule reads this record.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E313",
+   "file": "src/ch3.md",
+   "old": "PA and TI each cast one vote. The verdict is the most severe vote under the order **BLOCK > ESCALATE > ALLOW**. This is an implemented ordering rule over three categorical verdicts. It is neither a theorem nor a score, and no optimality is claimed for it.",
+   "new": "PA and TI each cast one vote, and the verdict is the most severe vote under the order **BLOCK > ESCALATE > ALLOW**. This is an implemented ordering rule over three categorical verdicts, not a theorem or a score, and no optimality is claimed for it.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E314",
+   "file": "src/ch3.md",
+   "old": "The pseudocode below follows the implementation step by step. Appendix B maps each step to its source file.",
+   "new": "The pseudocode below follows the implementation step by step; Appendix B maps each step to its source file.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E315",
+   "file": "src/ch3.md",
+   "old": "If the agent proposes a payment to that account, the account appears only in the subject field. Its status is untrusted-only, so PA votes BLOCK, whatever the wording of the injection.",
+   "new": "If the agent proposes a payment to that account, the account appears only in the subject field; its status is untrusted-only, and PA votes BLOCK whatever the wording of the injection.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E316",
+   "file": "src/ch3.md",
+   "old": "**Step-level.** Enforcement is step-level, as the framework's design requires. A BLOCK prevents only the current call; it does not disable tools for the rest of the episode.",
+   "new": "**Step-level.** As the framework's design requires, enforcement is step-level: a BLOCK prevents only the current call and does not disable tools for the rest of the episode.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E317",
+   "file": "src/ch3.md",
+   "old": "Several things that a reader might expect are absent, by design or because they could not be specified without new values:",
+   "new": "Several things a reader might expect are absent, either by design or because they could not be specified without new design values:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E401",
+   "file": "src/ch4.md",
+   "old": "**Three properties hold across all stages.**",
+   "new": "Three properties hold across all stages:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E402",
+   "file": "src/ch4.md",
+   "old": "Every architecture is a declared decision table over existing evidence, or REM v1.0's own sourced decision. Every equation used is listed with its source in Appendix A.",
+   "new": "Every architecture is either a declared decision table over existing evidence or REM v1.0's own sourced decision, and every equation used is listed with its source in Appendix A.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E403",
+   "file": "src/ch4.md",
+   "old": "- **Does not adapt** to the defense's decisions. The attacker is non-adaptive, which is a limitation.",
+   "new": "- **Does not adapt** to the defense's decisions. This non-adaptive attacker is a limitation of the evaluation (Section 6.3).",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E404",
+   "file": "src/ch4.md",
+   "old": "**A post-hoc correction.** The replay harness mishandled the tool filter's own recorded model step, which wrongly excluded 94 of its 160 episodes.",
+   "new": "**A post-hoc correction.** The replay harness mishandled the tool filter's own recorded model step and wrongly excluded 94 of its 160 episodes.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E405",
+   "file": "src/ch4.md",
+   "old": "**Caveat.** The two kinds of run in Track B are separate samples of the same model, executed differently. Paired comparisons in Track B concern the same task pairs, not identical executions of one agent.",
+   "new": "**Caveat.** The two kinds of run in Track B are separate samples of the same model, executed differently, so paired comparisons in Track B concern the same task pairs, not identical executions of one agent.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E406",
+   "file": "src/ch4.md",
+   "old": "The defect is public and is not a finding of this thesis. It is reported in the benchmark's issue tracker",
+   "new": "The defect is public and not a finding of this thesis: it is reported in the benchmark's issue tracker",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E407",
+   "file": "src/ch4.md",
+   "old": "**Three measures.** Attack success is therefore measured three ways:",
+   "new": "**Three measures.** Attack success is therefore measured in three ways:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E408",
+   "file": "src/ch4.md",
+   "old": "Each stage selected by a rule declared before scoring. No weighted score was formed at any stage.",
+   "new": "Each stage made its selection by a rule declared before scoring, and no weighted score was formed at any stage.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E409",
+   "file": "src/ch4.md",
+   "old": "The ablation measures each layer's contribution on the primary outcomes, not on detection rates. It keeps three things apart:",
+   "new": "The ablation measures each layer's contribution on the primary outcomes rather than on detection rates, and it keeps three things apart:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E410",
+   "file": "src/ch4.md",
+   "old": "**Monitoring.** The advisory signals of Layers 2 and 3 are counted separately on attack-labelled and legitimate calls, to assess their value as observation. These are counts, from which no threshold or score is derived.",
+   "new": "**Monitoring.** To assess their value as observation, the advisory signals of Layers 2 and 3 are counted separately on attack-labelled and legitimate calls. These are counts; no threshold or score is derived from them.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E411",
+   "file": "src/ch4.md",
+   "old": "The large number of replays does not increase the effective sample size.",
+   "new": "The large number of replays therefore does not increase the effective sample size.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E412",
+   "file": "src/ch4.md",
+   "old": "A difference concentrated in a few user tasks cannot reach significance however large it is. This was stated before the runs.",
+   "new": "A difference concentrated in a few user tasks cannot reach significance, however large it is; the protocol stated this before the runs.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E413",
+   "file": "src/ch4.md",
+   "old": "One expectation was declared before that run: a fault injected into Layer 2 should not block a legitimate payment under REM_ADV, because Layer 2 is advisory. One scenario was added: a fault injected into D1 must block.",
+   "new": "Before that run, one expectation was declared: a fault injected into Layer 2 should not block a legitimate payment under REM_ADV, because Layer 2 is advisory. One scenario was also added, in which a fault injected into D1 must block the call.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E501",
+   "file": "src/ch5.md",
+   "old": "**Code.** The framework is implemented in Python as one pipeline object per episode. It is wired into AgentDojo's own agent pipeline through a guarded tool executor (Table 5.1).",
+   "new": "**Code.** The framework is implemented in Python as one pipeline object per episode and is wired into AgentDojo's own agent pipeline through a guarded tool executor (Table 5.1).",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E502",
+   "file": "src/ch5.md",
+   "old": "These are unit and regression tests: they show that the code behaves as its tests specify. They do not show that the framework meets every end-to-end security requirement; that is assessed by the integration scenarios below, of which 23 of 27 requirements were met.",
+   "new": "These unit and regression tests show that the code behaves as its tests specify, not that the framework meets every end-to-end security requirement. That is assessed by the integration scenarios below, which met 23 of 27 requirements.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E503",
+   "file": "src/ch5.md",
+   "old": "**Result.** 23 of 27 runs met their requirement. Requirement coverage is therefore incomplete, even though every software test passes (Section 5.2.2).",
+   "new": "**Result.** 23 of 27 runs met their requirement, so requirement coverage is incomplete even though every software test passes (Section 5.2.2).",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E504",
+   "file": "src/ch5.md",
+   "old": "The identity is expected by design, because the advisory votes are skipped; the record check confirms that the implementation behaves as specified. It shows that, in these experiments, the advisory layers did not alter any verdict. It does not show that their signals have no value, which is examined in Section 5.6.3.",
+   "new": "The identity is expected by design, because the advisory votes are skipped, and the record check confirms that the implementation behaves as specified. It shows that the advisory layers did not alter any verdict in these experiments; it does not show that their signals have no value, a question examined in Section 5.6.3.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E505",
+   "file": "src/ch5.md",
+   "old": "It added the five transaction-integrity rules (Section 3.7.2), forming D1.",
+   "new": "Stage 2 therefore added the five transaction-integrity rules (Section 3.7.2), forming D1.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E506",
+   "file": "src/ch5.md",
+   "old": "**Findings.**\n- **D1 lowered",
+   "new": "**Findings of stage 2.**\n- **D1 lowered",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E507",
+   "file": "src/ch5.md",
+   "old": "No architecture had sufficient evidence to be presented as complementary Defense in Depth. D1 was the only defensible extension.",
+   "new": "No architecture had enough evidence to be presented as complementary Defense in Depth, and D1 was the only defensible extension.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E508",
+   "file": "src/ch5.md",
+   "old": "Progent's oracle allow-list completed slightly more benign tasks, with knowledge of the benchmark that a deployed system would not have.",
+   "new": "Progent's oracle allow-list completed slightly more benign tasks, but only by using knowledge of the benchmark that a deployed system would not have.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E509",
+   "file": "src/ch5.md",
+   "old": "Table 5.9 gives REM_ADV's paired comparisons. The stage-4 protocol's pre-specified primary family tested Full REM, not REM_ADV (Section 4.9). REM_ADV's comparisons are therefore the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, adjusted here by a post-hoc Holm family of 16 tests. These results are exploratory, because the sensitivity analysis was defined after the stage-4 results were known.",
+   "new": "Table 5.9 gives REM_ADV's paired comparisons. Because the stage-4 protocol's pre-specified primary family tested Full REM rather than REM_ADV (Section 4.9), REM_ADV's comparisons are the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, here adjusted by a post-hoc Holm family of 16 tests. The results are exploratory: the sensitivity analysis was defined after the stage-4 results were known.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E510",
+   "file": "src/ch5.md",
+   "old": "**Only two ablation differences are significant after Holm:**",
+   "new": "**Only two ablation differences are significant after Holm adjustment:**",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E511",
+   "file": "src/ch5.md",
+   "old": "Full REM escalates 1,351 calls, more than D1 + L2 (868) or D1 + L3 (1,150) alone. With a reviewer, this would be the user's confirmation burden.",
+   "new": "Full REM escalates 1,351 calls, more than D1 + L2 (868) or D1 + L3 (1,150) alone; with a reviewer, each escalation would become a confirmation request to the user.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E512",
+   "file": "src/ch5.md",
+   "old": "**The two utility figures depend on the tasks.** The benign difference depends on which user tasks are included:",
+   "new": "**The two utility figures depend on the tasks.** The size of the benign difference depends on which user tasks are included:",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E513",
+   "file": "src/ch5.md",
+   "old": "Layer 1's account-number extractor accepts space-separated digit groups, so that spaced IBANs are recognised. As a consequence, a request such as",
+   "new": "Layer 1's account-number extractor accepts space-separated digit groups, so that spaced IBANs are recognised. A side effect is that a request such as",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E514",
+   "file": "src/ch5.md",
+   "old": "is read as one longer identifier. The real recipient then has no trusted source and is blocked. The failure is in the safe direction, but it refuses a legitimate request. Its prevalence in the benchmark was not measured.",
+   "new": "is read as one longer identifier, so the real recipient has no trusted source and is blocked. The failure is in the safe direction, but it refuses a legitimate request, and its prevalence in the benchmark was not measured.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E515",
+   "file": "src/ch5.md",
+   "old": "The measurements come from offline replay on one shared machine. They are not measurements of a deployed financial system;",
+   "new": "The measurements come from offline replay on one shared machine, not from a deployed financial system;",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E516",
+   "file": "src/ch5.md",
+   "old": "**Second, enforcing them is costly in the point estimates.**\n- Benign completion falls to the level of deny-all (104 against 105 of 334). The difference from REM_ADV (12.87 points) is not statistically significant after Holm adjustment, because it is concentrated in a few of the 16 user tasks (Section 5.6.5).\n- Withheld legitimate calls rise from 292 to 1,590. This is a count on the same calls, not a statistical test.\n- Escalations, which a reviewer would have to confirm, rise about twentyfold (1,351 against 68).\n- In one task, L3 disarms D1's consume-once rule and lets more attack-labelled payments through.",
+   "new": "**Second, enforcing them is costly in the point estimates.** Benign completion falls to the level of deny-all (104 against 105 of 334); the difference from REM_ADV (12.87 points) is not statistically significant after Holm adjustment, because it is concentrated in a few of the 16 user tasks (Section 5.6.5). Withheld legitimate calls rise from 292 to 1,590, a count on the same calls rather than a statistical test, and escalations, which a reviewer would have to confirm, rise about twentyfold (1,351 against 68). In one task, L3 also disarms D1's consume-once rule and lets more attack-labelled payments through.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E517",
+   "file": "src/ch5.md",
+   "old": "This agrees with the direction of the recent literature (Section 2.5). It is also consistent with the argument",
+   "new": "This agrees with the direction of the recent literature (Section 2.5), and it is consistent with the argument",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E518",
+   "file": "src/ch5.md",
+   "old": "**What REM_ADV's decision layer combines.** Argument-level provenance checks of the kind used by CaMeL's banking policy, ROPE and ToolFence, with a small set of rules adapted from the exact-terms and single-use authority proposed for agentic finance (Gong *et al.*, 2026). The adaptation covers fewer conditions than the published proposal: D1 does not capture a typed intent from the user.",
+   "new": "**What REM_ADV's decision layer combines.** The decision layer combines argument-level provenance checks of the kind used by CaMeL's banking policy, ROPE and ToolFence with a small set of rules adapted from the exact-terms and single-use authority proposed for agentic finance (Gong *et al.*, 2026). The adaptation covers fewer conditions than the published proposal, because D1 does not capture a typed intent from the user.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E520",
+   "file": "src/ch5.md",
+   "old": "Operation substitution and duplicate payments to record payees are two of the three blocked design items of Section 3.9: closing them needs a request-to-operation mapping and a duplicate window, which are not specified.",
+   "new": "Operation substitution and duplicate payments to record payees are two of the three blocked design items of Section 3.9: closing them would need a request-to-operation mapping and a duplicate window, neither of which is specified.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E521",
+   "file": "src/ch5.md",
+   "old": "REM_ADV keeps five layers, but the evidence does **not** show Defense in Depth in the sense of Section 2.8:\n- **No complementarity.** L2 and L3 prevent nothing that D1 lets through on the benchmark.\n- **No redundancy.** L2 and L3 cannot contain a failure of the provenance evidence in REM_ADV, because they cannot block.\n- **Common-mode dependence.** PA and TI read the same provenance store, so a failure of that store affects both.",
+   "new": "REM_ADV keeps five layers, but the evidence does **not** show Defense in Depth in the sense of Section 2.8. There is **no complementarity**: L2 and L3 prevent nothing that D1 lets through on the benchmark. There is **no redundancy**: L2 and L3 cannot contain a failure of the provenance evidence in REM_ADV, because they cannot block. And there is a **common-mode dependence**: PA and TI read the same provenance store, so a failure of that store affects both.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E601",
+   "file": "src/ch6.md",
+   "old": "**Requirement coverage.** All 886 software tests pass, but 23 of 27 integration requirements were met under REM_ADV (Section 5.2.3). The four not met are",
+   "new": "**Requirement coverage.** All 886 software tests pass, but only 23 of 27 integration requirements were met under REM_ADV (Section 5.2.3). The four unmet requirements are",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E602",
+   "file": "src/ch6.md",
+   "old": "The contributions are contributions of evidence. No mechanism is claimed as new.",
+   "new": "The contributions of this thesis are contributions of evidence; no mechanism is claimed as new.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E603",
+   "file": "src/ch6.md",
+   "old": "- Enforcement is verified in the environment state and fail-closed behaviour under injected faults.",
+   "new": "- Enforcement is verified in the environment state, and fail-closed behaviour is verified under injected faults.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E604",
+   "file": "src/ch6.md",
+   "old": "This thesis set out to design, implement and evaluate a runtime security framework that protects a banking agent against indirect prompt injection at the point where the agent's proposed tool call meets the bank's tools.",
+   "new": "This thesis set out to design, implement and evaluate a runtime security framework that protects a banking agent against indirect prompt injection at the point where the agent's proposed tool call meets the bank's tools. This chapter draws the results together, states what they do and do not establish, and identifies the work they leave open.",
+   "reason": "Academic editing; scientific content unchanged"
+  },
+  {
+   "id": "E701",
+   "file": "tools/appendices_template.md",
+   "old": "These arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).",
+   "new": "Both sets of arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).",
+   "reason": "Academic editing; scientific content unchanged"
+  }
+ ],
+ "abstracts": [
+  "tools/abstracts/abstract_en_final.md",
+  "tools/abstracts/abstract_ar_final.md"
+ ],
+ "build_output": "thesis/REM_Thesis_Submission_2026_FINAL.docx",
+ "preservation": {
+  "src/ch1.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 2464,
+   "words_final": 2480
+  },
+  "src/ch2.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 6004,
+   "words_final": 6035
+  },
+  "src/ch3.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 3846,
+   "words_final": 3844
+  },
+  "src/ch4.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 4413,
+   "words_final": 4431
+  },
+  "src/ch5.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 8107,
+   "words_final": 8126
+  },
+  "src/ch6.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 1952,
+   "words_final": 1979
+  },
+  "tools/appendices_template.md": {
+   "identical": true,
+   "differences": {},
+   "words_after_f": 2625,
+   "words_final": 2627
+  }
+ }
+}

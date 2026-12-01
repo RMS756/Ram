@@ -135,7 +135,7 @@ REFS = [
          details="24(3), 45–77", doi="10.2753/MIS0742-1222240302", type="journal", level="M", verified_by="Crossref (earlier audit)",
          cite="Peffers et al. (2007)"),
     dict(key="platt2000", authors=["Platt, J. C."], year="2000",
-         title="Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods",
+         title="Probabilities for SV machines",
          venue="Advances in Large-Margin Classifiers", details="A. J. Smola, P. Bartlett, B. Schölkopf and D. Schuurmans (Eds.), MIT Press, 61–74",
          doi="10.7551/mitpress/1113.003.0008", type="chapter", level="M",
          verified_by="Crossref (registered chapter title 'Probabilities for SV Machines'; printed title not checked)", cite="Platt (2000)"),

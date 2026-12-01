@@ -126,6 +126,18 @@ Full report: `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`. Evidence base: the frozen
 
 **Revised edition:** `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`, 140 pages (123 excluding appendices). Every check passes (`16_FINAL_VALIDATION_REPORT.md`) except PDF fonts.
 
+## Final-submission round (against `9dc4047`)
+
+Report: `12_FINAL_SCIENTIFIC_INTEGRITY_AUDIT.md`, Part B. Edition: `thesis/REM_Thesis_Submission_2026_FINAL.docx` (144 pages; 126 excluding appendices).
+
+- **Stage 4:** classified in §4.1 as a development-informed re-evaluation of previously used recordings, neither independent nor confirmatory. A check of all published banking recordings found no unused population with a financial injection goal, so no independent evaluation could be run.
+- **Disputed episode:** the trace shows the agent never received the injected text, which is why M3 excludes it. The previous round's "requested transaction" explanation was wrong and is corrected. Table C.10 gives M1/M2/M3 by population and by unique recording.
+- **Track B:** the tool-boundary arms' Track B results are a subset of P1. This is now disclosed.
+- **Writing:** both abstracts were rewritten, and 85 editing changes were made with an automatic preservation check.
+- **References:** 25 Crossref DOIs re-verified. The Platt (2000) title was corrected; the DRIFT author name is flagged for a manual check.
+- **Checks:** 886 tests and 29 audit claims pass, as do all formatting checks except PDF fonts.
+- **Placeholders:** 15, after a logo placeholder was added to the Arabic abstract as guide item 11 requires.
+
 ## Readiness (two separate verdicts)
 
 **A. Academic and defense readiness: READY WITH DISCLOSED LIMITATIONS.**
@@ -143,7 +155,7 @@ Limitations that remain by design and cannot be fixed by editing:
 | Blocker | Severity | Owner |
 |---|---|---|
 | PDF fonts not compliant (`verify_pdf_fonts.py` exit 1; fonts not installed in this environment) | Critical | Student: export from Microsoft Word |
-| 14 administrative placeholders: logo (2), degree title, month and year, defense date, 3 committee names, 5 ranks and specializations, acknowledgement | Critical | Student, Faculty |
+| 15 administrative placeholders: logo (3), degree title, month and year, defense date, 3 committee names, 5 ranks and specializations, acknowledgement | Critical | Student, Faculty |
 | Confirmation of supervisor names and titles ("Husam" or "Hussam") and of the Arabic name «روان اللحام» | Major | Student |
 | Faculty confirmations (abstract word counting, numbering style, Heading 3 size, "2026a/b", Arabic-abstract logo, acknowledgement optional?) | Minor | Faculty |
 | Printing and deposit requirements (binding, CDs, CV, scanned pages, authorization, library form) | Required at submission | Student |

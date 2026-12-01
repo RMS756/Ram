@@ -143,7 +143,7 @@ Peffers, K., Tuunanen, T., Rothenberger, M. A., and Chatterjee, S. (2007). A des
 :::
 
 ::: {custom-style="Reference"}
-Platt, J. C. (2000). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods, **Advances in Large-Margin Classifiers**, A. J. Smola, P. Bartlett, B. Schölkopf and D. Schuurmans (Eds.), MIT Press, 61–74. https://doi.org/10.7551/mitpress/1113.003.0008
+Platt, J. C. (2000). Probabilities for SV machines, **Advances in Large-Margin Classifiers**, A. J. Smola, P. Bartlett, B. Schölkopf and D. Schuurmans (Eds.), MIT Press, 61–74. https://doi.org/10.7551/mitpress/1113.003.0008
 :::
 
 ::: {custom-style="Reference"}

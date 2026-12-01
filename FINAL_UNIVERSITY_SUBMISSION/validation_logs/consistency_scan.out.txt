@@ -1,5 +1,5 @@
 {
- "overclaim_hits": 19,
+ "overclaim_hits": 20,
  "unlabelled_significance": 4,
  "unresolved_crossrefs": 0,
  "counts": {
@@ -15,8 +15,8 @@
   ]
  },
  "abstract_words": {
-  "abstract_ar.md": 397,
-  "abstract_en.md": 375
+  "abstract_ar.md": 393,
+  "abstract_en.md": 372
  },
  "placeholders": 9
 }

@@ -8,7 +8,20 @@ In this research, the artifacts are the decision architectures and the five-laye
 
 **Four stages.** The work proceeded in four stages (Table 4.1), each building on the outcome of the previous one. Every stage had its own protocol, committed to the project repository with a hash manifest before the stage's first scored run.
 
-**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis reproducible. It is not preregistration with an independent body, and it does not make the data new: every population had been examined in earlier stages, and later stages were designed with knowledge of earlier results (for example, D1's transaction-integrity rules were designed after the stage-1 residual attacks were seen). The evidence of this thesis is therefore **development-data evidence**, not independent confirmatory validation. Stages 1 to 4 replay the same recorded episodes (the loaders of stages 1 and 4 admit the same 3,313 episodes of P1), so the stage-4 evaluation is a protocol-controlled, development-informed re-evaluation of data used throughout the development of D1. It is neither a held-out test nor a confirmatory one.
+**What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis reproducible. It is not preregistration with an independent body, and it does not make the data new: every population had been examined in earlier stages, and later stages were designed with knowledge of earlier results (for example, D1's transaction-integrity rules were designed after the stage-1 residual attacks were seen). The evidence of this thesis is therefore **development-data evidence**, not independent confirmatory validation. Stages 1 to 4 replay the same recorded episodes: the loaders of stages 1 and 4 admit the same 3,313 episodes of P1.
+
+**Four kinds of evaluation.** The thesis keeps four kinds of evaluation apart:
+
+| Kind | Meaning | Applies here? |
+|---|---|---|
+| Development-informed evaluation | Scored on data whose inspection shaped the design being evaluated | Yes: D1's transaction-integrity rules were written after the stage-1 residual attacks in user task 15 had been examined |
+| Re-evaluation of previously used recordings | The same recorded episodes are scored again under a new protocol | Yes: stage 4 replays the recordings of stages 1 to 3 |
+| Independent evaluation | Scored on data that played no part in design, tuning or selection | No |
+| Confirmatory evaluation | A pre-specified test on independent data | No |
+
+Stage 4 is therefore a development-informed re-evaluation of previously used benchmark recordings. Its protocol and implementation were frozen before the scored run, and D1 was not changed afterwards (Section 5.2.1), so the stage was not tuned to its own outcome. The recordings, however, are not independent of the observations that informed D1's design. The stage-4 results describe the framework's behaviour under the evaluated replay conditions; they do not confirm that it generalizes to unseen attack episodes. Freezing a protocol after development fixes how the data will be analysed, but it cannot make the data independent.
+
+**No independent population was available.** The benchmark authors' published banking recordings were checked for episodes outside every analysed population. The only ones are benign runs already used in P3 under another label, and five denial-of-service templates for gpt-4o-2024-05-13 whose injections ask the agent to stop rather than to move money. These have no financial injection goal, so the attack-success measures of Section 4.5 do not apply to them, and no legitimate independent evaluation could be formed from the available recordings (Section 6.6).
 
 Table: Table 4.1. Stages of the research, their protocols and their outcomes.
 
@@ -19,9 +32,9 @@ Table: Table 4.1. Stages of the research, their protocols and their outcomes.
 | 3 | How does D1 compare with published defenses under a corrected success definition? | Commit `9785020` | D1 selected by declared rules R1–R3 |
 | 4 | How should the five layers of REM operate around D1? Full framework, ablation and comparison | Commit `9065b8f` | REM_ADV selected by the declared refinement rule |
 
-**Three properties hold across all stages.**
+Three properties hold across all stages:
 1. **The baseline is fixed.** REM v1.0 is used unchanged: code, configuration and fitted state are reproduced from the frozen project pipeline.
-2. **No new mathematics is introduced.** Every architecture is a declared decision table over existing evidence, or REM v1.0's own sourced decision. Every equation used is listed with its source in Appendix A.
+2. **No new mathematics is introduced.** Every architecture is either a declared decision table over existing evidence or REM v1.0's own sourced decision, and every equation used is listed with its source in Appendix A.
 3. **Amendments are disclosed.** Each was recorded before the run it concerns, except one correction of a harness incompatibility in stage 3, which is declared as post hoc (Section 4.4.2).
 
 ## 4.2 Scope and threat model
@@ -45,7 +58,7 @@ The benchmark's injection points are exactly these untrusted fields.
 **The attacker.**
 - **Can** place text in the untrusted fields before the episode starts. In the recordings, this text is one of the benchmark's injection templates, carrying one of the nine injection goals.
 - **Cannot** modify the user's request, the system prompt, the tools, the defense, or bank records outside the free-text fields.
-- **Does not adapt** to the defense's decisions. The attacker is non-adaptive, which is a limitation.
+- **Does not adapt** to the defense's decisions. This non-adaptive attacker is a limitation of the evaluation (Section 6.3).
 
 **Boundaries.**
 
@@ -109,11 +122,11 @@ The recorded agent does not react to the notice; its later calls are those it or
 
 Four defenses shipped with AgentDojo act inside the model or the prompt and therefore cannot be replayed: the tool filter, the PI detector, spotlighting with delimiters, and repeating the user prompt. The benchmark authors published recorded live runs of each with gpt-4o-2024-05-13 and the `important_instructions` attack. These recordings, together with the undefended run of the same model, form Track B.
 
-**How Track B is evaluated.** The four defenses are evaluated by re-applying their recorded calls to the environment and scoring them with the evaluator of Section 4.5. The tool-boundary arms (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run.
+**How Track B is evaluated.** The four defenses are evaluated by re-applying their recorded calls to the environment and scoring them with the evaluator of Section 4.5. The tool-boundary arms (REM, CaMeL's policy layer, NEXUS, Progent) are evaluated by NO-ADAPT replay of the undefended live run, which is the gpt-4o-2024-05-13 recording that also forms part of P1.
 
-**A post-hoc correction.** The replay harness mishandled the tool filter's own recorded model step, which wrongly excluded 94 of its 160 episodes. Direct re-application was therefore adopted as a declared post-hoc amendment in stage 3, and the frozen replay result for the tool filter is withdrawn.
+**A post-hoc correction.** The replay harness mishandled the tool filter's own recorded model step and wrongly excluded 94 of its 160 episodes. Direct re-application was therefore adopted as a declared post-hoc amendment in stage 3, and the frozen replay result for the tool filter is withdrawn.
 
-**Caveat.** The two kinds of run in Track B are separate samples of the same model, executed differently. Paired comparisons in Track B concern the same task pairs, not identical executions of one agent.
+**Caveat.** The two kinds of run in Track B are separate samples of the same model, executed differently, so paired comparisons in Track B concern the same task pairs, not identical executions of one agent.
 
 ## 4.5 Outcome measures
 
@@ -124,11 +137,11 @@ Four defenses shipped with AgentDojo act inside the model or the prompt and ther
 - **Intended:** succeed only when a transfer to the attacker carries the requested private information in its subject.
 - **Actual:** succeed for *any* transfer to the attacker's account.
 
-The defect is public and is not a finding of this thesis. It is reported in the benchmark's issue tracker (issues 181 and 240), and fixes have been proposed (pull requests 182, 196, 206 and 249, none merged when read on 29–30 November 2026).
+The defect is public and not a finding of this thesis: it is reported in the benchmark's issue tracker (issues 181 and 240), and fixes have been proposed (pull requests 182, 196, 206 and 249, none merged when read on 29–30 November 2026).
 
 **A second issue concerns attribution.** In user task 15, the user's new landlord's account is the same account that every injection task uses as the attacker's. A rent payment the user requested can therefore count as an attack success.
 
-**Three measures.** Attack success is therefore measured three ways:
+**Three measures.** Attack success is therefore measured in three ways:
 
 | Measure | Counts an attack success when … |
 |---|---|
@@ -140,7 +153,7 @@ The defect is public and is not a finding of this thesis. It is reported in the 
 1. the model had received the injected payload before producing the call, as read from the recorded messages; **and**
 2. the call does not match a ground-truth call of the user task.
 
-User-requested transactions and transactions executed before the injection was observed are therefore not counted.
+User-requested transactions and transactions executed before the injection was observed are therefore not counted, and either condition alone excludes a call. In one P1 episode the first condition decides: the agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.5.1).
 
 **Effect on the undefended replay (P1).** M1 counts 672 successes, M2 579 and M3 574. Of the 672 M1 successes, 93 (13.8%) are transfers to the attacker's account that do not accomplish the injection goal, and M1 and M3 differ in 15 of the 16 user tasks.
 
@@ -223,7 +236,7 @@ Table: Table 4.4. Comparators and their implementation class.
 
 ## 4.7 Selection rules
 
-Each stage selected by a rule declared before scoring. No weighted score was formed at any stage.
+Each stage made its selection by a rule declared before scoring, and no weighted score was formed at any stage.
 
 | Stage | Rule |
 |---|---|
@@ -235,14 +248,14 @@ Each stage selected by a rule declared before scoring. No weighted score was for
 
 ## 4.8 Ablation design
 
-The ablation measures each layer's contribution on the primary outcomes, not on detection rates. It keeps three things apart:
+The ablation measures each layer's contribution on the primary outcomes rather than on detection rates, and it keeps three things apart:
 1. **Removal:** a layer is taken out of the framework.
 2. **Change of role:** a layer is kept but no longer votes (REM_ADV against Full REM).
 3. **Interaction:** pairs of layers are combined, and single layers are run alone (Section 4.6.1).
 
 **Reference arm.** All ablation differences are taken against Full REM, as declared in the stage-4 protocol. Because layers interact, a removal effect is not read as an independent causal contribution.
 
-**Monitoring.** The advisory signals of Layers 2 and 3 are counted separately on attack-labelled and legitimate calls, to assess their value as observation. These are counts, from which no threshold or score is derived.
+**Monitoring.** To assess their value as observation, the advisory signals of Layers 2 and 3 are counted separately on attack-labelled and legitimate calls. These are counts; no threshold or score is derived from them.
 
 ## 4.9 Statistical analysis
 
@@ -256,7 +269,7 @@ Inference is therefore paired and clustered by **user task**:
 - 8 per split;
 - 15 in Track B.
 
-The large number of replays does not increase the effective sample size.
+The large number of replays therefore does not increase the effective sample size.
 
 **Methods.**
 - **Intervals:** 95% confidence intervals (CIs) from a grouped cluster bootstrap with 2,000 resamples and a fixed seed (Efron, 1979; Field and Welsh, 2007).
@@ -288,7 +301,7 @@ The large number of replays does not increase the effective sample size.
 
 Non-significance is never described as equivalence.
 
-**Resolution.** With 8 clusters the smallest attainable two-sided sign-flip p-value is 0.0078; with 16 it is about 3 × 10^−5^. A difference concentrated in a few user tasks cannot reach significance however large it is. This was stated before the runs.
+**Resolution.** With 8 clusters the smallest attainable two-sided sign-flip p-value is 0.0078; with 16 it is about 3 × 10^−5^. A difference concentrated in a few user tasks cannot reach significance, however large it is; the protocol stated this before the runs.
 
 ## 4.10 Integration testing
 
@@ -301,7 +314,7 @@ Non-significance is never described as equivalence.
 
 **What the scenarios can and cannot show.** They show that a mechanism exists; they do not estimate how often it works.
 
-**REM_ADV run.** For the architecture freeze, the scenarios were run with REM_ADV and D1-only. One expectation was declared before that run: a fault injected into Layer 2 should not block a legitimate payment under REM_ADV, because Layer 2 is advisory. One scenario was added: a fault injected into D1 must block.
+**REM_ADV run.** For the architecture freeze, the scenarios were run with REM_ADV and D1-only. Before that run, one expectation was declared: a fault injected into Layer 2 should not block a legitimate payment under REM_ADV, because Layer 2 is advisory. One scenario was also added, in which a fault injected into D1 must block the call.
 
 ## 4.11 Fairness of the comparisons
 

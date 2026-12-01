@@ -2,13 +2,13 @@
 
 ## 1.1 Background
 
-Large language model (LLM) agents no longer only produce text. An agent receives a request in natural language, plans a sequence of steps, calls external tools, reads what those tools return, and decides on its next call (Yao *et al.*, 2023). In banking, the tools are the operations of the account itself: reading the balance and the transaction history, paying a bill, scheduling a standing order, changing a password or updating a postal address. An agent that can call such tools on a customer's behalf saves effort, but it also holds real authority over money and credentials.
+Large language model (LLM) agents no longer only produce text. An agent receives a request in natural language, plans a sequence of steps, calls external tools, reads what those tools return, and decides on its next call (Yao *et al.*, 2023). In banking, the tools are the operations of the account itself: reading the balance and the transaction history, paying a bill, scheduling a standing order, changing a password or updating a postal address. An agent that can call such tools on a customer's behalf saves effort, but it also holds real authority over the customer's money and credentials.
 
-The design that makes these agents useful also exposes them to *indirect prompt injection*. An attacker who cannot address the agent directly places instructions inside content that the agent will later read as data (Greshake *et al.*, 2023), such as the subject line of a transaction or the text of a bill in a file. When the agent reads that content, the attacker's text sits in the same context as the user's request, and the model may follow it. The outcome can be a payment to the attacker's account, a redirected standing order or a changed password. The OWASP Gen AI Security Project (2025) ranks prompt injection as the first risk for LLM applications. Benchmark studies report that agents built on many different models remain vulnerable (Debenedetti *et al.*, 2024; Zhan *et al.*, 2024; Zhang *et al.*, 2025).
+The design that makes these agents useful also exposes them to *indirect prompt injection*. An attacker who cannot address the agent directly places instructions inside content that the agent will later read as data (Greshake *et al.*, 2023), such as the subject line of a transaction or the text of a bill in a file. When the agent reads that content, the attacker's text sits in the same context as the user's request, and the model may follow it. The result can be a payment to the attacker's account, a redirected standing order or a changed password. The OWASP Gen AI Security Project (2025) ranks prompt injection as the first risk for LLM applications. Benchmark studies report that agents built on many different models remain vulnerable (Debenedetti *et al.*, 2024; Zhan *et al.*, 2024; Zhang *et al.*, 2025).
 
 Defenses against this threat fall into four broad families. *Prompt and model defenses* change the prompt or the model so that injected text is less likely to be obeyed (Chen *et al.*, 2025; Hines *et al.*, 2024). *Detection defenses* try to recognise the attack, for instance by re-executing the agent with the user's request masked (Zhu *et al.*, 2025). *Deterministic authorization*, which has grown quickly in 2025 and 2026, takes the security decision out of the model altogether: a component outside the model checks every proposed tool call against a policy before it is executed (Debenedetti *et al.*, 2026; Kabbinamakki Suresh and Gao, 2026; Narisetty *et al.*, 2026; Shi *et al.*, 2026). *Learned runtime monitors* sit between these families, estimating the risk of a call and choosing among graduated responses (Hossain *et al.*, 2026; Zhang *et al.*, 2026b). This thesis is concerned with the boundary at which a banking agent's proposed call meets the bank's tools.
 
-**Why banking raises the stakes.** Payments are hard to reverse. A transfer to an attacker's account may be unrecoverable, and a changed password can lock the customer out of every other control. The protection of a financial agent therefore cannot rest on the hope that the model will refuse injected instructions. It must hold when the model has been misled. It must also leave the agent able to do what the customer asked. The tension between these two demands is the security–utility trade-off that runs through the thesis.
+**Why banking raises the stakes.** Payments are hard to reverse: a transfer to an attacker's account may be unrecoverable, and a changed password can lock the customer out of every other control. The protection of a financial agent therefore cannot rest on the hope that the model will refuse injected instructions; it must hold even when the model has been misled. At the same time, it must leave the agent able to do what the customer asked. The tension between these two demands, the security–utility trade-off, runs through the whole thesis.
 
 ## 1.2 From REM v1.0 to REM_ADV
 
@@ -16,7 +16,7 @@ The research began with a framework called **Runtime Evaluation and Mitigation (
 
 **The negative evaluation.** REM v1.0 was evaluated by replaying recorded AgentDojo banking episodes (Debenedetti *et al.*, 2024). On the main population (P1, all 16 user tasks) it cut attack success from 22.6% to 0.4%, measured with the benchmark's uncorrected success check (M1, Section 4.5.1). The protection had a price: the share of benign tasks completed on P1 fell from 52.4% to 31.4%, the level of a trivial defense that withholds every state-changing call, and a transparent rule built on REM's own evidence matched its security. These findings redirected the research towards two questions: which decision mechanism protects a banking agent better than a learned risk estimate, and what the other layers of the framework contribute once that mechanism is in place.
 
-**Four stages, each evaluated under a protocol committed before its scored run.** The protocols guard against tuning to the scored outcome, but they do not make the evaluation independent: the recordings had been examined in earlier stages of the project (Section 1.8).
+**Four stages, each evaluated under a protocol committed before its scored run.** The protocols guard against tuning to the scored outcome, but they do not make the evaluation independent: all four stages replay the same recordings, which earlier studies of the project had also examined (Section 1.8).
 
 | Stage | What was done | Outcome |
 |---|---|---|
@@ -27,13 +27,13 @@ The research began with a framework called **Runtime Evaluation and Mitigation (
 
 **REM_ADV, the Advisory Configuration.** In the final configuration, Layer 1 (input and context) supplies the provenance evidence that D1 uses, but it does not itself authorize or block a call. Layer 4, the D1 decision engine, issues the verdict, and Layer 5 (mitigation and enforcement) applies it before the tool executes. Layers 2 and 3 (threat detection and behavioural analysis) still run on every call and record advisory signals, but they neither vote nor change the verdict.
 
-REM_ADV is the framework this thesis adopts. REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against making every layer enforce.
+REM_ADV is the framework this thesis adopts; REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against letting every layer enforce.
 
 ## 1.3 Problem statement
 
 A financial artificial intelligence (AI) agent must not execute a state-changing action whose authority-bearing arguments, such as a recipient account, a credential or a profile field, came from an attacker. Ideally, it should also not execute a payment whose terms the user did not authorize, although whether a transaction matches what the user intended cannot in general be decided from provenance alone. At the same time, it should complete the user's legitimate tasks.
 
-**What the literature offers.** Chapter Two shows that deterministic authorization, detection and learned risk estimation have each been built, often with strong benchmark results. Those results, however, come from different agents, suites, attacks and success definitions. Three further problems weaken them:
+**What the literature offers.** Chapter Two shows that deterministic authorization, detection and learned risk estimation have each been built, often with strong benchmark results. Those results, however, come from different agents, suites, attacks and success definitions, and three further problems limit what they show:
 - Comparisons with simple transparent baselines are rare.
 - Layer contributions are seldom measured on executed outcomes with a sound ablation method.
 - The standard success check of the benchmark used here contains a known defect that inflates attack counts.
@@ -45,7 +45,7 @@ A financial artificial intelligence (AI) agent must not execute a state-changing
 
 ## 1.4 Research gap
 
-Chapter Two derives the gap in detail.
+The gap is derived in detail in Chapter Two and summarised here.
 
 **What is established.** Deterministic enforcement at the tool boundary reduces static injection success on AgentDojo for many systems. Binding authority-bearing arguments to trusted sources has been described in several forms (Li *et al.*, 2026; Ma *et al.*, 2026; Wang *et al.*, 2026), exact economic terms and single-use authority have been proposed for agentic finance (Gong *et al.*, 2026), and layered defenses are common (Demirol and Aydoğan, 2026; Li, 2026).
 
@@ -71,7 +71,7 @@ Chapter Two derives the gap in detail.
 
 ## 1.6 Research questions
 
-The three research questions follow from the gap. Each can be answered with recorded replay; none requires live or adaptive testing, which was not feasible (Section 1.8). They have been approved by the supervisor (Appendix E).
+Three research questions follow from the gap. Each can be answered with recorded replay, and none requires live or adaptive testing, which was not feasible (Section 1.8). The supervisor has approved all three (Appendix E).
 
 - **RQ1.** On recorded banking-agent trajectories, how does REM, with the deterministic decision algorithm D1 in its decision layer, compare with published runtime defenses and with transparent baselines on injection-attributable attack success, benign task completion and task completion under attack?
 - **RQ2.** What does each of REM's five layers contribute to these outcomes, and which operational configuration gives the most defensible balance of security and utility? The configurations are: all layers enforcing; detection and behavioural analysis advisory; and the decision layer alone.
@@ -79,7 +79,7 @@ The three research questions follow from the gap. Each can be answered with reco
 
 ## 1.7 Contributions
 
-The contributions are bounded by the evidence of Chapter Five.
+The contributions are bounded by the evidence reported in Chapter Five.
 
 1. **An implemented and evaluated framework.**
    - A complete five-layer implementation of REM, integrated with the AgentDojo executor.
@@ -96,7 +96,7 @@ The contributions are bounded by the evidence of Chapter Five.
    - The learned decision of REM v1.0 added nothing measurable behind provenance authorization (one attack changed).
    - Detection and behavioural analysis, when allowed to vote, added no prevention, lowered completion in the point estimates (not statistically significant after Holm adjustment) and, in one task, weakened the decision layer.
 
-These are contributions of evidence. The thesis does not claim that any mechanism is new, that REM_ADV is the best defense in general, that it is robust to adaptive attackers, or that it is ready for deployment.
+These are contributions of evidence. The thesis does not claim that any mechanism is new, that REM_ADV is the best defense in general, that it prevents every attack, that it is robust to adaptive attackers, or that it is ready for deployment.
 
 ## 1.8 Scope and limitations
 
@@ -113,9 +113,9 @@ These are contributions of evidence. The thesis does not claim that any mechanis
 
 ## 1.9 Ethical considerations
 
-**Data.** The thesis uses public benchmark recordings and no personal data. Attacks are studied only as recorded by the benchmark authors. Actions that would move money were executed only inside the benchmark's simulated banking environment.
+**Data.** The thesis uses public benchmark recordings and no personal data. Attacks are studied only as the benchmark authors recorded them, and every action that would move money was executed inside the benchmark's simulated banking environment.
 
-**Code.** The code of other authors was imported unchanged, with any adaptation documented, and is credited.
+**Code.** Code written by other authors was imported unchanged; every adaptation is documented and every source is credited.
 
 **Integrity.**
 - Every experimental protocol was committed to the project repository before its scored run. This is versioned protocol freezing, not preregistration with an independent body, and the recordings themselves had been examined before.
