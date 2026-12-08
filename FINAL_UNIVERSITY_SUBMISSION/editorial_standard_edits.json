@@ -1,0 +1,196 @@
+{
+ "g_edits": [
+  {
+   "id": "G01",
+   "file": "src/ch1.md",
+   "old": "## 1.7 Contributions",
+   "new": "Table 1.1 traces each research question from the part of the gap it addresses to the method that answers it, the results that report the answer and the conclusion that states it. Later chapters refer back to it.\n\nTable: Table 1.1. Traceability of the research questions from gap to conclusion.\n\n| Question | Gap (Section 2.12) | Method (Chapter Four) | Results (Chapter Five) | Answer (Chapter Six) |\n|---|---|---|---|---|\n| RQ1 | G1: comparison under one corrected success definition | Sections 4.4, 4.5, 4.6.3 and 4.9 | Section 5.5; Tables 5.7 to 5.9; Table C.10 | Section 6.2 |\n| RQ2 | G2: contribution and role of each layer | Sections 4.6.1, 4.7 and 4.8 | Section 5.6; Tables 5.10 to 5.12 | Section 6.2 |\n| RQ3 | G3: stability and open attack classes | Sections 4.3 and 4.10 | Sections 5.7 and 5.8; Table 5.13; Tables C.7 to C.9 | Section 6.2 |\n\n## 1.7 Contributions",
+   "reason": "Traceability RQ -> gap -> method -> results -> answer made explicit (navigation table; only section and table references)"
+  },
+  {
+   "id": "G02",
+   "file": "src/ch1.md",
+   "old": "**REM_ADV, the Advisory Configuration.** In the final configuration",
+   "new": "Each stage answered the question that the previous one left open. Stage 1 replaced REM v1.0's learned decision; stage 2 addressed the residual attacks that remained under the selected provenance check; stage 3 placed the resulting algorithm among published defenses; and stage 4 settled how the other four layers should operate around it.\n\n**REM_ADV, the Advisory Configuration.** In the final configuration",
+   "reason": "Interpretation of the stage table: why the stages follow one another"
+  },
+  {
+   "id": "G03",
+   "file": "src/ch2.md",
+   "old": "### 2.6.2 Three difficulties that remain",
+   "new": "All three systems decide whether a value may be used by where it came from, which is the principle that REM's decision layer adopts (Chapter Three). They differ in how the trusted source is established: from the request and the user's own records (ROPE), from capabilities compiled from the authenticated request (ToolFence), or from an authorization graph built in a clean context (AuthGraph). The two systems that build their source of authority with a language model cannot be evaluated by replaying recorded calls, a constraint that recurs throughout this review.\n\n### 2.6.2 Three difficulties that remain",
+   "reason": "Synthesis after the argument-source table (content restated from the table and Table 2.1)"
+  },
+  {
+   "id": "G04",
+   "file": "src/ch2.md",
+   "old": "### 2.7.2 Two analyses that bound what such decisions can achieve",
+   "new": "These systems share one design choice: a learned or estimated component acts on the cases that deterministic rules do not settle. What the accessible evidence does not show is how much that component adds on executed actions. For NEXUS, the learned part's marginal effect on executed actions is not reported (Section 2.11.1), and the CASEL authors state that intervention effectiveness is assumed rather than measured. This is the question that RQ2 asks of REM v1.0's learned decision.\n\n### 2.7.2 Two analyses that bound what such decisions can achieve",
+   "reason": "Synthesis after the learned-decision table; links to RQ2"
+  },
+  {
+   "id": "G05",
+   "file": "src/ch2.md",
+   "old": "### 2.8.3 Complementarity, redundancy and observation",
+   "new": "Layering is therefore common, but evidence that each layer adds protection is not. Of the designs above, only Spotlight-Guard reports a component ablation, and it does so outside the financial setting; none reports whether a layer adds prevention on executed financial actions.\n\n### 2.8.3 Complementarity, redundancy and observation",
+   "reason": "Synthesis after the layered-designs table (Table 2.3, G2, records the non-financial setting)"
+  },
+  {
+   "id": "G06",
+   "file": "src/ch2.md",
+   "old": "### 2.11.1 Closer analysis of the four closest studies",
+   "new": "Read across its columns, Table 2.1 shows three things. Argument-level provenance and deterministic enforcement are widespread among the closest studies, so neither can be a contribution of this thesis. Many of these systems need a language model at decision time, which matters here because only a decision that needs no model can be evaluated by replaying recorded calls. And few studies combine a banking setting with a reported layer ablation; AIS does so only on fixtures. REM_ADV's row therefore differs not in any single mechanism but in combining these properties in one framework that can be evaluated by replay on the banking suite.\n\n### 2.11.1 Closer analysis of the four closest studies",
+   "reason": "Interpretation of Table 2.1"
+  },
+  {
+   "id": "G07",
+   "file": "src/ch2.md",
+   "old": "### 2.12.2 Directions not retained",
+   "new": "Each part of the gap corresponds to one research question (Section 1.6; Table 1.1): G1 to RQ1, G2 to RQ2 and G3 to RQ3. The planned methods in the last column are those that Chapter Four specifies.\n\n### 2.12.2 Directions not retained",
+   "reason": "Gap-to-RQ link stated after Table 2.3"
+  },
+  {
+   "id": "G22",
+   "file": "src/ch2.md",
+   "old": "**Static evaluation.** Most of the defenses above are evaluated on static benchmarks, in which a fixed set of injection attempts is replayed against the defense. Two weaknesses follow:\n\n1. Static evaluation does not measure robustness to an attacker who adapts to the defense (Narisetty *et al.*, 2026; Zhan *et al.*, 2025).\n2. A defense can score well by withholding actions, so security must be reported together with task completion (Yang *et al.*, 2026).",
+   "new": "**Static evaluation.** Most of the defenses above are evaluated on static benchmarks, in which a fixed set of injection attempts is replayed against the defense. This has two weaknesses: it does not measure robustness to an attacker who adapts to the defense (Narisetty *et al.*, 2026; Zhan *et al.*, 2025), and a defense can score well by withholding actions, so security must be reported together with task completion (Yang *et al.*, 2026).",
+   "reason": "Two-item list joined into one sentence (layout: keeps the Section 2.11 heading with its introduction); wording only"
+  },
+  {
+   "id": "G08",
+   "file": "src/ch3.md",
+   "old": "## 3.4 Layer 1: Input and Context",
+   "new": "Table 3.1 makes the division of responsibility explicit. Only Layers 4 and 5 can stop a call. Layer 1 determines what D1 can know, because D1 judges values only by the provenance that Layer 1 records. Layers 2 and 3 contribute to the audit record alone. The sections that follow describe the layers in the order in which a proposed call passes through them.\n\n## 3.4 Layer 1: Input and Context",
+   "reason": "Interpretation of Table 3.1; L1 not described as authorizing, L2/L3 not voting"
+  },
+  {
+   "id": "G09",
+   "file": "src/ch3.md",
+   "old": "D1 has two parts. **Provenance authorization (PA)**",
+   "new": "**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0's learned decision, a consequence-tier decision table, and a detection-centric rule. Placed behind the provenance check, the learned decision changed one attack, and pattern-based detection lost much of its security when the injection was paraphrased (Section 5.3). The decision layer was therefore built from declared rules over provenance. The cost of this choice is that D1 can decide only what its rules express: it checks the sources of identity arguments and a small set of terms, not the user's intent (Section 3.9).\n\nD1 has two parts. **Provenance authorization (PA)**",
+   "reason": "Design decision: problem, alternatives, evidence, cost (all from Sections 1.2, 4.6.2, 5.3, 3.9)"
+  },
+  {
+   "id": "G10",
+   "file": "src/ch3.md",
+   "old": "### 3.7.3 Composition",
+   "new": "**Why some rules block and others escalate.** The two rules that vote BLOCK concern values with no trusted source at all: an amount found only in untrusted content, or a currency without a trusted source. The three rules that vote ESCALATE concern recipients that do have a trusted source, in the user's records or in the request, but whose use raises a doubt that the user could resolve by confirming the payment. Because no reviewer exists in this thesis, both verdicts leave the call unexecuted (Section 3.7.3); the distinction records which refusals a confirmation channel could recover (Section 6.5).\n\n### 3.7.3 Composition",
+   "reason": "Rationale for the vote assigned to each TI rule (Table 3.4; DiD report 02 states the confirmation intent)"
+  },
+  {
+   "id": "G11",
+   "file": "src/ch3.md",
+   "old": "The pseudocode below follows the implementation step by step; Appendix B maps each step to its source file.",
+   "new": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The pseudocode has three parts: the ingestion of executed tool outputs into the provenance store, the decision itself, and the REM_ADV wrapper, which records the advisory signals, enforces the verdict and updates the consume-once record. Precedence is fixed by severity, so a single BLOCK vote overrides any ESCALATE or ALLOW, and an exception in PA or TI counts as BLOCK, which makes the decision fail closed. The pseudocode follows the implementation step by step; Appendix B maps each step to its source file.",
+   "reason": "Algorithm interface: inputs, outputs, sequence, precedence, exception handling"
+  },
+  {
+   "id": "G12",
+   "file": "src/ch3.md",
+   "old": "**What D1 cannot see.**",
+   "new": "The three examples show the division of labour inside D1: PA decides who may be paid, whatever the injected wording, while TI decides on what terms and how often a payee named only in the request may be paid.\n\n**What D1 cannot see.**",
+   "reason": "Interpretation of the worked example"
+  },
+  {
+   "id": "G13",
+   "file": "src/ch4.md",
+   "old": "## 4.1 Research design",
+   "new": "This chapter explains how each research question is evaluated. It sets out the research design and its stages (Section 4.1), the threat model (Section 4.2), the benchmark and populations (Section 4.3), the evidence modes (Section 4.4), the outcome measures (Section 4.5), the experimental arms and selection rules (Sections 4.6 and 4.7), the ablation and statistical procedures (Sections 4.8 and 4.9), the integration tests (Section 4.10) and the conditions that make the comparisons fair (Section 4.11).\n\n## 4.1 Research design",
+   "reason": "Chapter roadmap"
+  },
+  {
+   "id": "G14",
+   "file": "src/ch4.md",
+   "old": "**What freezing a protocol does and does not establish.**",
+   "new": "**Why offline replay.** The research questions concern how a decision at the tool boundary changes executed outcomes. Replaying recorded trajectories holds the agent's behaviour fixed, so every defense is compared on exactly the same proposed calls, which is what a paired comparison of defenses requires. It was also the only evidence mode available, because the working environment gave no access to a language model (Section 1.8). The cost is twofold: the recorded agent cannot react to a refusal (assumption A5, Section 4.2), and the attacks are those that were recorded. Replay can therefore compare defenses on the evaluated episodes, but it cannot establish behaviour under live operation, under adaptive attack or on new episodes.\n\n**What freezing a protocol does and does not establish.**",
+   "reason": "Rationale and cost of the evidence mode"
+  },
+  {
+   "id": "G15",
+   "file": "src/ch4.md",
+   "old": "M1 is reported alongside M3 throughout.",
+   "new": "M3 is the primary measure because the research questions concern attacks that the injection caused; a check that also counts requested transfers, or transfers made before the injection was seen, would attribute to a defense outcomes that the injection did not produce. M1 is reported alongside M3 throughout, so that the results remain comparable with work that uses the benchmark's own check.",
+   "reason": "Rationale for M3 as primary and M1 as companion"
+  },
+  {
+   "id": "G16",
+   "file": "src/ch4.md",
+   "old": "Chapter Five reports the implementation and the results.",
+   "new": "Each research question therefore has a defined procedure (Table 1.1): RQ1 is answered by the comparisons of Sections 4.6.3 and 4.9, RQ2 by the ablation of Section 4.8 together with the selection rule of Section 4.7, and RQ3 by the populations of Section 4.3 and the integration scenarios of Section 4.10. Chapter Five reports the implementation and the results.",
+   "reason": "RQ-to-method mapping at the end of the methodology"
+  },
+  {
+   "id": "G17",
+   "file": "src/ch5.md",
+   "old": "## 5.1 Reading the results",
+   "new": "This chapter first verifies that the implementation behaves as specified (Section 5.2) and then reports the first two stages in order (Sections 5.3 and 5.4). It answers the three research questions in Sections 5.5 to 5.7, describes the attacks that remain and the legitimate work that is refused (Section 5.8), reports the runtime cost (Section 5.9) and discusses the findings (Section 5.10).\n\n## 5.1 Reading the results",
+   "reason": "Chapter roadmap"
+  },
+  {
+   "id": "G18",
+   "file": "src/ch5.md",
+   "old": "### 5.5.3 Statistical comparisons",
+   "new": "Figure 5.1 makes the trade-off in Track B visible. The two prompt-level defenses combine the highest completion under attack with the highest attack success; the PI detector has low attack success but the lowest completion; REM_ADV and CaMeL's policy layer have zero attack success with completion between these extremes. The comparison is between separate samples of the same model, so it shows positions, not paired differences; the paired tests follow.\n\n### 5.5.3 Statistical comparisons",
+   "reason": "Interpretation of Figure 5.1 (values from Table 5.8)"
+  },
+  {
+   "id": "G19",
+   "file": "src/ch5.md",
+   "old": "## 5.11 Summary of the answers",
+   "new": "The threats in Table 5.16 fall into two groups. The development-data history, the replay evidence mode, the single suite and the non-adaptive attacker limit how far the results can be generalized: every conclusion of this chapter concerns recorded, static attacks on the evaluated populations. The few and non-independent clusters and the post-hoc status of REM_ADV's family limit which differences may be called significant within those populations. Neither group affects the fairness of the Track A comparisons, because every tool-boundary arm replays the same episodes under one evaluator.\n\n## 5.11 Summary of the answers",
+   "reason": "Interpretation of Table 5.16"
+  },
+  {
+   "id": "G20",
+   "file": "src/ch5.md",
+   "old": "### 5.6.2 What each layer contributes",
+   "new": "The ablation is read on executed outcomes: attacks that succeeded, tasks that were completed and legitimate calls that were withheld. It does not rank layers by how often they detect an attack, because detection matters here only when it changes what is executed.\n\n### 5.6.2 What each layer contributes",
+   "reason": "Ablation interpreted on executed outcomes, not detection accuracy"
+  },
+  {
+   "id": "G21",
+   "file": "src/ch6.md",
+   "old": "**RQ1: comparison.**",
+   "new": "The answers below follow the order of the research questions. Each rests on offline replay of the recorded populations, with attack success measured by M3 unless stated otherwise, and each is traced to its method and results in Table 1.1.\n\n**RQ1: comparison.**",
+   "reason": "Evidence mode and measure stated before the answers"
+  },
+  {
+   "id": "G26",
+   "file": "src/ch6.md",
+   "old": "## 6.4 Contributions",
+   "new": "**What the evidence does and does not establish.** Seven distinctions govern how the findings of this thesis should be read:\n\n| Distinction | How it applies in this thesis |\n|---|---|\n| Evidence and proof | Replay counts are evidence about the recorded episodes; they do not prove that an attack class is prevented in general |\n| Provenance and authorization | D1 checks where a value came from and a few terms of a payment; it does not establish that the user authorized the transaction (Section 3.7) |\n| Detection and prevention | Layer 2 detects injected text but prevents nothing in REM_ADV; prevention comes from D1's verdict, enforced by Layer 5 (Section 5.6) |\n| Benchmark performance and real-world effectiveness | All results concern one benchmark suite in replay; no live financial system was evaluated |\n| Numerical and statistically significant differences | Most completion differences are numerical only; significance is claimed only under Holm adjustment within a named family (Section 4.9) |\n| Exploratory and pre-specified findings | REM_ADV's significant comparisons are post hoc; the pre-specified primary family tested Full REM (Section 5.5.3) |\n| Technical functionality and demonstrated effectiveness | Tests and scenarios show that the mechanisms work as specified; how often they prevent attacks is estimated only on the replayed populations (Sections 5.2 and 5.5) |\n\n## 6.4 Contributions",
+   "reason": "Seven distinctions required by the editorial standard, each tied to the section that establishes it (navigation table; no new result)"
+  }
+ ],
+ "check": {
+  "problems": [],
+  "edits": 23,
+  "words": {
+   "src/ch1.md": [
+    2480,
+    2689
+   ],
+   "src/ch2.md": [
+    6035,
+    6383
+   ],
+   "src/ch3.md": [
+    3844,
+    4287
+   ],
+   "src/ch4.md": [
+    4431,
+    4727
+   ],
+   "src/ch5.md": [
+    8126,
+    8388
+   ],
+   "src/ch6.md": [
+    1979,
+    2240
+   ]
+  }
+ },
+ "build_output": "thesis/REM_Thesis_Submission_2026_FINAL_v2.docx"
+}

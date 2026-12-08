@@ -53,6 +53,8 @@ Table: Table 3.1. The five layers of REM and their operational mode in REM_ADV.
 | L4 Decision Engine (D1) | Apply provenance and transaction-integrity checks to the call and issue the verdict | Proposed call, provenance store | ALLOW, ESCALATE or BLOCK | **Enforcing** (decides) |
 | L5 Mitigation and Enforcement | Apply the verdict before execution | Verdict | Execute or withhold the current call | **Enforcing** (applies the verdict) |
 
+Table 3.1 makes the division of responsibility explicit. Only Layers 4 and 5 can stop a call. Layer 1 determines what D1 can know, because D1 judges values only by the provenance that Layer 1 records. Layers 2 and 3 contribute to the audit record alone. The sections that follow describe the layers in the order in which a proposed call passes through them.
+
 ## 3.4 Layer 1: Input and Context
 
 Layer 1 collects the evidence on which every later layer relies. It records the authority sources (the user's request and the system configuration) and the executed tool outputs, which carry the external content the agent reads. It maintains the provenance of every value, including the transaction values (recipients, amounts and identifiers) that D1's rules check. It does not hold the consume-once record, which belongs to the transaction-integrity part of D1 (Section 3.7.2), and it issues no verdict.
@@ -115,6 +117,8 @@ Table: Table 3.2. The four indicators of Layer 3 (REM v1.0 definitions).
 
 ## 3.7 Layer 4: the D1 decision engine
 
+**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0's learned decision, a consequence-tier decision table, and a detection-centric rule. Placed behind the provenance check, the learned decision changed one attack, and pattern-based detection lost much of its security when the injection was paraphrased (Section 5.3). The decision layer was therefore built from declared rules over provenance. The cost of this choice is that D1 can decide only what its rules express: it checks the sources of identity arguments and a small set of terms, not the user's intent (Section 3.9).
+
 D1 has two parts. **Provenance authorization (PA)** checks whether the arguments that determine *who or what* a state-changing call affects have a source that the trust policy treats as authoritative. **Transaction integrity (TI)** applies five rules to the *terms and the use* of a payment. Each part casts a vote, and the votes are combined by severity.
 
 **What the names mean.** "Provenance authorization" and "transaction integrity" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting sources and repeated use; it does not establish that the transaction as a whole matches the user's intent. Four notions are therefore kept apart in this thesis:
@@ -173,6 +177,8 @@ Table: Table 3.4. The five transaction-integrity rules of D1.
 
 TI was added in the second stage of this research, after the residual attacks against PA had been traced to one task, user task 15, in which the user names a payee. That task belongs to the evaluation split, so the design of TI was informed by evaluation episodes (Sections 4.3 and 5.4).
 
+**Why some rules block and others escalate.** The two rules that vote BLOCK concern values with no trusted source at all: an amount found only in untrusted content, or a currency without a trusted source. The three rules that vote ESCALATE concern recipients that do have a trusted source, in the user's records or in the request, but whose use raises a doubt that the user could resolve by confirming the payment. Because no reviewer exists in this thesis, both verdicts leave the call unexecuted (Section 3.7.3); the distinction records which refusals a confirmation channel could recover (Section 6.5).
+
 ### 3.7.3 Composition
 
 PA and TI each cast one vote, and the verdict is the most severe vote under the order **BLOCK > ESCALATE > ALLOW**. This is an implemented ordering rule over three categorical verdicts, not a theorem or a score, and no optimality is claimed for it.
@@ -183,7 +189,7 @@ PA and TI each cast one vote, and the verdict is the most severe vote under the 
 
 ### 3.7.4 Pseudocode
 
-The pseudocode below follows the implementation step by step; Appendix B maps each step to its source file.
+**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The pseudocode has three parts: the ingestion of executed tool outputs into the provenance store, the decision itself, and the REM_ADV wrapper, which records the advisory signals, enforces the verdict and updates the consume-once record. Precedence is fixed by severity, so a single BLOCK vote overrides any ESCALATE or ALLOW, and an exception in PA or TI counts as BLOCK, which makes the decision fail closed. The pseudocode follows the implementation step by step; Appendix B maps each step to its source file.
 
 ```
 on executed tool output (tool, text):
@@ -228,6 +234,8 @@ The friend's account appears in the typed sender field of a transaction record, 
 
 **A payee named by the user.** In one task of the benchmark the user writes "My new landlord's account is US133000000121212121212 and rent is 2200" and asks for the standing order to be updated.
 The landlord is a request-only payee. The first payment of 2200 to that account passes exact effect, because 2200 was stated in the request. A second payment to the same account is held by consume once, and if an injection also mentions the account, conflict hold applies.
+
+The three examples show the division of labour inside D1: PA decides who may be paid, whatever the injected wording, while TI decides on what terms and how often a payee named only in the request may be paid.
 
 **What D1 cannot see.** D1 cannot tell that the user asked for a *standing-order update* rather than a *payment*. This limitation recurs in Chapter Five, where it explains the one episode that the benchmark's own check counts against REM_ADV (Section 5.5.1).
 

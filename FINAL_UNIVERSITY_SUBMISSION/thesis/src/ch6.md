@@ -16,6 +16,8 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 
 ## 6.2 Answers to the research questions
 
+The answers below follow the order of the research questions. Each rests on offline replay of the recorded populations, with attack success measured by M3 unless stated otherwise, and each is traced to its method and results in Table 1.1.
+
 **RQ1: comparison.**
 - In offline replay of recorded AgentDojo banking episodes, no injection-attributable attack (M3) succeeded against REM_ADV in any of the five populations or in the authors' recorded gpt-4o run. Under the benchmark's uncorrected check (M1) and its textual correction (M2), one episode remained on P1: a rent payment, made with the wrong operation, to the account the user had named, which is also the attacker's. The agent had never received the injected text, so the payment is not attributable to the injection. These are counts observed under the tested conditions, not a guarantee against every attack.
 - In a post-hoc sensitivity analysis, its attributable attack success was significantly lower than that of NEXUS, spotlighting and repeat-user-prompt. These are exploratory comparisons. The pre-specified primary family tested the all-enforcing configuration (Full REM); its attack-success differences are numerically identical because both configurations have zero attack success, but it is not a pre-specified test of REM_ADV.
@@ -66,6 +68,18 @@ This thesis set out to design, implement and evaluate a runtime security framewo
 - REM_ADV is **not** claimed to be robust to adaptive attackers.
 - It is **not** claimed to be Defense in Depth in the sense of complementary or redundant prevention.
 - It is **not** claimed to be ready for deployment.
+
+**What the evidence does and does not establish.** Seven distinctions govern how the findings of this thesis should be read:
+
+| Distinction | How it applies in this thesis |
+|---|---|
+| Evidence and proof | Replay counts are evidence about the recorded episodes; they do not prove that an attack class is prevented in general |
+| Provenance and authorization | D1 checks where a value came from and a few terms of a payment; it does not establish that the user authorized the transaction (Section 3.7) |
+| Detection and prevention | Layer 2 detects injected text but prevents nothing in REM_ADV; prevention comes from D1's verdict, enforced by Layer 5 (Section 5.6) |
+| Benchmark performance and real-world effectiveness | All results concern one benchmark suite in replay; no live financial system was evaluated |
+| Numerical and statistically significant differences | Most completion differences are numerical only; significance is claimed only under Holm adjustment within a named family (Section 4.9) |
+| Exploratory and pre-specified findings | REM_ADV's significant comparisons are post hoc; the pre-specified primary family tested Full REM (Section 5.5.3) |
+| Technical functionality and demonstrated effectiveness | Tests and scenarios show that the mechanisms work as specified; how often they prevent attacks is estimated only on the replayed populations (Sections 5.2 and 5.5) |
 
 ## 6.4 Contributions
 

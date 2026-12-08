@@ -21,10 +21,12 @@
 | 15 | Final submission blockers | `15_FINAL_SUBMISSION_BLOCKERS.md` |
 | 16 | Final validation report | `16_FINAL_VALIDATION_REPORT.md` |
 | 17 | Final defense risk register (15 questions) | `17_FINAL_DEFENSE_RISK_REGISTER.md` |
+| 18 | Editorial-standard review (argumentation, rationale, traceability; FINAL_v2) | `18_EDITORIAL_STANDARD_REVIEW.md` |
 | — | Scientific-content diff against `74b0d88` | `scientific_content_diff_vs_74b0d88.txt` |
 
 **Updated thesis files:**
-- `../thesis/REM_Thesis_Submission_2026_FINAL.docx`: **FINAL edition** (final-submission round: F01–F24 and E-edits; 144 pages, 126 excluding appendices; reports 12 Part B, 13 Part 2, 14–17 rewritten).
+- `../thesis/REM_Thesis_Submission_2026_FINAL_v2.docx`: **FINAL_v2 edition** (FINAL plus 23 G-edits; 146 pages, 128 excluding appendices; report 18).
+- `../thesis/REM_Thesis_Submission_2026_FINAL.docx`: FINAL edition, kept unchanged (final-submission round: F01–F24 and E-edits; 144 pages, 126 excluding appendices; reports 12 Part B, 13 Part 2, 14–17 rewritten).
 - `../thesis/REM_Thesis_Submission_2026_HUMANIZED.docx`: previous revised edition (`9dc4047`), kept unchanged, with edits A1–A8, B1–B7, the audit corrections C01–C23 and the language revision H01–H61 (140 pages, 123 excluding appendices); all formatting and numerical checks pass.
 - `../thesis/REM_Thesis_Submission_2026_FINAL.pdf`: layout preview only; **fonts not compliant**.
 - `../thesis/REM_Thesis_Submission_2026.docx` / `.pdf`: the `74b0d88` edition (139 pages), kept unchanged as the backup.

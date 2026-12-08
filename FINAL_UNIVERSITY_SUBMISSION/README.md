@@ -28,8 +28,9 @@ Everything that could be completed with the available files and tools has been c
 
 | # | Deliverable | Path |
 |---|---|---|
-| 1 | **Editable thesis (DOCX), FINAL edition**: final-submission corrections and full editing pass applied; fonts declared correctly | `thesis/REM_Thesis_Submission_2026_FINAL.docx` |
-| 2 | **Preview** PDF of the FINAL edition: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026_FINAL.pdf` |
+| 1 | **Editable thesis (DOCX), FINAL_v2 edition**: FINAL plus the editorial-standard revision (explicit rationale, interpretation and traceability; `ACADEMIC_REVIEW/18_EDITORIAL_STANDARD_REVIEW.md`); fonts declared correctly | `thesis/REM_Thesis_Submission_2026_FINAL_v2.docx` |
+| 1a | FINAL edition (commit `474a044`), kept unchanged | `thesis/REM_Thesis_Submission_2026_FINAL.docx` / `.pdf` |
+| 2 | **Preview** PDF of the FINAL_v2 edition: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026_FINAL_v2.pdf` |
 | 2b | Previous revised edition (commit `9dc4047`), kept unchanged | `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` / `.pdf` |
 | 2a | Previous edition (commit `74b0d88`), kept unchanged as the backup | `thesis/REM_Thesis_Submission_2026.docx` / `.pdf` |
 | 3 | Formatting compliance report (all guide requirements) | `01_Formatting_Compliance_Report.md` |
@@ -50,7 +51,7 @@ Everything that could be completed with the available files and tools has been c
 
 | Item | Result |
 |---|---|
-| Pages | **144** in total; **126 excluding appendices** (limit 250; FINAL edition) |
+| Pages | **146** in total; **128 excluding appendices** (limit 250; FINAL_v2 edition) |
 | Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
 | Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
 | References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |

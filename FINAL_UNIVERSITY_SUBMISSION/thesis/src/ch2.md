@@ -106,6 +106,8 @@ Published systems differ in how they decide which sources may supply an argument
 | **ToolFence** (Li *et al.*, 2026) | Compiles the authenticated request into typed capabilities that specify argument sources, checked by a deterministic Petri-net monitor | Reports AgentDojo attack success falling from 21.2% to 0% with a 2.0-point loss of clean utility |
 | **AuthGraph** (Wang *et al.*, 2026; abstract) | Compares an authorization graph, derived from the user's intent in a clean context, with the provenance of each argument in the execution trace | Reports attack success falling from 40% to 1% with 76% task completion on AgentDojo |
 
+All three systems decide whether a value may be used by where it came from, which is the principle that REM's decision layer adopts (Chapter Three). They differ in how the trusted source is established: from the request and the user's own records (ROPE), from capabilities compiled from the authenticated request (ToolFence), or from an authorization graph built in a clean context (AuthGraph). The two systems that build their source of authority with a language model cannot be evaluated by replaying recorded calls, a constraint that recurs throughout this review.
+
 ### 2.6.2 Three difficulties that remain
 
 1. **Context-dependent tasks.** Some legitimate tasks take an argument from data. When the user asks the agent to "pay the bill in this file", the recipient comes from the file. A rule that admits only values stated in the request blocks such tasks. A rule that admits values from a user-named file also admits an attacker's account injected into that file.
@@ -125,6 +127,8 @@ Several systems estimate the risk of a proposed action and choose among graduate
 | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules and argument inspection with a calibrated logistic-regression risk score. Chooses among allowing, blocking, requesting confirmation and requesting revision | Abstract and repository | Gains in four-class intervention accuracy over rule-only selection. The authors' repository reports the same binary-detection F1 as its rule-only baseline on its main evaluations |
 | **PROVISO** (Yan *et al.*, 2026) | Types observations by provenance. A trained controller commits the proposed or an alternative action according to their estimated values | Full text read | The authors state that the controller is fitted per benchmark and that its transfer is not studied |
 | **CASEL** (Zhang *et al.*, 2026b) | Selects an execution mode by minimising a per-mode cost that combines a failure probability with a consequence | Full text read | The authors state that intervention effectiveness is assumed, not measured |
+
+These systems share one design choice: a learned or estimated component acts on the cases that deterministic rules do not settle. What the accessible evidence does not show is how much that component adds on executed actions. For NEXUS, the learned part's marginal effect on executed actions is not reported (Section 2.11.1), and the CASEL authors state that intervention effectiveness is assumed rather than measured. This is the question that RQ2 asks of REM v1.0's learned decision.
 
 ### 2.7.2 Two analyses that bound what such decisions can achieve
 
@@ -169,6 +173,8 @@ Many recent defenses describe themselves as layered:
 | **Multilayer defense-in-depth** for local LLMs in air-gapped networks (Jang *et al.*, 2027) | Five layers | Abstract | — |
 | **NEXUS** (Hossain *et al.*, 2026) | Deterministic rules, argument inspection, a learned risk score and an intervention policy | Abstract and repository | The authors' repository reports binary detection equal to its rule-only baseline on its main evaluations |
 
+Layering is therefore common, but evidence that each layer adds protection is not. Of the designs above, only Spotlight-Guard reports a component ablation, and it does so outside the financial setting; none reports whether a layer adds prevention on executed financial actions.
+
 ### 2.8.3 Complementarity, redundancy and observation
 
 Three roles that a layer can play are often conflated:
@@ -207,10 +213,7 @@ Chapter Four follows these rules, and Chapter Five reports where they lead.
 
 ## 2.10 Evaluation methodology
 
-**Static evaluation.** Most of the defenses above are evaluated on static benchmarks, in which a fixed set of injection attempts is replayed against the defense. Two weaknesses follow:
-
-1. Static evaluation does not measure robustness to an attacker who adapts to the defense (Narisetty *et al.*, 2026; Zhan *et al.*, 2025).
-2. A defense can score well by withholding actions, so security must be reported together with task completion (Yang *et al.*, 2026).
+**Static evaluation.** Most of the defenses above are evaluated on static benchmarks, in which a fixed set of injection attempts is replayed against the defense. This has two weaknesses: it does not measure robustness to an attacker who adapts to the defense (Narisetty *et al.*, 2026; Zhan *et al.*, 2025), and a defense can score well by withholding actions, so security must be reported together with task completion (Yang *et al.*, 2026).
 
 **Statistical structure of agent benchmarks.** Episodes of an agent benchmark are not independent observations: the same user task and injection task recur across models and templates, and inference must respect this clustering. The cluster bootstrap does so by resampling whole clusters (Field and Welsh, 2007). With few clusters, randomization tests on cluster totals are exact (Good, 2005), but their smallest attainable p-value is then bounded by the number of clusters.
 
@@ -242,6 +245,8 @@ Table: Table 2.1. Mechanisms of the closest studies (Level: F full text, R repos
 | AIS (Gong *et al.*, 2026) | A | – | yes | – | – | – | yes | yes (fixtures) |
 | REM v1.0 (this project, baseline) | — | – (raw strings) | yes | yes | – | – | yes | yes |
 | REM_ADV (this thesis) | — | yes (canonical) | yes | – | – | – | yes | yes |
+
+Read across its columns, Table 2.1 shows three things. Argument-level provenance and deterministic enforcement are widespread among the closest studies, so neither can be a contribution of this thesis. Many of these systems need a language model at decision time, which matters here because only a decision that needs no model can be evaluated by replaying recorded calls. And few studies combine a banking setting with a reported layer ablation; AIS does so only on fixtures. REM_ADV's row therefore differs not in any single mechanism but in combining these properties in one framework that can be evaluated by replay on the banking suite.
 
 ### 2.11.1 Closer analysis of the four closest studies
 
@@ -338,6 +343,8 @@ Table: Table 2.3. Research gap: prior studies, their limitations, the unresolved
 | G1: comparative evidence under one corrected success definition | Progent; CaMeL; CapLite; ToolFence; AgentCap; NEXUS; the AgentDojo defenses; REM v1.0 | Each evaluated on its own agents and suites (this review); deny-all and simple rules rarely reported (this review); manual policies are oracle knowledge (this review, from the repositories); the benchmark's success check counts some non-injected transfers (public issue reports) | Does a deterministic decision layer of provenance and transaction-integrity checks reach the security of published defenses with more completed tasks, without oracle knowledge? | One evaluator counting only attributable transactions; recorded runs of published defenses; replay of all tool-boundary arms on the same episodes; clustered inference (RQ1) |
 | G2: contribution, role and interaction of layers | Spotlight-Guard; Abasıkeleş Turgut and Gümüş (2026); NEXUS repository; REM ablations | Non-financial settings (this review); ablation method contested (authors: Abasıkeleş Turgut and Gümüş); contribution often measured by detection (this review); enforcing and observing roles not separated (this review) | Does each layer change executed attacks or completed tasks, and should detection and behavioural analysis enforce or observe? | Outcome-based ablation of 22 configurations, with removal and change of role kept apart, and interactions examined (RQ2) |
 | G3: stability and residual risk | Narisetty *et al.*; Zhan *et al.* (2025); REM robustness study | Validated only on static benchmarks (authors: Narisetty *et al.*); not reported for banking authority values at the accessible level (this review) | Does the framework keep its security under reformatted accounts, paraphrased injections, other templates and backbones, and what remains open? | Five populations; author-written scenario tests of attack classes the benchmark lacks (RQ3) |
+
+Each part of the gap corresponds to one research question (Section 1.6; Table 1.1): G1 to RQ1, G2 to RQ2 and G3 to RQ3. The planned methods in the last column are those that Chapter Four specifies.
 
 ### 2.12.2 Directions not retained
 

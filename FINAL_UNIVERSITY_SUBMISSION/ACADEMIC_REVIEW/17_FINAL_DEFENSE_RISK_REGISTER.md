@@ -1,6 +1,6 @@
 # Final Defense Risk Register
 
-**Edition:** `REM_Thesis_Submission_2026_FINAL` (144 pages). Page numbers are printed labels. This register supersedes earlier defense documents where they differ. In particular, earlier documents explained the disputed episode as a "requested transaction"; that explanation is wrong. The correct answer is Q4.
+**Edition:** page numbers below refer to `REM_Thesis_Submission_2026_FINAL` (144 pages). In FINAL_v2 (146 pages) later pages move by up to two; section references are unchanged, and the in-text rationale added in FINAL_v2 (report 18 §4) supports Q1, Q2, Q3, Q5, Q11 and Q14. Page numbers are printed labels. This register supersedes earlier defense documents where they differ. In particular, earlier documents explained the disputed episode as a "requested transaction"; that explanation is wrong. The correct answer is Q4.
 
 Each entry gives:
 - the risk level (H high, M medium, L low);

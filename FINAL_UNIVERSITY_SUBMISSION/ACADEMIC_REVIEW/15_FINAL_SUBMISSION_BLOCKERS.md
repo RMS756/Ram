@@ -1,6 +1,6 @@
 # Final Submission Blockers
 
-**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026_FINAL.docx` (144 pages; 126 excluding appendices).
+**Date:** 1 December 2026. **Edition:** `thesis/REM_Thesis_Submission_2026_FINAL_v2.docx` (146 pages; 128 excluding appendices; same placeholders and page labels for the front matter as FINAL; Arabic abstract now p. 132).
 
 **No scientific item blocks the defense.**
 
@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | P1 | `[University logo — to be inserted by the author]` | Cover (1) | University logo image | Faculty of Graduate Studies | Student |
 | P2 | same | English abstract page (xii) | same | same | Student |
-| P3 | `[شعار الجامعة — تُدرجه الباحثة]` | Arabic abstract page (130) | same. Guide item 11: the abstract pages, models 5 **and** 6, include the logo | same | Student |
+| P3 | `[شعار الجامعة — تُدرجه الباحثة]` | Arabic abstract page (132) | same. Guide item 11: the abstract pages, models 5 **and** 6, include the logo | same | Student |
 | P4 | `[degree title as approved by the Faculty of Graduate Studies]` | Cover (1) | Exact degree and programme title | Faculty approval letter | Student / Faculty |
 | P5 | `[Month, Year]` | Cover (1) | Submission month and year | — | Student |
 | P6 | `[date]` | Examination Committee page (ii) | Defense date | Faculty schedule | Student, after the defense |
@@ -46,11 +46,11 @@
 
 ## 4. Producing the compliant PDF (no content change)
 
-1. On a computer with Microsoft Word (Windows or macOS), which includes Times New Roman and normally Simplified Arabic, open `thesis/REM_Thesis_Submission_2026_FINAL.docx`.
+1. On a computer with Microsoft Word (Windows or macOS), which includes Times New Roman and normally Simplified Arabic, open `thesis/REM_Thesis_Submission_2026_FINAL_v2.docx`.
 2. Insert the logo on the cover, the English abstract page and the Arabic abstract page, replacing P1–P3. Fill P4–P15.
 3. Select all (Ctrl+A) and press F9 to update the TOC, lists and page fields. Check that the TOC page numbers did not change. If they did, that is expected after inserting the logos and filling the text.
 4. **File → Save As → PDF**, with the option "ISO 19005-1 compliant (PDF/A)" or "Embed fonts" enabled.
-5. Copy the PDF to `thesis/REM_Thesis_Submission_2026_FINAL.pdf` and run `python3 tools/verify_pdf_fonts.py thesis/REM_Thesis_Submission_2026_FINAL.pdf`. It must print **COMPLIANT**.
+5. Copy the PDF to `thesis/REM_Thesis_Submission_2026_FINAL_v2.pdf` and run `python3 tools/verify_pdf_fonts.py thesis/REM_Thesis_Submission_2026_FINAL_v2.pdf`. It must print **COMPLIANT**.
 6. Run `python3 tools/check_list_pages.py` on the exported PDF. If Word reflowed the pages, update fields (step 3) and export again.
 
 ## 5. Printing and deposit (guide p. 26)

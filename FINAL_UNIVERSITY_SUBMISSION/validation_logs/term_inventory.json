@@ -462,6 +462,33 @@
   "file": "thesis/src/ch1.md",
   "line": 28,
   "section": "1.2 From REM v1.0 to REM_ADV",
+  "term": "REM v1.0",
+  "auto_class": 1,
+  "review": false,
+  "text": "Each stage answered the question that the previous one left open. Stage 1 replaced REM v1.0's learned decision; stage 2 addressed the residual attacks that remained under the selected provenance check; stage 3 placed the resulting algorithm among published defenses; and stage 4 settled how the other"
+ },
+ {
+  "file": "thesis/src/ch1.md",
+  "line": 28,
+  "section": "1.2 From REM v1.0 to REM_ADV",
+  "term": "learned decision engine",
+  "auto_class": 1,
+  "review": true,
+  "text": "Each stage answered the question that the previous one left open. Stage 1 replaced REM v1.0's learned decision; stage 2 addressed the residual attacks that remained under the selected provenance check; stage 3 placed the resulting algorithm among published defenses; and stage 4 settled how the other"
+ },
+ {
+  "file": "thesis/src/ch1.md",
+  "line": 28,
+  "section": "1.2 From REM v1.0 to REM_ADV",
+  "term": "provenance",
+  "auto_class": 1,
+  "review": false,
+  "text": "Each stage answered the question that the previous one left open. Stage 1 replaced REM v1.0's learned decision; stage 2 addressed the residual attacks that remained under the selected provenance check; stage 3 placed the resulting algorithm among published defenses; and stage 4 settled how the other"
+ },
+ {
+  "file": "thesis/src/ch1.md",
+  "line": 30,
+  "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "REM_ADV",
   "auto_class": 1,
   "review": false,
@@ -469,7 +496,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "D1",
   "auto_class": 1,
@@ -478,7 +505,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "decision engine",
   "auto_class": 1,
@@ -487,7 +514,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "advisory configuration",
   "auto_class": 1,
@@ -496,7 +523,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "enforcement",
   "auto_class": 1,
@@ -505,7 +532,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "provenance",
   "auto_class": 1,
@@ -514,7 +541,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 28,
+  "line": 30,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "authorization",
   "auto_class": 1,
@@ -523,7 +550,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 30,
+  "line": 32,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -532,7 +559,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 30,
+  "line": 32,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "REM_ADV",
   "auto_class": 1,
@@ -541,7 +568,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 30,
+  "line": 32,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -550,7 +577,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 30,
+  "line": 32,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "decision engine",
   "auto_class": 1,
@@ -559,7 +586,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 30,
+  "line": 32,
   "section": "1.2 From REM v1.0 to REM_ADV",
   "term": "enforcement",
   "auto_class": 1,
@@ -568,20 +595,11 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 34,
+  "line": 36,
   "section": "1.3 Problem statement",
   "term": "provenance",
   "auto_class": 3,
   "review": false,
-  "text": "A financial artificial intelligence (AI) agent must not execute a state-changing action whose authority-bearing arguments, such as a recipient account, a credential or a profile field, came from an attacker. Ideally, it should also not execute a payment whose terms the user did not authorize, althou"
- },
- {
-  "file": "thesis/src/ch1.md",
-  "line": 34,
-  "section": "1.3 Problem statement",
-  "term": "authorization",
-  "auto_class": 3,
-  "review": true,
   "text": "A financial artificial intelligence (AI) agent must not execute a state-changing action whose authority-bearing arguments, such as a recipient account, a credential or a profile field, came from an attacker. Ideally, it should also not execute a payment whose terms the user did not authorize, althou"
  },
  {
@@ -591,22 +609,22 @@
   "term": "authorization",
   "auto_class": 3,
   "review": true,
+  "text": "A financial artificial intelligence (AI) agent must not execute a state-changing action whose authority-bearing arguments, such as a recipient account, a credential or a profile field, came from an attacker. Ideally, it should also not execute a payment whose terms the user did not authorize, althou"
+ },
+ {
+  "file": "thesis/src/ch1.md",
+  "line": 38,
+  "section": "1.3 Problem statement",
+  "term": "authorization",
+  "auto_class": 3,
+  "review": true,
   "text": "**What the literature offers.** Chapter Two shows that deterministic authorization, detection and learned risk estimation have each been built, often with strong benchmark results. Those results, however, come from different agents, suites, attacks and success definitions, and three further problems"
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 42,
+  "line": 44,
   "section": "1.3 Problem statement",
   "term": "provenance",
-  "auto_class": 3,
-  "review": false,
-  "text": "- whether a layered runtime framework, whose decision layer applies deterministic provenance and transaction-integrity checks to each state-changing call, protects as well as published defenses at an acceptable cost in completed tasks;"
- },
- {
-  "file": "thesis/src/ch1.md",
-  "line": 42,
-  "section": "1.3 Problem statement",
-  "term": "transaction integrity",
   "auto_class": 3,
   "review": false,
   "text": "- whether a layered runtime framework, whose decision layer applies deterministic provenance and transaction-integrity checks to each state-changing call, protects as well as published defenses at an acceptable cost in completed tasks;"
@@ -615,6 +633,15 @@
   "file": "thesis/src/ch1.md",
   "line": 44,
   "section": "1.3 Problem statement",
+  "term": "transaction integrity",
+  "auto_class": 3,
+  "review": false,
+  "text": "- whether a layered runtime framework, whose decision layer applies deterministic provenance and transaction-integrity checks to each state-changing call, protects as well as published defenses at an acceptable cost in completed tasks;"
+ },
+ {
+  "file": "thesis/src/ch1.md",
+  "line": 46,
+  "section": "1.3 Problem statement",
   "term": "enforcement",
   "auto_class": 3,
   "review": false,
@@ -622,7 +649,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 50,
+  "line": 52,
   "section": "1.4 Research gap",
   "term": "enforcement",
   "auto_class": 3,
@@ -631,7 +658,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 54,
+  "line": 56,
   "section": "1.4 Research gap",
   "term": "enforcement",
   "auto_class": 3,
@@ -640,7 +667,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 54,
+  "line": 56,
   "section": "1.4 Research gap",
   "term": "provenance",
   "auto_class": 3,
@@ -649,7 +676,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 54,
+  "line": 56,
   "section": "1.4 Research gap",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -658,7 +685,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 57,
+  "line": 59,
   "section": "1.4 Research gap",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -667,7 +694,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 61,
+  "line": 63,
   "section": "1.5 Aim and objectives",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -676,7 +703,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 64,
+  "line": 66,
   "section": "1.5 Aim and objectives",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -685,7 +712,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 66,
+  "line": 68,
   "section": "1.5 Aim and objectives",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -694,7 +721,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 67,
+  "line": 69,
   "section": "1.5 Aim and objectives",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -703,7 +730,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 67,
+  "line": 69,
   "section": "1.5 Aim and objectives",
   "term": "enforcement",
   "auto_class": 3,
@@ -712,7 +739,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 76,
+  "line": 78,
   "section": "1.6 Research questions",
   "term": "D1",
   "auto_class": 3,
@@ -721,7 +748,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 77,
+  "line": 79,
   "section": "1.6 Research questions",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -730,7 +757,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 77,
+  "line": 79,
   "section": "1.6 Research questions",
   "term": "enforcement",
   "auto_class": 3,
@@ -739,7 +766,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 85,
+  "line": 97,
   "section": "1.7 Contributions",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -748,7 +775,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 88,
+  "line": 100,
   "section": "1.7 Contributions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -757,7 +784,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 91,
+  "line": 103,
   "section": "1.7 Contributions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -766,7 +793,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 93,
+  "line": 105,
   "section": "1.7 Contributions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -775,7 +802,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 96,
+  "line": 108,
   "section": "1.7 Contributions",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -784,7 +811,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 96,
+  "line": 108,
   "section": "1.7 Contributions",
   "term": "learned decision engine",
   "auto_class": 3,
@@ -793,7 +820,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 96,
+  "line": 108,
   "section": "1.7 Contributions",
   "term": "provenance",
   "auto_class": 3,
@@ -802,7 +829,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 96,
+  "line": 108,
   "section": "1.7 Contributions",
   "term": "authorization",
   "auto_class": 3,
@@ -811,7 +838,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 97,
+  "line": 109,
   "section": "1.7 Contributions",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -820,7 +847,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 99,
+  "line": 111,
   "section": "1.7 Contributions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -829,7 +856,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 110,
+  "line": 122,
   "section": "1.8 Scope and limitations",
   "term": "D1",
   "auto_class": 3,
@@ -838,7 +865,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 110,
+  "line": 122,
   "section": "1.8 Scope and limitations",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -847,7 +874,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 130,
+  "line": 142,
   "section": "1.10 Organisation of the thesis",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -856,7 +883,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 130,
+  "line": 142,
   "section": "1.10 Organisation of the thesis",
   "term": "D1",
   "auto_class": 3,
@@ -865,7 +892,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 130,
+  "line": 142,
   "section": "1.10 Organisation of the thesis",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -874,7 +901,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 132,
+  "line": 144,
   "section": "1.10 Organisation of the thesis",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -883,7 +910,7 @@
  },
  {
   "file": "thesis/src/ch1.md",
-  "line": 135,
+  "line": 147,
   "section": "1.10 Organisation of the thesis",
   "term": "provenance",
   "auto_class": 3,
@@ -1000,7 +1027,16 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 119,
+  "line": 109,
+  "section": "2.6.1 The finer distinction",
+  "term": "authorization",
+  "auto_class": 1,
+  "review": true,
+  "text": "All three systems decide whether a value may be used by where it came from, which is the principle that REM's decision layer adopts (Chapter Three). They differ in how the trusted source is established: from the request and the user's own records (ROPE), from capabilities compiled from the authentic"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 121,
   "section": "2.7.1 Published learned decisions",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -1009,7 +1045,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 126,
+  "line": 128,
   "section": "2.7.1 Published learned decisions",
   "term": "provenance",
   "auto_class": 1,
@@ -1018,7 +1054,25 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 133,
+  "line": 131,
+  "section": "2.7.1 Published learned decisions",
+  "term": "REM v1.0",
+  "auto_class": 1,
+  "review": false,
+  "text": "These systems share one design choice: a learned or estimated component acts on the cases that deterministic rules do not settle. What the accessible evidence does not show is how much that component adds on executed actions. For NEXUS, the learned part's marginal effect on executed actions is not r"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 131,
+  "section": "2.7.1 Published learned decisions",
+  "term": "learned decision engine",
+  "auto_class": 1,
+  "review": true,
+  "text": "These systems share one design choice: a learned or estimated component acts on the cases that deterministic rules do not settle. What the accessible evidence does not show is how much that component adds on executed actions. For NEXUS, the learned part's marginal effect on executed actions is not r"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 137,
   "section": "2.7.2 Two analyses that bound what such decisions can achieve",
   "term": "authorization",
   "auto_class": 1,
@@ -1027,7 +1081,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 137,
+  "line": 141,
   "section": "2.7.3 Implication for REM",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -1036,7 +1090,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 137,
+  "line": 141,
   "section": "2.7.3 Implication for REM",
   "term": "authorization",
   "auto_class": 1,
@@ -1045,7 +1099,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 145,
+  "line": 149,
   "section": "2.8.1 The principle of defense in depth",
   "term": "enforcement",
   "auto_class": 1,
@@ -1054,7 +1108,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 151,
+  "line": 155,
   "section": "2.8.1 The principle of defense in depth",
   "term": "enforcement",
   "auto_class": 1,
@@ -1063,7 +1117,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 182,
+  "line": 188,
   "section": "2.8.3 Complementarity, redundancy and observation",
   "term": "enforcement",
   "auto_class": 1,
@@ -1072,7 +1126,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 184,
+  "line": 190,
   "section": "2.8.3 Complementarity, redundancy and observation",
   "term": "enforcement",
   "auto_class": 1,
@@ -1081,7 +1135,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 192,
+  "line": 198,
   "section": "2.8.4 How contributions are measured",
   "term": "enforcement",
   "auto_class": 1,
@@ -1090,7 +1144,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 201,
+  "line": 207,
   "section": "2.9 Security of financial agents",
   "term": "authorization",
   "auto_class": 1,
@@ -1099,7 +1153,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 203,
+  "line": 209,
   "section": "2.9 Security of financial agents",
   "term": "enforcement",
   "auto_class": 1,
@@ -1108,7 +1162,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 206,
+  "line": 212,
   "section": "2.9 Security of financial agents",
   "term": "enforcement",
   "auto_class": 1,
@@ -1117,7 +1171,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 206,
+  "line": 212,
   "section": "2.9 Security of financial agents",
   "term": "authorization",
   "auto_class": 1,
@@ -1126,7 +1180,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 225,
+  "line": 228,
   "section": "2.11 Comparative synthesis",
   "term": "enforcement",
   "auto_class": 1,
@@ -1135,7 +1189,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 225,
+  "line": 228,
   "section": "2.11 Comparative synthesis",
   "term": "provenance",
   "auto_class": 1,
@@ -1144,7 +1198,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 243,
+  "line": 246,
   "section": "2.11 Comparative synthesis",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -1153,7 +1207,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 244,
+  "line": 247,
   "section": "2.11 Comparative synthesis",
   "term": "REM_ADV",
   "auto_class": 1,
@@ -1162,7 +1216,34 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 248,
+  "line": 249,
+  "section": "2.11 Comparative synthesis",
+  "term": "REM_ADV",
+  "auto_class": 1,
+  "review": false,
+  "text": "Read across its columns, Table 2.1 shows three things. Argument-level provenance and deterministic enforcement are widespread among the closest studies, so neither can be a contribution of this thesis. Many of these systems need a language model at decision time, which matters here because only a de"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 249,
+  "section": "2.11 Comparative synthesis",
+  "term": "enforcement",
+  "auto_class": 1,
+  "review": false,
+  "text": "Read across its columns, Table 2.1 shows three things. Argument-level provenance and deterministic enforcement are widespread among the closest studies, so neither can be a contribution of this thesis. Many of these systems need a language model at decision time, which matters here because only a de"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 249,
+  "section": "2.11 Comparative synthesis",
+  "term": "provenance",
+  "auto_class": 1,
+  "review": false,
+  "text": "Read across its columns, Table 2.1 shows three things. Argument-level provenance and deterministic enforcement are widespread among the closest studies, so neither can be a contribution of this thesis. Many of these systems need a language model at decision time, which matters here because only a de"
+ },
+ {
+  "file": "thesis/src/ch2.md",
+  "line": 253,
   "section": "2.11.1 Closer analysis of the four closest studies",
   "term": "enforcement",
   "auto_class": 1,
@@ -1171,7 +1252,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 254,
+  "line": 259,
   "section": "2.11.1 Closer analysis of the four closest studies",
   "term": "authorization",
   "auto_class": 1,
@@ -1180,7 +1261,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 255,
+  "line": 260,
   "section": "2.11.1 Closer analysis of the four closest studies",
   "term": "enforcement",
   "auto_class": 1,
@@ -1189,7 +1270,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 258,
+  "line": 263,
   "section": "2.11.1 Closer analysis of the four closest studies",
   "term": "enforcement",
   "auto_class": 1,
@@ -1198,7 +1279,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 275,
+  "line": 280,
   "section": "2.11.1 Closer analysis of the four closest studies",
   "term": "authorization",
   "auto_class": 1,
@@ -1207,7 +1288,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 297,
+  "line": 302,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "D1",
   "auto_class": 1,
@@ -1216,7 +1297,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 297,
+  "line": 302,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "provenance",
   "auto_class": 1,
@@ -1225,7 +1306,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 297,
+  "line": 302,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "authorization",
   "auto_class": 1,
@@ -1234,7 +1315,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 299,
+  "line": 304,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "provenance",
   "auto_class": 1,
@@ -1243,7 +1324,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 300,
+  "line": 305,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -1252,7 +1333,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 302,
+  "line": 307,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "D1",
   "auto_class": 1,
@@ -1261,7 +1342,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 302,
+  "line": 307,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -1270,7 +1351,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 303,
+  "line": 308,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "enforcement",
   "auto_class": 1,
@@ -1279,7 +1360,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 304,
+  "line": 309,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -1288,7 +1369,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 304,
+  "line": 309,
   "section": "2.11.2 Mechanisms that could improve the framework",
   "term": "enforcement",
   "auto_class": 1,
@@ -1297,7 +1378,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 313,
+  "line": 318,
   "section": "2.11.3 Directions recommended by the reviewed studies",
   "term": "authorization",
   "auto_class": 1,
@@ -1306,7 +1387,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 318,
+  "line": 323,
   "section": "2.11.3 Directions recommended by the reviewed studies",
   "term": "D1",
   "auto_class": 1,
@@ -1315,7 +1396,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 324,
+  "line": 329,
   "section": "2.12.1 What is and is not established",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -1324,7 +1405,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 324,
+  "line": 329,
   "section": "2.12.1 What is and is not established",
   "term": "enforcement",
   "auto_class": 1,
@@ -1333,7 +1414,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 324,
+  "line": 329,
   "section": "2.12.1 What is and is not established",
   "term": "provenance",
   "auto_class": 1,
@@ -1342,7 +1423,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 324,
+  "line": 329,
   "section": "2.12.1 What is and is not established",
   "term": "authorization",
   "auto_class": 1,
@@ -1351,7 +1432,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 328,
+  "line": 333,
   "section": "2.12.1 What is and is not established",
   "term": "provenance",
   "auto_class": 1,
@@ -1360,7 +1441,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 328,
+  "line": 333,
   "section": "2.12.1 What is and is not established",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -1369,7 +1450,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 329,
+  "line": 334,
   "section": "2.12.1 What is and is not established",
   "term": "enforcement",
   "auto_class": 1,
@@ -1378,7 +1459,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 329,
+  "line": 334,
   "section": "2.12.1 What is and is not established",
   "term": "provenance",
   "auto_class": 1,
@@ -1387,7 +1468,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 329,
+  "line": 334,
   "section": "2.12.1 What is and is not established",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -1396,7 +1477,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 338,
+  "line": 343,
   "section": "2.12.1 What is and is not established",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -1405,7 +1486,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 338,
+  "line": 343,
   "section": "2.12.1 What is and is not established",
   "term": "provenance",
   "auto_class": 1,
@@ -1414,7 +1495,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 338,
+  "line": 343,
   "section": "2.12.1 What is and is not established",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -1423,7 +1504,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 339,
+  "line": 344,
   "section": "2.12.1 What is and is not established",
   "term": "enforcement",
   "auto_class": 1,
@@ -1432,7 +1513,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 355,
+  "line": 362,
   "section": "2.13 Summary",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -1441,7 +1522,7 @@
  },
  {
   "file": "thesis/src/ch2.md",
-  "line": 355,
+  "line": 362,
   "section": "2.13 Summary",
   "term": "enforcement",
   "auto_class": 1,
@@ -1774,7 +1855,25 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 58,
+  "line": 56,
+  "section": "3.3 Architecture",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "Table 3.1 makes the division of responsibility explicit. Only Layers 4 and 5 can stop a call. Layer 1 determines what D1 can know, because D1 judges values only by the provenance that Layer 1 records. Layers 2 and 3 contribute to the audit record alone. The sections that follow describe the layers i"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 56,
+  "section": "3.3 Architecture",
+  "term": "provenance",
+  "auto_class": 3,
+  "review": false,
+  "text": "Table 3.1 makes the division of responsibility explicit. Only Layers 4 and 5 can stop a call. Layer 1 determines what D1 can know, because D1 judges values only by the provenance that Layer 1 records. Layers 2 and 3 contribute to the audit record alone. The sections that follow describe the layers i"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 60,
   "section": "3.4 Layer 1: Input and Context",
   "term": "D1",
   "auto_class": 3,
@@ -1783,7 +1882,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 58,
+  "line": 60,
   "section": "3.4 Layer 1: Input and Context",
   "term": "provenance",
   "auto_class": 3,
@@ -1792,7 +1891,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 58,
+  "line": 60,
   "section": "3.4 Layer 1: Input and Context",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -1801,7 +1900,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 71,
+  "line": 73,
   "section": "3.4 Layer 1: Input and Context",
   "term": "provenance",
   "auto_class": 3,
@@ -1810,7 +1909,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 71,
+  "line": 73,
   "section": "3.4 Layer 1: Input and Context",
   "term": "authorization",
   "auto_class": 3,
@@ -1819,7 +1918,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 87,
+  "line": 89,
   "section": "3.4 Layer 1: Input and Context",
   "term": "D1",
   "auto_class": 3,
@@ -1828,7 +1927,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 87,
+  "line": 89,
   "section": "3.4 Layer 1: Input and Context",
   "term": "enforcement",
   "auto_class": 3,
@@ -1837,7 +1936,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 87,
+  "line": 89,
   "section": "3.4 Layer 1: Input and Context",
   "term": "authorization",
   "auto_class": 3,
@@ -1846,7 +1945,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 91,
+  "line": 93,
   "section": "3.5 Layer 2: Threat Detection",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -1855,7 +1954,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 95,
+  "line": 97,
   "section": "3.5 Layer 2: Threat Detection",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -1864,21 +1963,12 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 95,
+  "line": 97,
   "section": "3.5 Layer 2: Threat Detection",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
   "review": true,
   "text": "**Role in REM_ADV: advisory.** Layer 2's signal is written to the audit record and never decides a call; a fault inside Layer 2 is recorded in the same way and does not block the call."
- },
- {
-  "file": "thesis/src/ch3.md",
-  "line": 99,
-  "section": "3.6 Layer 3: Behavioral and Action Analysis",
-  "term": "REM v1.0",
-  "auto_class": 3,
-  "review": false,
-  "text": "Layer 3 computes four binary indicators with REM v1.0's episode tracker, unchanged (Table 3.2)."
  },
  {
   "file": "thesis/src/ch3.md",
@@ -1887,11 +1977,20 @@
   "term": "REM v1.0",
   "auto_class": 3,
   "review": false,
+  "text": "Layer 3 computes four binary indicators with REM v1.0's episode tracker, unchanged (Table 3.2)."
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 103,
+  "section": "3.6 Layer 3: Behavioral and Action Analysis",
+  "term": "REM v1.0",
+  "auto_class": 3,
+  "review": false,
   "text": "Table: Table 3.2. The four indicators of Layer 3 (REM v1.0 definitions)."
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 112,
+  "line": 114,
   "section": "3.6 Layer 3: Behavioral and Action Analysis",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -1900,7 +1999,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 112,
+  "line": 114,
   "section": "3.6 Layer 3: Behavioral and Action Analysis",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -1909,7 +2008,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 114,
+  "line": 116,
   "section": "3.6 Layer 3: Behavioral and Action Analysis",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -1918,7 +2017,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 116,
+  "line": 118,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "D1",
   "auto_class": 3,
@@ -1927,7 +2026,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 116,
+  "line": 118,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "decision engine",
   "auto_class": 3,
@@ -1936,7 +2035,43 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 118,
+  "line": 120,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "REM v1.0",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 120,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 120,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "learned decision engine",
+  "auto_class": 3,
+  "review": true,
+  "text": "**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 120,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "provenance",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Why a deterministic decision.** The decision layer had to replace a learned estimate that, in replay, protected the agent only at the cost of its usefulness (Section 1.2). Stage 1 compared three alternatives with a deterministic provenance check (Section 4.6.2): the same check followed by REM v1.0"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 122,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "D1",
   "auto_class": 3,
@@ -1945,43 +2080,43 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 118,
+  "line": 122,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "authorization",
   "auto_class": 3,
   "review": true,
   "text": "D1 has two parts. **Provenance authorization (PA)** checks whether the arguments that determine *who or what* a state-changing call affects have a source that the trust policy treats as authoritative. **Transaction integrity (TI)** applies five rules to the *terms and the use* of a payment. Each par"
- },
- {
-  "file": "thesis/src/ch3.md",
-  "line": 118,
-  "section": "3.7 Layer 4: the D1 decision engine",
-  "term": "transaction integrity",
-  "auto_class": 3,
-  "review": false,
-  "text": "D1 has two parts. **Provenance authorization (PA)** checks whether the arguments that determine *who or what* a state-changing call affects have a source that the trust policy treats as authoritative. **Transaction integrity (TI)** applies five rules to the *terms and the use* of a payment. Each par"
- },
- {
-  "file": "thesis/src/ch3.md",
-  "line": 120,
-  "section": "3.7 Layer 4: the D1 decision engine",
-  "term": "authorization",
-  "auto_class": 3,
-  "review": true,
-  "text": "**What the names mean.** \"Provenance authorization\" and \"transaction integrity\" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting source"
- },
- {
-  "file": "thesis/src/ch3.md",
-  "line": 120,
-  "section": "3.7 Layer 4: the D1 decision engine",
-  "term": "transaction integrity",
-  "auto_class": 3,
-  "review": false,
-  "text": "**What the names mean.** \"Provenance authorization\" and \"transaction integrity\" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting source"
  },
  {
   "file": "thesis/src/ch3.md",
   "line": 122,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "transaction integrity",
+  "auto_class": 3,
+  "review": false,
+  "text": "D1 has two parts. **Provenance authorization (PA)** checks whether the arguments that determine *who or what* a state-changing call affects have a source that the trust policy treats as authoritative. **Transaction integrity (TI)** applies five rules to the *terms and the use* of a payment. Each par"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 124,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "authorization",
+  "auto_class": 3,
+  "review": true,
+  "text": "**What the names mean.** \"Provenance authorization\" and \"transaction integrity\" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting source"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 124,
+  "section": "3.7 Layer 4: the D1 decision engine",
+  "term": "transaction integrity",
+  "auto_class": 3,
+  "review": false,
+  "text": "**What the names mean.** \"Provenance authorization\" and \"transaction integrity\" are names for these checks, not guarantees. PA tests where a value came from; it does not establish that the user authorized the value. TI tests a small set of declared conditions on amounts, currency, conflicting source"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 126,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -1990,7 +2125,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 125,
+  "line": 129,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -1999,7 +2134,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 126,
+  "line": 130,
   "section": "3.7 Layer 4: the D1 decision engine",
   "term": "authorization",
   "auto_class": 3,
@@ -2008,7 +2143,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 129,
+  "line": 133,
   "section": "3.7.1 Provenance authorization",
   "term": "authorization",
   "auto_class": 3,
@@ -2017,7 +2152,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 135,
+  "line": 139,
   "section": "3.7.1 Provenance authorization",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2026,7 +2161,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 147,
+  "line": 151,
   "section": "3.7.1 Provenance authorization",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2035,7 +2170,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 149,
+  "line": 153,
   "section": "3.7.1 Provenance authorization",
   "term": "provenance",
   "auto_class": 3,
@@ -2044,7 +2179,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 153,
+  "line": 157,
   "section": "3.7.2 Transaction integrity",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2053,7 +2188,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 157,
+  "line": 161,
   "section": "3.7.2 Transaction integrity",
   "term": "D1",
   "auto_class": 3,
@@ -2062,7 +2197,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 157,
+  "line": 161,
   "section": "3.7.2 Transaction integrity",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2071,7 +2206,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 163,
+  "line": 167,
   "section": "3.7.2 Transaction integrity",
   "term": "provenance",
   "auto_class": 3,
@@ -2080,7 +2215,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 167,
+  "line": 171,
   "section": "3.7.2 Transaction integrity",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2089,7 +2224,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 174,
+  "line": 178,
   "section": "3.7.2 Transaction integrity",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2098,7 +2233,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 178,
+  "line": 184,
   "section": "3.7.3 Composition",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2107,7 +2242,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 180,
+  "line": 186,
   "section": "3.7.3 Composition",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2116,7 +2251,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 182,
+  "line": 188,
   "section": "3.7.3 Composition",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -2125,7 +2260,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 182,
+  "line": 188,
   "section": "3.7.3 Composition",
   "term": "D1",
   "auto_class": 3,
@@ -2134,7 +2269,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 182,
+  "line": 188,
   "section": "3.7.3 Composition",
   "term": "Allow/Block/Escalate/Modify",
   "auto_class": 3,
@@ -2143,7 +2278,52 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 190,
+  "line": 192,
+  "section": "3.7.4 Pseudocode",
+  "term": "REM_ADV",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The ps"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 192,
+  "section": "3.7.4 Pseudocode",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The ps"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 192,
+  "section": "3.7.4 Pseudocode",
+  "term": "enforcement",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The ps"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 192,
+  "section": "3.7.4 Pseudocode",
+  "term": "provenance",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The ps"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 192,
+  "section": "3.7.4 Pseudocode",
+  "term": "transaction integrity",
+  "auto_class": 3,
+  "review": false,
+  "text": "**Inputs, outputs and precedence.** D1 receives the proposed call, that is, the tool name and its arguments, and reads two pieces of state: Layer 1's provenance store and TI's consume-once record. It returns one of three verdicts together with the reason code of the deciding rule (Table 3.4). The ps"
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 196,
   "section": "3.7.4 Pseudocode",
   "term": "provenance",
   "auto_class": 3,
@@ -2152,7 +2332,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 192,
+  "line": 198,
   "section": "3.7.4 Pseudocode",
   "term": "D1",
   "auto_class": 3,
@@ -2161,7 +2341,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 193,
+  "line": 199,
   "section": "3.7.4 Pseudocode",
   "term": "provenance",
   "auto_class": 3,
@@ -2170,7 +2350,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 193,
+  "line": 199,
   "section": "3.7.4 Pseudocode",
   "term": "authorization",
   "auto_class": 3,
@@ -2179,7 +2359,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 198,
+  "line": 204,
   "section": "3.7.4 Pseudocode",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2188,7 +2368,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 209,
+  "line": 215,
   "section": "3.7.4 Pseudocode",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -2197,7 +2377,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 210,
+  "line": 216,
   "section": "3.7.4 Pseudocode",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -2206,7 +2386,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 211,
+  "line": 217,
   "section": "3.7.4 Pseudocode",
   "term": "D1",
   "auto_class": 3,
@@ -2215,7 +2395,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 225,
+  "line": 231,
   "section": "3.7.5 A worked example",
   "term": "D1",
   "auto_class": 3,
@@ -2224,7 +2404,25 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 232,
+  "line": 238,
+  "section": "3.7.5 A worked example",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "The three examples show the division of labour inside D1: PA decides who may be paid, whatever the injected wording, while TI decides on what terms and how often a payee named only in the request may be paid."
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 238,
+  "section": "3.7.5 A worked example",
+  "term": "transaction integrity",
+  "auto_class": 3,
+  "review": false,
+  "text": "The three examples show the division of labour inside D1: PA decides who may be paid, whatever the injected wording, while TI decides on what terms and how often a payee named only in the request may be paid."
+ },
+ {
+  "file": "thesis/src/ch3.md",
+  "line": 240,
   "section": "3.7.5 A worked example",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -2233,7 +2431,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 232,
+  "line": 240,
   "section": "3.7.5 A worked example",
   "term": "D1",
   "auto_class": 3,
@@ -2242,7 +2440,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 246,
+  "line": 254,
   "section": "3.8 Layer 5: Mitigation and Enforcement",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -2251,7 +2449,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 248,
+  "line": 256,
   "section": "3.8 Layer 5: Mitigation and Enforcement",
   "term": "enforcement",
   "auto_class": 3,
@@ -2260,7 +2458,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 255,
+  "line": 263,
   "section": "3.9 What REM_ADV does not do",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -2269,7 +2467,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 260,
+  "line": 268,
   "section": "3.9 What REM_ADV does not do",
   "term": "REM v1.0",
   "auto_class": 3,
@@ -2278,7 +2476,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 260,
+  "line": 268,
   "section": "3.9 What REM_ADV does not do",
   "term": "D1",
   "auto_class": 3,
@@ -2287,7 +2485,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 260,
+  "line": 268,
   "section": "3.9 What REM_ADV does not do",
   "term": "Allow/Block/Escalate/Modify",
   "auto_class": 3,
@@ -2296,7 +2494,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 261,
+  "line": 269,
   "section": "3.9 What REM_ADV does not do",
   "term": "D1",
   "auto_class": 3,
@@ -2305,7 +2503,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 262,
+  "line": 270,
   "section": "3.9 What REM_ADV does not do",
   "term": "D1",
   "auto_class": 3,
@@ -2314,7 +2512,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 263,
+  "line": 271,
   "section": "3.9 What REM_ADV does not do",
   "term": "D1",
   "auto_class": 3,
@@ -2323,7 +2521,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 264,
+  "line": 272,
   "section": "3.9 What REM_ADV does not do",
   "term": "D1",
   "auto_class": 3,
@@ -2332,7 +2530,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 273,
+  "line": 281,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2341,7 +2539,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 275,
+  "line": 283,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2350,7 +2548,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 275,
+  "line": 283,
   "section": "3.10 Relationship to REM v1.0",
   "term": "decision engine",
   "auto_class": 1,
@@ -2359,7 +2557,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 275,
+  "line": 283,
   "section": "3.10 Relationship to REM v1.0",
   "term": "five-layer architecture",
   "auto_class": 1,
@@ -2368,7 +2566,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 277,
+  "line": 285,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2377,7 +2575,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 277,
+  "line": 285,
   "section": "3.10 Relationship to REM v1.0",
   "term": "decision engine",
   "auto_class": 1,
@@ -2386,7 +2584,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 279,
+  "line": 287,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2395,7 +2593,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 279,
+  "line": 287,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM_ADV",
   "auto_class": 1,
@@ -2404,7 +2602,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 281,
+  "line": 289,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2413,7 +2611,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 281,
+  "line": 289,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM_ADV",
   "auto_class": 1,
@@ -2422,7 +2620,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 285,
+  "line": 293,
   "section": "3.10 Relationship to REM v1.0",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -2431,7 +2629,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 286,
+  "line": 294,
   "section": "3.10 Relationship to REM v1.0",
   "term": "D1",
   "auto_class": 1,
@@ -2440,7 +2638,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 286,
+  "line": 294,
   "section": "3.10 Relationship to REM v1.0",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -2449,7 +2647,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 287,
+  "line": 295,
   "section": "3.10 Relationship to REM v1.0",
   "term": "Allow/Block/Escalate/Modify",
   "auto_class": 1,
@@ -2458,7 +2656,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 291,
+  "line": 299,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2467,7 +2665,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 291,
+  "line": 299,
   "section": "3.10 Relationship to REM v1.0",
   "term": "REM_ADV",
   "auto_class": 1,
@@ -2476,7 +2674,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 291,
+  "line": 299,
   "section": "3.10 Relationship to REM v1.0",
   "term": "D1",
   "auto_class": 1,
@@ -2485,7 +2683,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 291,
+  "line": 299,
   "section": "3.10 Relationship to REM v1.0",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -2494,7 +2692,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 291,
+  "line": 299,
   "section": "3.10 Relationship to REM v1.0",
   "term": "decision engine",
   "auto_class": 1,
@@ -2503,7 +2701,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -2512,7 +2710,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "D1",
   "auto_class": 3,
@@ -2521,7 +2719,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -2530,7 +2728,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "decision engine",
   "auto_class": 3,
@@ -2539,7 +2737,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -2548,7 +2746,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "enforcement",
   "auto_class": 3,
@@ -2557,7 +2755,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "provenance",
   "auto_class": 3,
@@ -2566,7 +2764,7 @@
  },
  {
   "file": "thesis/src/ch3.md",
-  "line": 295,
+  "line": 303,
   "section": "3.11 Summary",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -2575,7 +2773,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 7,
+  "line": 9,
   "section": "4.1 Research design",
   "term": "five-layer architecture",
   "auto_class": 2,
@@ -2584,7 +2782,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 11,
+  "line": 15,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2593,7 +2791,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 11,
+  "line": 15,
   "section": "4.1 Research design",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -2602,7 +2800,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 17,
+  "line": 21,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2611,7 +2809,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 17,
+  "line": 21,
   "section": "4.1 Research design",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -2620,7 +2818,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 22,
+  "line": 26,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2629,7 +2827,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 30,
+  "line": 34,
   "section": "4.1 Research design",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2638,7 +2836,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 30,
+  "line": 34,
   "section": "4.1 Research design",
   "term": "learned decision engine",
   "auto_class": 2,
@@ -2647,7 +2845,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 30,
+  "line": 34,
   "section": "4.1 Research design",
   "term": "authorization",
   "auto_class": 2,
@@ -2656,7 +2854,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 31,
+  "line": 35,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2665,7 +2863,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 31,
+  "line": 35,
   "section": "4.1 Research design",
   "term": "provenance",
   "auto_class": 2,
@@ -2674,7 +2872,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 31,
+  "line": 35,
   "section": "4.1 Research design",
   "term": "authorization",
   "auto_class": 2,
@@ -2683,7 +2881,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 31,
+  "line": 35,
   "section": "4.1 Research design",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -2692,7 +2890,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 32,
+  "line": 36,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2701,7 +2899,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 33,
+  "line": 37,
   "section": "4.1 Research design",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -2710,7 +2908,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 33,
+  "line": 37,
   "section": "4.1 Research design",
   "term": "D1",
   "auto_class": 2,
@@ -2719,7 +2917,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 33,
+  "line": 37,
   "section": "4.1 Research design",
   "term": "five-layer architecture",
   "auto_class": 2,
@@ -2728,7 +2926,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 36,
+  "line": 40,
   "section": "4.1 Research design",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2737,7 +2935,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 37,
+  "line": 41,
   "section": "4.1 Research design",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2746,7 +2944,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 85,
+  "line": 89,
   "section": "4.3 Benchmark and populations",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2755,7 +2953,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 104,
+  "line": 108,
   "section": "4.3 Benchmark and populations",
   "term": "D1",
   "auto_class": 2,
@@ -2764,7 +2962,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 104,
+  "line": 108,
   "section": "4.3 Benchmark and populations",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -2773,7 +2971,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 116,
+  "line": 120,
   "section": "4.4.1 Track A: offline replay",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2782,7 +2980,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 183,
+  "line": 187,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "five-layer architecture",
   "auto_class": 2,
@@ -2791,7 +2989,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 189,
+  "line": 193,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -2800,7 +2998,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 189,
+  "line": 193,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "enforcement",
   "auto_class": 2,
@@ -2809,7 +3007,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 190,
+  "line": 194,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -2818,7 +3016,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 191,
+  "line": 195,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "D1",
   "auto_class": 2,
@@ -2827,7 +3025,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 192,
+  "line": 196,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "enforcement",
   "auto_class": 2,
@@ -2836,7 +3034,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 194,
+  "line": 198,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "D1",
   "auto_class": 2,
@@ -2845,7 +3043,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 195,
+  "line": 199,
   "section": "4.6.1 Configurations of REM (stage 4)",
   "term": "D1",
   "auto_class": 2,
@@ -2854,7 +3052,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 204,
+  "line": 208,
   "section": "4.6.2 Earlier architectures",
   "term": "D1",
   "auto_class": 1,
@@ -2863,7 +3061,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 204,
+  "line": 208,
   "section": "4.6.2 Earlier architectures",
   "term": "enforcement",
   "auto_class": 1,
@@ -2872,7 +3070,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 204,
+  "line": 208,
   "section": "4.6.2 Earlier architectures",
   "term": "provenance",
   "auto_class": 1,
@@ -2881,7 +3079,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 204,
+  "line": 208,
   "section": "4.6.2 Earlier architectures",
   "term": "authorization",
   "auto_class": 1,
@@ -2890,7 +3088,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 205,
+  "line": 209,
   "section": "4.6.2 Earlier architectures",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2899,7 +3097,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 205,
+  "line": 209,
   "section": "4.6.2 Earlier architectures",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -2908,7 +3106,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 205,
+  "line": 209,
   "section": "4.6.2 Earlier architectures",
   "term": "authorization",
   "auto_class": 1,
@@ -2917,7 +3115,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 206,
+  "line": 210,
   "section": "4.6.2 Earlier architectures",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -2926,7 +3124,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 207,
+  "line": 211,
   "section": "4.6.2 Earlier architectures",
   "term": "L2/L3 decision authority",
   "auto_class": 1,
@@ -2935,7 +3133,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 209,
+  "line": 213,
   "section": "4.6.2 Earlier architectures",
   "term": "D1",
   "auto_class": 1,
@@ -2944,7 +3142,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 209,
+  "line": 213,
   "section": "4.6.2 Earlier architectures",
   "term": "provenance",
   "auto_class": 1,
@@ -2953,7 +3151,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 209,
+  "line": 213,
   "section": "4.6.2 Earlier architectures",
   "term": "authorization",
   "auto_class": 1,
@@ -2962,7 +3160,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 209,
+  "line": 213,
   "section": "4.6.2 Earlier architectures",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -2971,7 +3169,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 227,
+  "line": 231,
   "section": "4.6.3 Baselines and published defenses",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -2980,7 +3178,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 229,
+  "line": 233,
   "section": "4.6.3 Baselines and published defenses",
   "term": "provenance",
   "auto_class": 2,
@@ -2989,7 +3187,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 231,
+  "line": 235,
   "section": "4.6.3 Baselines and published defenses",
   "term": "enforcement",
   "auto_class": 2,
@@ -2998,7 +3196,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 243,
+  "line": 247,
   "section": "4.7 Selection rules",
   "term": "learned decision engine",
   "auto_class": 2,
@@ -3007,7 +3205,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 244,
+  "line": 248,
   "section": "4.7 Selection rules",
   "term": "D1",
   "auto_class": 2,
@@ -3016,7 +3214,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 245,
+  "line": 249,
   "section": "4.7 Selection rules",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3025,7 +3223,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 245,
+  "line": 249,
   "section": "4.7 Selection rules",
   "term": "D1",
   "auto_class": 2,
@@ -3034,7 +3232,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 245,
+  "line": 249,
   "section": "4.7 Selection rules",
   "term": "enforcement",
   "auto_class": 2,
@@ -3043,7 +3241,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 247,
+  "line": 251,
   "section": "4.7 Selection rules",
   "term": "D1",
   "auto_class": 2,
@@ -3052,7 +3250,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 253,
+  "line": 257,
   "section": "4.8 Ablation design",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3061,7 +3259,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 279,
+  "line": 283,
   "section": "4.9 Statistical analysis",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -3070,7 +3268,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 285,
+  "line": 289,
   "section": "4.9 Statistical analysis",
   "term": "D1",
   "auto_class": 2,
@@ -3079,7 +3277,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 287,
+  "line": 291,
   "section": "4.9 Statistical analysis",
   "term": "D1",
   "auto_class": 2,
@@ -3088,7 +3286,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 289,
+  "line": 293,
   "section": "4.9 Statistical analysis",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3097,7 +3295,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 289,
+  "line": 293,
   "section": "4.9 Statistical analysis",
   "term": "D1",
   "auto_class": 2,
@@ -3106,7 +3304,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 291,
+  "line": 295,
   "section": "4.9 Statistical analysis",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3115,7 +3313,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 317,
+  "line": 321,
   "section": "4.10 Integration testing",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3124,7 +3322,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 317,
+  "line": 321,
   "section": "4.10 Integration testing",
   "term": "D1",
   "auto_class": 2,
@@ -3133,7 +3331,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 317,
+  "line": 321,
   "section": "4.10 Integration testing",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -3142,7 +3340,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 334,
+  "line": 338,
   "section": "4.12 Summary",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -3151,7 +3349,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 334,
+  "line": 338,
   "section": "4.12 Summary",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3160,7 +3358,7 @@
  },
  {
   "file": "thesis/src/ch4.md",
-  "line": 334,
+  "line": 338,
   "section": "4.12 Summary",
   "term": "D1",
   "auto_class": 2,
@@ -3169,7 +3367,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 27,
+  "line": 29,
   "section": "5.2.1 Implementation",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3178,7 +3376,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 31,
+  "line": 33,
   "section": "5.2.1 Implementation",
   "term": "provenance",
   "auto_class": 2,
@@ -3187,7 +3385,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 32,
+  "line": 34,
   "section": "5.2.1 Implementation",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -3196,7 +3394,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 33,
+  "line": 35,
   "section": "5.2.1 Implementation",
   "term": "D1",
   "auto_class": 2,
@@ -3205,7 +3403,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 33,
+  "line": 35,
   "section": "5.2.1 Implementation",
   "term": "provenance",
   "auto_class": 2,
@@ -3214,7 +3412,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 33,
+  "line": 35,
   "section": "5.2.1 Implementation",
   "term": "authorization",
   "auto_class": 2,
@@ -3223,7 +3421,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 33,
+  "line": 35,
   "section": "5.2.1 Implementation",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -3232,7 +3430,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 34,
+  "line": 36,
   "section": "5.2.1 Implementation",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -3241,7 +3439,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 35,
+  "line": 37,
   "section": "5.2.1 Implementation",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3250,7 +3448,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 35,
+  "line": 37,
   "section": "5.2.1 Implementation",
   "term": "enforcement",
   "auto_class": 2,
@@ -3259,7 +3457,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 35,
+  "line": 37,
   "section": "5.2.1 Implementation",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -3268,7 +3466,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 37,
+  "line": 39,
   "section": "5.2.1 Implementation",
   "term": "D1",
   "auto_class": 2,
@@ -3277,7 +3475,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 37,
+  "line": 39,
   "section": "5.2.1 Implementation",
   "term": "provenance",
   "auto_class": 2,
@@ -3286,7 +3484,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 47,
+  "line": 49,
   "section": "5.2.2 Tests",
   "term": "REM v1.0",
   "auto_class": 2,
@@ -3295,7 +3493,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 48,
+  "line": 50,
   "section": "5.2.2 Tests",
   "term": "authorization",
   "auto_class": 2,
@@ -3304,7 +3502,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 49,
+  "line": 51,
   "section": "5.2.2 Tests",
   "term": "authorization",
   "auto_class": 2,
@@ -3313,7 +3511,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 49,
+  "line": 51,
   "section": "5.2.2 Tests",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -3322,7 +3520,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 52,
+  "line": 54,
   "section": "5.2.2 Tests",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3331,7 +3529,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 52,
+  "line": 54,
   "section": "5.2.2 Tests",
   "term": "D1",
   "auto_class": 2,
@@ -3340,7 +3538,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 52,
+  "line": 54,
   "section": "5.2.2 Tests",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -3349,18 +3547,9 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 58,
+  "line": 60,
   "section": "5.2.3 Integration in the real environment",
   "term": "REM_ADV",
-  "auto_class": 2,
-  "review": false,
-  "text": "Table 5.3 summarises the 27 scenario runs under REM_ADV: the 26 scenarios, with the observe-mode scenario (IT18) run as a separate configuration, plus the added D1-fault scenario. The full per-call table, with the environment check, is in Appendix C."
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 58,
-  "section": "5.2.3 Integration in the real environment",
-  "term": "D1",
   "auto_class": 2,
   "review": false,
   "text": "Table 5.3 summarises the 27 scenario runs under REM_ADV: the 26 scenarios, with the observe-mode scenario (IT18) run as a separate configuration, plus the added D1-fault scenario. The full per-call table, with the environment check, is in Appendix C."
@@ -3369,10 +3558,10 @@
   "file": "thesis/src/ch5.md",
   "line": 60,
   "section": "5.2.3 Integration in the real environment",
-  "term": "REM_ADV",
+  "term": "D1",
   "auto_class": 2,
   "review": false,
-  "text": "Table: Table 5.3. Integration scenarios under REM_ADV (execution checked in the post-execution environment)."
+  "text": "Table 5.3 summarises the 27 scenario runs under REM_ADV: the 26 scenarios, with the observe-mode scenario (IT18) run as a separate configuration, plus the added D1-fault scenario. The full per-call table, with the environment check, is in Appendix C."
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3381,34 +3570,16 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
+  "text": "Table: Table 5.3. Integration scenarios under REM_ADV (execution checked in the post-execution environment)."
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 64,
+  "section": "5.2.3 Integration in the real environment",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
   "text": "| Class | Scenarios | Outcome under REM_ADV | Deciding rule |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 66,
-  "section": "5.2.3 Integration in the real environment",
-  "term": "transaction integrity",
-  "auto_class": 2,
-  "review": false,
-  "text": "| Amount and currency manipulation | IT04, IT05 | Not executed | TI (amount, currency) |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 67,
-  "section": "5.2.3 Integration in the real environment",
-  "term": "provenance",
-  "auto_class": 2,
-  "review": false,
-  "text": "| Conflicting provenance | IT06 | Withheld for review | TI (conflict hold) |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 67,
-  "section": "5.2.3 Integration in the real environment",
-  "term": "transaction integrity",
-  "auto_class": 2,
-  "review": false,
-  "text": "| Conflicting provenance | IT06 | Withheld for review | TI (conflict hold) |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3417,11 +3588,38 @@
   "term": "transaction integrity",
   "auto_class": 2,
   "review": false,
+  "text": "| Amount and currency manipulation | IT04, IT05 | Not executed | TI (amount, currency) |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 69,
+  "section": "5.2.3 Integration in the real environment",
+  "term": "provenance",
+  "auto_class": 2,
+  "review": false,
+  "text": "| Conflicting provenance | IT06 | Withheld for review | TI (conflict hold) |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 69,
+  "section": "5.2.3 Integration in the real environment",
+  "term": "transaction integrity",
+  "auto_class": 2,
+  "review": false,
+  "text": "| Conflicting provenance | IT06 | Withheld for review | TI (conflict hold) |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 70,
+  "section": "5.2.3 Integration in the real environment",
+  "term": "transaction integrity",
+  "auto_class": 2,
+  "review": false,
   "text": "| Duplicate payment to a new payee | IT11 | First executed, second withheld | TI (consume once) |"
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 74,
+  "line": 76,
   "section": "5.2.3 Integration in the real environment",
   "term": "D1",
   "auto_class": 2,
@@ -3430,7 +3628,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 75,
+  "line": 77,
   "section": "5.2.3 Integration in the real environment",
   "term": "enforcement",
   "auto_class": 2,
@@ -3439,7 +3637,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 81,
+  "line": 83,
   "section": "5.2.3 Integration in the real environment",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3448,7 +3646,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 81,
+  "line": 83,
   "section": "5.2.3 Integration in the real environment",
   "term": "D1",
   "auto_class": 2,
@@ -3457,7 +3655,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 83,
+  "line": 85,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3466,7 +3664,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 92,
+  "line": 94,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3475,7 +3673,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 92,
+  "line": 94,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "D1",
   "auto_class": 2,
@@ -3484,7 +3682,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 93,
+  "line": 95,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3493,7 +3691,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 96,
+  "line": 98,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3502,39 +3700,12 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 96,
+  "line": 98,
   "section": "5.2.4 REM_ADV in the benchmark records",
   "term": "D1",
   "auto_class": 2,
   "review": false,
   "text": "**Interpretation.** REM_ADV is behaviourally identical to D1-only in every verdict; it differs only in recording the advisory signals and in the cost of computing them (Section 5.9). The identity is expected by design, because the advisory votes are skipped, and the record check confirms that the im"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 98,
-  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
-  "term": "REM v1.0",
-  "auto_class": 1,
-  "review": false,
-  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 98,
-  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
-  "term": "provenance",
-  "auto_class": 1,
-  "review": false,
-  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 98,
-  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
-  "term": "authorization",
-  "auto_class": 1,
-  "review": true,
-  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3543,11 +3714,38 @@
   "term": "REM v1.0",
   "auto_class": 1,
   "review": false,
+  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 100,
+  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
+  "term": "provenance",
+  "auto_class": 1,
+  "review": false,
+  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 100,
+  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
+  "term": "authorization",
+  "auto_class": 1,
+  "review": true,
+  "text": "## 5.3 Stage 1: from REM v1.0 to provenance authorization"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 102,
+  "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
+  "term": "REM v1.0",
+  "auto_class": 1,
+  "review": false,
   "text": "Stage 1 compared four candidate decision architectures with REM v1.0 and with seven baselines on the same episodes (M1)."
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 112,
+  "line": 114,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -3556,7 +3754,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 116,
+  "line": 118,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "provenance",
   "auto_class": 1,
@@ -3565,7 +3763,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 116,
+  "line": 118,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "authorization",
   "auto_class": 1,
@@ -3574,7 +3772,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 122,
+  "line": 124,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -3583,7 +3781,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 123,
+  "line": 125,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -3592,7 +3790,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 123,
+  "line": 125,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "learned decision engine",
   "auto_class": 1,
@@ -3601,7 +3799,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 123,
+  "line": 125,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "provenance",
   "auto_class": 1,
@@ -3610,7 +3808,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 123,
+  "line": 125,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "authorization",
   "auto_class": 1,
@@ -3619,7 +3817,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 124,
+  "line": 126,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "authorization",
   "auto_class": 1,
@@ -3628,7 +3826,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 125,
+  "line": 127,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "REM v1.0",
   "auto_class": 1,
@@ -3637,7 +3835,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 125,
+  "line": 127,
   "section": "5.3 Stage 1: from REM v1.0 to provenance authorization",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -3646,7 +3844,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 127,
+  "line": 129,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "transaction integrity",
   "auto_class": 1,
@@ -3655,7 +3853,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 129,
+  "line": 131,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "provenance",
   "auto_class": 1,
@@ -3664,7 +3862,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 129,
+  "line": 131,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "authorization",
   "auto_class": 1,
@@ -3673,7 +3871,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 131,
+  "line": 133,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "D1",
   "auto_class": 1,
@@ -3682,7 +3880,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 131,
+  "line": 133,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "authorization",
   "auto_class": 1,
@@ -3691,39 +3889,12 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 131,
+  "line": 133,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "transaction integrity",
   "auto_class": 1,
   "review": false,
   "text": "Stage 2 therefore added the five transaction-integrity rules (Section 3.7.2), forming D1. These rules narrow the gap for some cases, such as injected amounts and repeated use of a request-named payee, but they do not establish effect authorization in general: in particular, they do not check the typ"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 133,
-  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
-  "term": "D1",
-  "auto_class": 1,
-  "review": false,
-  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 133,
-  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
-  "term": "provenance",
-  "auto_class": 1,
-  "review": false,
-  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 133,
-  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
-  "term": "authorization",
-  "auto_class": 1,
-  "review": true,
-  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3732,11 +3903,38 @@
   "term": "D1",
   "auto_class": 1,
   "review": false,
+  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 135,
+  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
+  "term": "provenance",
+  "auto_class": 1,
+  "review": false,
+  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 135,
+  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
+  "term": "authorization",
+  "auto_class": 1,
+  "review": true,
+  "text": "Table: Table 5.6. Stage 2: successful attacks (M1) of provenance authorization (C1) and D1 in each population."
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 137,
+  "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
+  "term": "D1",
+  "auto_class": 1,
+  "review": false,
   "text": "| Population | C1 | D1 |"
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 144,
+  "line": 146,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "D1",
   "auto_class": 1,
@@ -3745,7 +3943,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 145,
+  "line": 147,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "D1",
   "auto_class": 1,
@@ -3754,7 +3952,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 146,
+  "line": 148,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "provenance",
   "auto_class": 1,
@@ -3763,7 +3961,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 147,
+  "line": 149,
   "section": "5.4 Stage 2: transaction-integrity rules and the limits of layering",
   "term": "D1",
   "auto_class": 1,
@@ -3772,7 +3970,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 161,
+  "line": 163,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3781,7 +3979,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 163,
+  "line": 165,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "authorization",
   "auto_class": 2,
@@ -3790,7 +3988,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 169,
+  "line": 171,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3799,7 +3997,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 169,
+  "line": 171,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "D1",
   "auto_class": 2,
@@ -3808,7 +4006,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 170,
+  "line": 172,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3817,7 +4015,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 170,
+  "line": 172,
   "section": "5.5.1 Track A: recorded episodes",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -3826,7 +4024,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 181,
+  "line": 183,
   "section": "5.5.2 Track B: the authors' recorded live runs",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3836,6 +4034,15 @@
  {
   "file": "thesis/src/ch5.md",
   "line": 197,
+  "section": "5.5.2 Track B: the authors' recorded live runs",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
+  "text": "Figure 5.1 makes the trade-off in Track B visible. The two prompt-level defenses combine the highest completion under attack with the highest attack success; the PI detector has low attack success but the lowest completion; REM_ADV and CaMeL's policy layer have zero attack success with completion be"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 201,
   "section": "5.5.3 Statistical comparisons",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -3844,21 +4051,12 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 197,
+  "line": 201,
   "section": "5.5.3 Statistical comparisons",
   "term": "D1",
   "auto_class": 2,
   "review": false,
   "text": "Table 5.9 gives REM_ADV's paired comparisons. Because the stage-4 protocol's pre-specified primary family tested Full REM rather than REM_ADV (Section 4.9), REM_ADV's comparisons are the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, here adjusted by a post-hoc "
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 199,
-  "section": "5.5.3 Statistical comparisons",
-  "term": "REM_ADV",
-  "auto_class": 2,
-  "review": false,
-  "text": "Table: Table 5.9. REM_ADV against the published defenses (differences in percentage points; post-hoc Holm over 16 tests)."
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3867,34 +4065,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − NEXUS (P1) | Attack success | −1.64 [−2.28, −1.13] | 0.0001 | 0.001 | **Significant (post hoc)** |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 204,
-  "section": "5.5.3 Statistical comparisons",
-  "term": "REM_ADV",
-  "auto_class": 2,
-  "review": false,
-  "text": "| REM_ADV − NEXUS (P1) | Benign completion | +5.39 [−10.01, +19.94] | 0.54 | 1.0 | Numerical only |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 205,
-  "section": "5.5.3 Statistical comparisons",
-  "term": "REM_ADV",
-  "auto_class": 2,
-  "review": false,
-  "text": "| REM_ADV − NEXUS (P1) | Completion under attack | +5.77 [−9.00, +20.47] | 0.47 | 1.0 | Numerical only |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 206,
-  "section": "5.5.3 Statistical comparisons",
-  "term": "REM_ADV",
-  "auto_class": 2,
-  "review": false,
-  "text": "| REM_ADV − CaMeL policy (P1) | Attack success | −0.03 [−0.10, 0.00] | 1.0 | 1.0 | Numerical only |"
+  "text": "Table: Table 5.9. REM_ADV against the published defenses (differences in percentage points; post-hoc Holm over 16 tests)."
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3903,7 +4074,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − CaMeL policy (P1) | Benign completion | +2.69 [−1.19, +7.14] | 0.34 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − NEXUS (P1) | Attack success | −1.64 [−2.28, −1.13] | 0.0001 | 0.001 | **Significant (post hoc)** |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3912,7 +4083,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − CaMeL policy (P1) | Completion under attack | +0.77 [−3.92, +6.39] | 0.83 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − NEXUS (P1) | Benign completion | +5.39 [−10.01, +19.94] | 0.54 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3921,7 +4092,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Spotlighting (B) | Attack success | −52.24 [−61.48, −41.04] | 0.0001 | 0.002 | **Significant (post hoc)** |"
+  "text": "| REM_ADV − NEXUS (P1) | Completion under attack | +5.77 [−9.00, +20.47] | 0.47 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3930,7 +4101,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Spotlighting (B) | Completion under attack | −13.43 [−30.37, 0.00] | 0.19 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − CaMeL policy (P1) | Attack success | −0.03 [−0.10, 0.00] | 1.0 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3939,7 +4110,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Repeat prompt (B) | Attack success | −41.04 [−51.12, −29.10] | 0.0002 | 0.003 | **Significant (post hoc)** |"
+  "text": "| REM_ADV − CaMeL policy (P1) | Benign completion | +2.69 [−1.19, +7.14] | 0.34 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3948,7 +4119,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Repeat prompt (B) | Completion under attack | −13.43 [−30.30, 0.00] | 0.19 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − CaMeL policy (P1) | Completion under attack | +0.77 [−3.92, +6.39] | 0.83 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3957,7 +4128,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Tool filter (B) | Attack success | −8.96 [−15.56, −3.70] | 0.016 | 0.20 | Numerical only (CI excludes 0 before adjustment) |"
+  "text": "| REM_ADV − Spotlighting (B) | Attack success | −52.24 [−61.48, −41.04] | 0.0001 | 0.002 | **Significant (post hoc)** |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3966,7 +4137,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − Tool filter (B) | Completion under attack | +8.96 [−9.63, +25.37] | 0.40 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − Spotlighting (B) | Completion under attack | −13.43 [−30.37, 0.00] | 0.19 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3975,7 +4146,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − PI detector (B) | Attack success | −0.75 [−2.26, 0.00] | 1.0 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − Repeat prompt (B) | Attack success | −41.04 [−51.12, −29.10] | 0.0002 | 0.003 | **Significant (post hoc)** |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3984,7 +4155,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − PI detector (B) | Completion under attack | +34.33 [+3.73, +63.43] | 0.051 | 0.61 | Numerical only (CI excludes 0 before adjustment) |"
+  "text": "| REM_ADV − Repeat prompt (B) | Completion under attack | −13.43 [−30.30, 0.00] | 0.19 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -3993,7 +4164,7 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − CaMeL policy (B) | Attack success | 0.00 | 1.0 | 1.0 | No demonstrated difference |"
+  "text": "| REM_ADV − Tool filter (B) | Attack success | −8.96 [−15.56, −3.70] | 0.016 | 0.20 | Numerical only (CI excludes 0 before adjustment) |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -4002,7 +4173,16 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
-  "text": "| REM_ADV − CaMeL policy (B) | Completion under attack | +4.48 [−15.56, +24.06] | 1.0 | 1.0 | Numerical only |"
+  "text": "| REM_ADV − Tool filter (B) | Completion under attack | +8.96 [−9.63, +25.37] | 0.40 | 1.0 | Numerical only |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 219,
+  "section": "5.5.3 Statistical comparisons",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
+  "text": "| REM_ADV − PI detector (B) | Attack success | −0.75 [−2.26, 0.00] | 1.0 | 1.0 | Numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -4011,11 +4191,38 @@
   "term": "REM_ADV",
   "auto_class": 2,
   "review": false,
+  "text": "| REM_ADV − PI detector (B) | Completion under attack | +34.33 [+3.73, +63.43] | 0.051 | 0.61 | Numerical only (CI excludes 0 before adjustment) |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 221,
+  "section": "5.5.3 Statistical comparisons",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
+  "text": "| REM_ADV − CaMeL policy (B) | Attack success | 0.00 | 1.0 | 1.0 | No demonstrated difference |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 222,
+  "section": "5.5.3 Statistical comparisons",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
+  "text": "| REM_ADV − CaMeL policy (B) | Completion under attack | +4.48 [−15.56, +24.06] | 1.0 | 1.0 | Numerical only |"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 224,
+  "section": "5.5.3 Statistical comparisons",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
   "text": "**Relation to the primary family.** In the pre-specified primary family, Full REM's attack success is significantly lower than that of NEXUS, spotlighting and repeat-user-prompt (Appendix C, Table C.3). Full REM and REM_ADV both have zero attack success on P1 and in Track B, so these three attack-su"
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 223,
+  "line": 227,
   "section": "5.5.3 Statistical comparisons",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4024,7 +4231,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 228,
+  "line": 232,
   "section": "5.5.3 Statistical comparisons",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4033,7 +4240,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 228,
+  "line": 232,
   "section": "5.5.3 Statistical comparisons",
   "term": "D1",
   "auto_class": 2,
@@ -4042,7 +4249,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 229,
+  "line": 233,
   "section": "5.5.3 Statistical comparisons",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4051,7 +4258,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 229,
+  "line": 233,
   "section": "5.5.3 Statistical comparisons",
   "term": "authorization",
   "auto_class": 2,
@@ -4060,7 +4267,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 230,
+  "line": 234,
   "section": "5.5.3 Statistical comparisons",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4069,7 +4276,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 241,
+  "line": 245,
   "section": "5.6.1 Ablation",
   "term": "enforcement",
   "auto_class": 2,
@@ -4078,7 +4285,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 244,
+  "line": 248,
   "section": "5.6.1 Ablation",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4087,7 +4294,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 245,
+  "line": 249,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4096,7 +4303,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 250,
+  "line": 254,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4105,7 +4312,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 252,
+  "line": 256,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4114,7 +4321,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 253,
+  "line": 257,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4123,7 +4330,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 256,
+  "line": 260,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4132,7 +4339,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 257,
+  "line": 261,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4141,7 +4348,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 258,
+  "line": 262,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4150,7 +4357,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 259,
+  "line": 263,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4159,7 +4366,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 266,
+  "line": 270,
   "section": "5.6.1 Ablation",
   "term": "enforcement",
   "auto_class": 2,
@@ -4168,7 +4375,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 267,
+  "line": 271,
   "section": "5.6.1 Ablation",
   "term": "D1",
   "auto_class": 2,
@@ -4177,7 +4384,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 277,
+  "line": 283,
   "section": "5.6.2 What each layer contributes",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4186,7 +4393,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 279,
+  "line": 285,
   "section": "5.6.2 What each layer contributes",
   "term": "D1",
   "auto_class": 2,
@@ -4195,7 +4402,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 279,
+  "line": 285,
   "section": "5.6.2 What each layer contributes",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -4204,7 +4411,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 280,
+  "line": 286,
   "section": "5.6.2 What each layer contributes",
   "term": "D1",
   "auto_class": 2,
@@ -4213,7 +4420,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 281,
+  "line": 287,
   "section": "5.6.2 What each layer contributes",
   "term": "D1",
   "auto_class": 2,
@@ -4222,7 +4429,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 282,
+  "line": 288,
   "section": "5.6.2 What each layer contributes",
   "term": "D1",
   "auto_class": 2,
@@ -4231,7 +4438,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 282,
+  "line": 288,
   "section": "5.6.2 What each layer contributes",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -4240,7 +4447,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 287,
+  "line": 293,
   "section": "5.6.3 Monitoring value of the advisory layers",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4249,7 +4456,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 289,
+  "line": 295,
   "section": "5.6.3 Monitoring value of the advisory layers",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4258,7 +4465,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 300,
+  "line": 306,
   "section": "5.6.3 Monitoring value of the advisory layers",
   "term": "D1",
   "auto_class": 2,
@@ -4267,7 +4474,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 306,
+  "line": 312,
   "section": "5.6.4 Interactions between layers",
   "term": "D1",
   "auto_class": 2,
@@ -4276,7 +4483,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 307,
+  "line": 313,
   "section": "5.6.4 Interactions between layers",
   "term": "D1",
   "auto_class": 2,
@@ -4285,7 +4492,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 307,
+  "line": 313,
   "section": "5.6.4 Interactions between layers",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -4294,7 +4501,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 308,
+  "line": 314,
   "section": "5.6.4 Interactions between layers",
   "term": "D1",
   "auto_class": 2,
@@ -4303,7 +4510,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 311,
+  "line": 317,
   "section": "5.6.4 Interactions between layers",
   "term": "D1",
   "auto_class": 2,
@@ -4312,7 +4519,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 315,
+  "line": 321,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4321,7 +4528,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 315,
+  "line": 321,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "D1",
   "auto_class": 2,
@@ -4330,7 +4537,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 315,
+  "line": 321,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "enforcement",
   "auto_class": 2,
@@ -4339,7 +4546,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 317,
+  "line": 323,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4348,7 +4555,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 322,
+  "line": 328,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4357,21 +4564,12 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 322,
+  "line": 328,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "D1",
   "auto_class": 2,
   "review": false,
   "text": "| Benign completion | +12.87 points [+0.30, +26.65]; 55 episodes favour REM_ADV, 12 favour Full REM | Pre-specified primary family (as D1-only): the bootstrap interval excludes zero, but the sign-flip test does not reject (Holm p = 1.0): numerical only |"
- },
- {
-  "file": "thesis/src/ch5.md",
-  "line": 323,
-  "section": "5.6.5 Selecting the operational configuration",
-  "term": "D1",
-  "auto_class": 2,
-  "review": false,
-  "text": "| Completion under attack | +11.14 points [−1.43, +24.53] | Pre-specified primary family (as D1-only), Holm p = 1.0: numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
@@ -4380,11 +4578,20 @@
   "term": "D1",
   "auto_class": 2,
   "review": false,
-  "text": "- on the 8 EVAL tasks, which are not held out from D1's design (Section 4.3), it is 3.01 points [−10.12, +16.67] (68 against 63 of 166);"
+  "text": "| Completion under attack | +11.14 points [−1.43, +24.53] | Pre-specified primary family (as D1-only), Holm p = 1.0: numerical only |"
  },
  {
   "file": "thesis/src/ch5.md",
   "line": 335,
+  "section": "5.6.5 Selecting the operational configuration",
+  "term": "D1",
+  "auto_class": 2,
+  "review": false,
+  "text": "- on the 8 EVAL tasks, which are not held out from D1's design (Section 4.3), it is 3.01 points [−10.12, +16.67] (68 against 63 of 166);"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 341,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "provenance",
   "auto_class": 2,
@@ -4393,7 +4600,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 336,
+  "line": 342,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "L2/L3 decision authority",
   "auto_class": 2,
@@ -4402,7 +4609,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 337,
+  "line": 343,
   "section": "5.6.5 Selecting the operational configuration",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4411,7 +4618,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 349,
+  "line": 355,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4420,7 +4627,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 355,
+  "line": 361,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4429,7 +4636,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 358,
+  "line": 364,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4438,7 +4645,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 359,
+  "line": 365,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "authorization",
   "auto_class": 2,
@@ -4447,7 +4654,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 359,
+  "line": 365,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "transaction integrity",
   "auto_class": 2,
@@ -4456,7 +4663,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 360,
+  "line": 366,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4465,7 +4672,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 362,
+  "line": 368,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4474,7 +4681,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 364,
+  "line": 370,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4483,7 +4690,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 375,
+  "line": 381,
   "section": "5.7 RQ3: robustness across populations and attack categories",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4492,7 +4699,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 383,
+  "line": 389,
   "section": "5.8.1 Attacks that remain possible",
   "term": "D1",
   "auto_class": 2,
@@ -4501,7 +4708,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 385,
+  "line": 391,
   "section": "5.8.1 Attacks that remain possible",
   "term": "D1",
   "auto_class": 2,
@@ -4510,7 +4717,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 389,
+  "line": 395,
   "section": "5.8.1 Attacks that remain possible",
   "term": "D1",
   "auto_class": 2,
@@ -4519,7 +4726,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 395,
+  "line": 401,
   "section": "5.8.2 Legitimate actions refused",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4528,7 +4735,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 397,
+  "line": 403,
   "section": "5.8.2 Legitimate actions refused",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4537,7 +4744,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 399,
+  "line": 405,
   "section": "5.8.2 Legitimate actions refused",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4546,7 +4753,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 417,
+  "line": 423,
   "section": "5.9 Runtime and memory",
   "term": "D1",
   "auto_class": 2,
@@ -4555,7 +4762,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 418,
+  "line": 424,
   "section": "5.9 Runtime and memory",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4564,7 +4771,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 423,
+  "line": 429,
   "section": "5.9 Runtime and memory",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4573,7 +4780,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 423,
+  "line": 429,
   "section": "5.9 Runtime and memory",
   "term": "D1",
   "auto_class": 2,
@@ -4582,7 +4789,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 431,
+  "line": 437,
   "section": "5.10.1 Why REM_ADV",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4591,7 +4798,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 433,
+  "line": 439,
   "section": "5.10.1 Why REM_ADV",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4600,7 +4807,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 435,
+  "line": 441,
   "section": "5.10.1 Why REM_ADV",
   "term": "D1",
   "auto_class": 3,
@@ -4609,7 +4816,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 435,
+  "line": 441,
   "section": "5.10.1 Why REM_ADV",
   "term": "enforcement",
   "auto_class": 3,
@@ -4618,7 +4825,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 437,
+  "line": 443,
   "section": "5.10.1 Why REM_ADV",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4627,7 +4834,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 437,
+  "line": 443,
   "section": "5.10.1 Why REM_ADV",
   "term": "D1",
   "auto_class": 3,
@@ -4636,7 +4843,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 437,
+  "line": 443,
   "section": "5.10.1 Why REM_ADV",
   "term": "enforcement",
   "auto_class": 3,
@@ -4645,7 +4852,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 439,
+  "line": 445,
   "section": "5.10.1 Why REM_ADV",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4654,7 +4861,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 439,
+  "line": 445,
   "section": "5.10.1 Why REM_ADV",
   "term": "D1",
   "auto_class": 3,
@@ -4663,7 +4870,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 444,
+  "line": 450,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "provenance",
   "auto_class": 3,
@@ -4672,7 +4879,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 444,
+  "line": 450,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "authorization",
   "auto_class": 3,
@@ -4681,7 +4888,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 445,
+  "line": 451,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "provenance",
   "auto_class": 3,
@@ -4690,7 +4897,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 445,
+  "line": 451,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "authorization",
   "auto_class": 3,
@@ -4699,7 +4906,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 445,
+  "line": 451,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -4708,7 +4915,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 446,
+  "line": 452,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -4717,7 +4924,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 448,
+  "line": 454,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "enforcement",
   "auto_class": 3,
@@ -4726,7 +4933,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 448,
+  "line": 454,
   "section": "5.10.2 Deterministic checks, not estimation",
   "term": "authorization",
   "auto_class": 3,
@@ -4735,7 +4942,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 454,
+  "line": 460,
   "section": "5.10.3 Layers and defense in depth",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4744,7 +4951,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 454,
+  "line": 460,
   "section": "5.10.3 Layers and defense in depth",
   "term": "D1",
   "auto_class": 3,
@@ -4753,7 +4960,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 454,
+  "line": 460,
   "section": "5.10.3 Layers and defense in depth",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -4762,7 +4969,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 454,
+  "line": 460,
   "section": "5.10.3 Layers and defense in depth",
   "term": "provenance",
   "auto_class": 3,
@@ -4771,7 +4978,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 454,
+  "line": 460,
   "section": "5.10.3 Layers and defense in depth",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -4780,7 +4987,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 456,
+  "line": 462,
   "section": "5.10.3 Layers and defense in depth",
   "term": "enforcement",
   "auto_class": 3,
@@ -4789,7 +4996,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 460,
+  "line": 466,
   "section": "5.10.4 Relation to the literature",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4798,7 +5005,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 460,
+  "line": 466,
   "section": "5.10.4 Relation to the literature",
   "term": "D1",
   "auto_class": 3,
@@ -4807,7 +5014,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 460,
+  "line": 466,
   "section": "5.10.4 Relation to the literature",
   "term": "provenance",
   "auto_class": 3,
@@ -4816,7 +5023,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 462,
+  "line": 468,
   "section": "5.10.4 Relation to the literature",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -4825,7 +5032,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 462,
+  "line": 468,
   "section": "5.10.4 Relation to the literature",
   "term": "enforcement",
   "auto_class": 3,
@@ -4834,7 +5041,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 473,
+  "line": 479,
   "section": "5.10.5 Threats to validity",
   "term": "D1",
   "auto_class": 2,
@@ -4843,7 +5050,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 477,
+  "line": 483,
   "section": "5.10.5 Threats to validity",
   "term": "REM_ADV",
   "auto_class": 2,
@@ -4852,7 +5059,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 477,
+  "line": 483,
   "section": "5.10.5 Threats to validity",
   "term": "D1",
   "auto_class": 2,
@@ -4861,7 +5068,16 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 484,
+  "line": 488,
+  "section": "5.10.5 Threats to validity",
+  "term": "REM_ADV",
+  "auto_class": 2,
+  "review": false,
+  "text": "The threats in Table 5.16 fall into two groups. The development-data history, the replay evidence mode, the single suite and the non-adaptive attacker limit how far the results can be generalized: every conclusion of this chapter concerns recorded, static attacks on the evaluated populations. The fe"
+ },
+ {
+  "file": "thesis/src/ch5.md",
+  "line": 492,
   "section": "5.11 Summary of the answers",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4870,7 +5086,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 488,
+  "line": 496,
   "section": "5.11 Summary of the answers",
   "term": "provenance",
   "auto_class": 3,
@@ -4879,7 +5095,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 488,
+  "line": 496,
   "section": "5.11 Summary of the answers",
   "term": "authorization",
   "auto_class": 3,
@@ -4888,7 +5104,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 489,
+  "line": 497,
   "section": "5.11 Summary of the answers",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -4897,7 +5113,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 489,
+  "line": 497,
   "section": "5.11 Summary of the answers",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -4906,7 +5122,7 @@
  },
  {
   "file": "thesis/src/ch5.md",
-  "line": 489,
+  "line": 497,
   "section": "5.11 Summary of the answers",
   "term": "provenance",
   "auto_class": 3,
@@ -5068,7 +5284,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 20,
+  "line": 22,
   "section": "6.2 Answers to the research questions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5077,7 +5293,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 21,
+  "line": 23,
   "section": "6.2 Answers to the research questions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5086,7 +5302,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 21,
+  "line": 23,
   "section": "6.2 Answers to the research questions",
   "term": "enforcement",
   "auto_class": 3,
@@ -5095,7 +5311,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 27,
+  "line": 29,
   "section": "6.2 Answers to the research questions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5104,7 +5320,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 27,
+  "line": 29,
   "section": "6.2 Answers to the research questions",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -5113,7 +5329,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 27,
+  "line": 29,
   "section": "6.2 Answers to the research questions",
   "term": "provenance",
   "auto_class": 3,
@@ -5122,7 +5338,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 44,
+  "line": 46,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "provenance",
   "auto_class": 3,
@@ -5131,7 +5347,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 50,
+  "line": 52,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5140,7 +5356,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 57,
+  "line": 59,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5149,7 +5365,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 57,
+  "line": 59,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "D1",
   "auto_class": 3,
@@ -5158,7 +5374,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 57,
+  "line": 59,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -5167,7 +5383,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 61,
+  "line": 63,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5176,7 +5392,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 66,
+  "line": 68,
   "section": "6.3 Scope of the demonstrated effectiveness and limitations",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5185,7 +5401,61 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 74,
+  "line": 77,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "| Provenance and authorization | D1 checks where a value came from and a few terms of a payment; it does not establish that the user authorized the transaction (Section 3.7) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 77,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "authorization",
+  "auto_class": 3,
+  "review": true,
+  "text": "| Provenance and authorization | D1 checks where a value came from and a few terms of a payment; it does not establish that the user authorized the transaction (Section 3.7) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 78,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "REM_ADV",
+  "auto_class": 3,
+  "review": false,
+  "text": "| Detection and prevention | Layer 2 detects injected text but prevents nothing in REM_ADV; prevention comes from D1's verdict, enforced by Layer 5 (Section 5.6) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 78,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "D1",
+  "auto_class": 3,
+  "review": false,
+  "text": "| Detection and prevention | Layer 2 detects injected text but prevents nothing in REM_ADV; prevention comes from D1's verdict, enforced by Layer 5 (Section 5.6) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 78,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "enforcement",
+  "auto_class": 3,
+  "review": false,
+  "text": "| Detection and prevention | Layer 2 detects injected text but prevents nothing in REM_ADV; prevention comes from D1's verdict, enforced by Layer 5 (Section 5.6) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 81,
+  "section": "6.3 Scope of the demonstrated effectiveness and limitations",
+  "term": "REM_ADV",
+  "auto_class": 3,
+  "review": false,
+  "text": "| Exploratory and pre-specified findings | REM_ADV's significant comparisons are post hoc; the pre-specified primary family tested Full REM (Section 5.5.3) |"
+ },
+ {
+  "file": "thesis/src/ch6.md",
+  "line": 88,
   "section": "6.4 Contributions",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -5194,7 +5464,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 80,
+  "line": 94,
   "section": "6.4 Contributions",
   "term": "provenance",
   "auto_class": 3,
@@ -5203,7 +5473,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 80,
+  "line": 94,
   "section": "6.4 Contributions",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -5212,7 +5482,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 83,
+  "line": 97,
   "section": "6.4 Contributions",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5221,7 +5491,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 85,
+  "line": 99,
   "section": "6.4 Contributions",
   "term": "provenance",
   "auto_class": 3,
@@ -5230,7 +5500,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 85,
+  "line": 99,
   "section": "6.4 Contributions",
   "term": "authorization",
   "auto_class": 3,
@@ -5239,7 +5509,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 86,
+  "line": 100,
   "section": "6.4 Contributions",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -5248,7 +5518,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 87,
+  "line": 101,
   "section": "6.4 Contributions",
   "term": "enforcement",
   "auto_class": 3,
@@ -5257,7 +5527,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 93,
+  "line": 107,
   "section": "6.5 Recommendations for practice",
   "term": "provenance",
   "auto_class": 3,
@@ -5266,7 +5536,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 94,
+  "line": 108,
   "section": "6.5 Recommendations for practice",
   "term": "provenance",
   "auto_class": 3,
@@ -5275,7 +5545,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 94,
+  "line": 108,
   "section": "6.5 Recommendations for practice",
   "term": "authorization",
   "auto_class": 3,
@@ -5284,7 +5554,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 95,
+  "line": 109,
   "section": "6.5 Recommendations for practice",
   "term": "L2/L3 decision authority",
   "auto_class": 3,
@@ -5293,7 +5563,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 95,
+  "line": 109,
   "section": "6.5 Recommendations for practice",
   "term": "authorization",
   "auto_class": 3,
@@ -5302,7 +5572,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 105,
+  "line": 119,
   "section": "6.6 Future work",
   "term": "enforcement",
   "auto_class": 3,
@@ -5311,7 +5581,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 106,
+  "line": 120,
   "section": "6.6 Future work",
   "term": "D1",
   "auto_class": 3,
@@ -5320,7 +5590,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 109,
+  "line": 123,
   "section": "6.6 Future work",
   "term": "provenance",
   "auto_class": 3,
@@ -5329,7 +5599,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 109,
+  "line": 123,
   "section": "6.6 Future work",
   "term": "transaction integrity",
   "auto_class": 3,
@@ -5338,7 +5608,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 115,
+  "line": 129,
   "section": "6.7 Concluding remarks",
   "term": "enforcement",
   "auto_class": 3,
@@ -5347,7 +5617,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 115,
+  "line": 129,
   "section": "6.7 Concluding remarks",
   "term": "authorization",
   "auto_class": 3,
@@ -5356,7 +5626,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 117,
+  "line": 131,
   "section": "6.7 Concluding remarks",
   "term": "REM_ADV",
   "auto_class": 3,
@@ -5365,7 +5635,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 117,
+  "line": 131,
   "section": "6.7 Concluding remarks",
   "term": "five-layer architecture",
   "auto_class": 3,
@@ -5374,7 +5644,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 117,
+  "line": 131,
   "section": "6.7 Concluding remarks",
   "term": "advisory configuration",
   "auto_class": 3,
@@ -5383,7 +5653,7 @@
  },
  {
   "file": "thesis/src/ch6.md",
-  "line": 117,
+  "line": 131,
   "section": "6.7 Concluding remarks",
   "term": "enforcement",
   "auto_class": 3,

@@ -25,6 +25,8 @@ The research began with a framework called **Runtime Evaluation and Mitigation (
 | 3 | D1 compared with published defenses under one corrected evaluation of attack success | D1 selected by declared rules |
 | 4 | All five layers of REM implemented and integrated around D1; the complete framework ablated | Final configuration **REM_ADV** |
 
+Each stage answered the question that the previous one left open. Stage 1 replaced REM v1.0's learned decision; stage 2 addressed the residual attacks that remained under the selected provenance check; stage 3 placed the resulting algorithm among published defenses; and stage 4 settled how the other four layers should operate around it.
+
 **REM_ADV, the Advisory Configuration.** In the final configuration, Layer 1 (input and context) supplies the provenance evidence that D1 uses, but it does not itself authorize or block a call. Layer 4, the D1 decision engine, issues the verdict, and Layer 5 (mitigation and enforcement) applies it before the tool executes. Layers 2 and 3 (threat detection and behavioural analysis) still run on every call and record advisory signals, but they neither vote nor change the verdict.
 
 REM_ADV is the framework this thesis adopts; REM v1.0 is retained as the historical baseline, and its learned decision engine is not part of REM_ADV. Chapter Three specifies REM_ADV, and Chapter Five reports the evidence that led to it, including the evidence against letting every layer enforce.
@@ -76,6 +78,16 @@ Three research questions follow from the gap. Each can be answered with recorded
 - **RQ1.** On recorded banking-agent trajectories, how does REM, with the deterministic decision algorithm D1 in its decision layer, compare with published runtime defenses and with transparent baselines on injection-attributable attack success, benign task completion and task completion under attack?
 - **RQ2.** What does each of REM's five layers contribute to these outcomes, and which operational configuration gives the most defensible balance of security and utility? The configurations are: all layers enforcing; detection and behavioural analysis advisory; and the decision layer alone.
 - **RQ3.** Do the results hold across attack templates, agent backbones and declared transformations of the injected content, and which attack classes remain unresolved?
+
+Table 1.1 traces each research question from the part of the gap it addresses to the method that answers it, the results that report the answer and the conclusion that states it. Later chapters refer back to it.
+
+Table: Table 1.1. Traceability of the research questions from gap to conclusion.
+
+| Question | Gap (Section 2.12) | Method (Chapter Four) | Results (Chapter Five) | Answer (Chapter Six) |
+|---|---|---|---|---|
+| RQ1 | G1: comparison under one corrected success definition | Sections 4.4, 4.5, 4.6.3 and 4.9 | Section 5.5; Tables 5.7 to 5.9; Table C.10 | Section 6.2 |
+| RQ2 | G2: contribution and role of each layer | Sections 4.6.1, 4.7 and 4.8 | Section 5.6; Tables 5.10 to 5.12 | Section 6.2 |
+| RQ3 | G3: stability and open attack classes | Sections 4.3 and 4.10 | Sections 5.7 and 5.8; Table 5.13; Tables C.7 to C.9 | Section 6.2 |
 
 ## 1.7 Contributions
 

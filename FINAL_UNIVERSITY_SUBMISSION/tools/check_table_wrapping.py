@@ -18,7 +18,7 @@ from pathlib import Path
 D = Path(__file__).resolve().parents[1]
 MD = (D / "thesis" / "build" / "thesis.md").read_text(encoding="utf-8")
 MD = MD[:MD.rfind("الملخص")] if "الملخص" in MD else MD
-PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_FINAL") + ".pdf")
+PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_FINAL_v2") + ".pdf")
 
 
 def clean(s):

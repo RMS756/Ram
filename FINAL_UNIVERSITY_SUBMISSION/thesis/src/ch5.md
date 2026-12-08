@@ -1,5 +1,7 @@
 # CHAPTER FIVE: IMPLEMENTATION, RESULTS AND DISCUSSION
 
+This chapter first verifies that the implementation behaves as specified (Section 5.2) and then reports the first two stages in order (Sections 5.3 and 5.4). It answers the three research questions in Sections 5.5 to 5.7, describes the attacks that remain and the legitimate work that is refused (Section 5.8), reports the runtime cost (Section 5.9) and discusses the findings (Section 5.10).
+
 ## 5.1 Reading the results
 
 **Kind of evidence.** Every result comes either from offline replay of previously analysed recordings or from the benchmark authors' recorded live runs, and is therefore development-data evidence. None is independent confirmatory validation, whether the analysis was pre-specified or post hoc (Section 4.9), and stage 4 is a development-informed re-evaluation of recordings already used in stages 1 to 3 (Section 4.1).
@@ -192,6 +194,8 @@ Table: Table 5.8. RQ1, Track B (gpt-4o-2024-05-13; M3). The AgentDojo defenses a
 
 ![Figure 5.1. Track B: attack success (M3) against completion under attack. The AgentDojo defenses are the authors' recorded live runs; REM, CaMeL's policy layer, NEXUS and Progent's oracle policy act in replay of the undefended live run. The two kinds of run are separate samples.](figures/fig_security_utility_trackB.png){width=88%}
 
+Figure 5.1 makes the trade-off in Track B visible. The two prompt-level defenses combine the highest completion under attack with the highest attack success; the PI detector has low attack success but the lowest completion; REM_ADV and CaMeL's policy layer have zero attack success with completion between these extremes. The comparison is between separate samples of the same model, so it shows positions, not paired differences; the paired tests follow.
+
 ### 5.5.3 Statistical comparisons
 
 Table 5.9 gives REM_ADV's paired comparisons. Because the stage-4 protocol's pre-specified primary family tested Full REM rather than REM_ADV (Section 4.9), REM_ADV's comparisons are the pre-specified but unadjusted secondary tests of D1-only, with which it is identical, here adjusted by a post-hoc Holm family of 16 tests. The results are exploratory: the sensitivity analysis was defined after the stage-4 results were known.
@@ -267,6 +271,8 @@ Table: Table 5.10. Ablation on P1 (M3; differences against Full REM tested in th
 - running L3 without D1 raised it by 1.04 points [+0.63, +1.49] (Holm p = 0.014).
 
 No completion difference is significant after Holm adjustment: the differences are large, but they are concentrated in a few of the 16 user tasks.
+
+The ablation is read on executed outcomes: attacks that succeeded, tasks that were completed and legitimate calls that were withheld. It does not rank layers by how often they detect an attack, because detection matters here only when it changes what is executed.
 
 ### 5.6.2 What each layer contributes
 
@@ -478,6 +484,8 @@ Table: Table 5.16. Threats to validity and the measures taken.
 | Single suite and interface | External | Five populations, other templates and backbones, declared transforms, scenario tests | Other banks, tools and languages untested |
 | Adapted and oracle baselines; unexecuted defenses | Conclusion | Implementation classes A–D; oracle reported separately | Published systems not all evaluated under their own conditions |
 | Non-adaptive attacker | External | Stated in the threat model and the research questions | Robustness to adaptation unknown |
+
+The threats in Table 5.16 fall into two groups. The development-data history, the replay evidence mode, the single suite and the non-adaptive attacker limit how far the results can be generalized: every conclusion of this chapter concerns recorded, static attacks on the evaluated populations. The few and non-independent clusters and the post-hoc status of REM_ADV's family limit which differences may be called significant within those populations. Neither group affects the fairness of the Track A comparisons, because every tool-boundary arm replays the same episodes under one evaluator.
 
 ## 5.11 Summary of the answers
 

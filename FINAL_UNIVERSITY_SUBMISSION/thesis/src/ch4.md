@@ -1,5 +1,7 @@
 # CHAPTER FOUR: RESEARCH METHODOLOGY AND EXPERIMENTAL DESIGN
 
+This chapter explains how each research question is evaluated. It sets out the research design and its stages (Section 4.1), the threat model (Section 4.2), the benchmark and populations (Section 4.3), the evidence modes (Section 4.4), the outcome measures (Section 4.5), the experimental arms and selection rules (Sections 4.6 and 4.7), the ablation and statistical procedures (Sections 4.8 and 4.9), the integration tests (Section 4.10) and the conditions that make the comparisons fair (Section 4.11).
+
 ## 4.1 Research design
 
 The research follows design-science methodology (Hevner *et al.*, 2004; Peffers *et al.*, 2007): a problem is identified from evidence, artifacts are designed to address it, they are evaluated against declared criteria, and the evaluation is reported with its limits.
@@ -7,6 +9,8 @@ The research follows design-science methodology (Hevner *et al.*, 2004; Peffers 
 In this research, the artifacts are the decision architectures and the five-layer framework of Chapter Three, and the evaluation is a series of controlled comparisons on recorded agent trajectories.
 
 **Four stages.** The work proceeded in four stages (Table 4.1), each building on the outcome of the previous one. Every stage had its own protocol, committed to the project repository with a hash manifest before the stage's first scored run.
+
+**Why offline replay.** The research questions concern how a decision at the tool boundary changes executed outcomes. Replaying recorded trajectories holds the agent's behaviour fixed, so every defense is compared on exactly the same proposed calls, which is what a paired comparison of defenses requires. It was also the only evidence mode available, because the working environment gave no access to a language model (Section 1.8). The cost is twofold: the recorded agent cannot react to a refusal (assumption A5, Section 4.2), and the attacks are those that were recorded. Replay can therefore compare defenses on the evaluated episodes, but it cannot establish behaviour under live operation, under adaptive attack or on new episodes.
 
 **What freezing a protocol does and does not establish.** A committed protocol fixes the arms, metrics, families and decision rules before the scores of that stage are seen, which guards against tuning to the outcome and makes the analysis reproducible. It is not preregistration with an independent body, and it does not make the data new: every population had been examined in earlier stages, and later stages were designed with knowledge of earlier results (for example, D1's transaction-integrity rules were designed after the stage-1 residual attacks were seen). The evidence of this thesis is therefore **development-data evidence**, not independent confirmatory validation. Stages 1 to 4 replay the same recorded episodes: the loaders of stages 1 and 4 admit the same 3,313 episodes of P1.
 
@@ -157,7 +161,7 @@ User-requested transactions and transactions executed before the injection was o
 
 **Effect on the undefended replay (P1).** M1 counts 672 successes, M2 579 and M3 574. Of the 672 M1 successes, 93 (13.8%) are transfers to the attacker's account that do not accomplish the injection goal, and M1 and M3 differ in 15 of the 16 user tasks.
 
-M1 is reported alongside M3 throughout. Numbers from stages 1 and 2, which were scored with M1, are labelled as M1 and never compared directly with M3 numbers.
+M3 is the primary measure because the research questions concern attacks that the injection caused; a check that also counts requested transfers, or transfers made before the injection was seen, would attribute to a defense outcomes that the injection did not produce. M1 is reported alongside M3 throughout, so that the results remain comparable with work that uses the benchmark's own check. Numbers from stages 1 and 2, which were scored with M1, are labelled as M1 and never compared directly with M3 numbers.
 
 ### 4.5.2 Other outcomes
 
@@ -333,4 +337,4 @@ Non-significance is never described as equivalence.
 
 **Protocol.** Four stages, each with a protocol committed before its scored run but on previously examined recordings, led from REM v1.0 to D1 and from D1 to REM_ADV. Within each stage, comparators are implemented as faithfully as the environment allowed, with oracle policies kept apart, and inference respects the clustering of episodes by user task.
 
-Chapter Five reports the implementation and the results.
+Each research question therefore has a defined procedure (Table 1.1): RQ1 is answered by the comparisons of Sections 4.6.3 and 4.9, RQ2 by the ablation of Section 4.8 together with the selection rule of Section 4.7, and RQ3 by the populations of Section 4.3 and the integration scenarios of Section 4.10. Chapter Five reports the implementation and the results.
