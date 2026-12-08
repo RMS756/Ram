@@ -155,7 +155,7 @@ Selection had two stages, both carried out by a single reviewer.
 1. **Title and abstract screening** of the 219 records that remained after automated deduplication. Records counted as duplicates when they shared a DOI or their normalized titles matched; this removed 101 of the 320 hits.
 2. **Eligibility assessment** of the records that passed screening.
 
-**Full texts were not retrieved.** The network policy that blocked the databases also blocked publisher and preprint servers. All 104 reports sought for retrieval (45 database, 59 other-methods) were therefore *not retrieved*, and eligibility was assessed on **records**: title, abstract, indexed metadata, Crossref metadata and, for two records without an indexed abstract (VIGIL and R-Judge), the abstract text returned by a web search. PRISMA 2020 distinguishes records, reports and studies; in this review each included study is represented by a single index record, and no full-text report was assessed. This departure from standard practice is shown in the PRISMA flow diagram (Figure 2.1). A supplementary check on 28 October 2026 (Section 2.13.4) re-examined the records of the closest studies; it did not add full texts.
+**Full texts were not retrieved.** The network policy that blocked the databases also blocked publisher and preprint servers. All 104 reports sought for retrieval (45 database, 59 other-methods) were therefore *not retrieved*, and eligibility was assessed on **records**: title, abstract, indexed metadata, Crossref metadata and, for two records without an indexed abstract (VIGIL and R-Judge), the abstract text returned by a web search. PRISMA 2020 distinguishes records, reports and studies; in this review each included study is represented by a single index record, and no full-text report was assessed. This departure from standard practice is shown in the PRISMA flow diagram (Figure 2.1). A supplementary check on 28 October 2026 (Section 2.13.4) re-examined the records of the closest studies. On 8 December 2026, after access to arXiv became available, the full texts of eleven included studies were retrieved to verify the claims this chapter cites about them. That check was made after eligibility had been decided; it did not change eligibility or the PRISMA counts, and the quality appraisal was not repeated on the full texts.
 
 **Other-methods stream.** The 70 other-methods records were assessed in the same way against the prior verification record. Eleven were the same study as a database record and were counted once.
 
@@ -224,13 +224,13 @@ Every included study was appraised against the protocol's ten-item checklist. Th
 
 These categories describe **how much evidence the record makes visible**, which depends on how much information could be accessed. They are not a judgement of the study's intrinsic quality: a rigorous study with a terse abstract can fall into LIMITED EVIDENCE, and a full-text appraisal could move it.
 
-**Override.** One override is applied and documented. FinHarness is set to LIMITED EVIDENCE because all of its figures were measured on FinVault, whose preprint was recorded on 25 September 2026 as withdrawn by its authors with a comment citing legal, intellectual-property and affiliation reasons rather than a scientific error. The withdrawal does not show that FinHarness's measurements are wrong; it means they cannot be confirmed against a publicly maintained benchmark. The override reflects confirmability, not invalidity (Section 2.10.2).
+**Override.** One override is applied and documented. FinHarness is set to LIMITED EVIDENCE because its main figures were measured on FinVault, whose arXiv preprint was withdrawn by its authors (version 2, 30 July 2026) with a comment citing legal, intellectual-property and affiliation concerns rather than a scientific error. Its only other evaluation is a small out-of-distribution check on 53 cases. The withdrawal does not show that FinHarness's measurements are wrong; it means they cannot be confirmed against a publicly maintained benchmark. The override reflects confirmability, not invalidity (Section 2.10.2).
 
 **Results.** Of the 71 included studies:
 
 - 10 are HIGH EVIDENCE, 36 MODERATE EVIDENCE and 25 LIMITED EVIDENCE;
 - 36 are peer reviewed and 35 are preprints or working papers;
-- 62 are RECORD-VERIFIED and 9 PARTLY UNVERIFIED. RECORD-VERIFIED means that the bibliographic metadata and the cited contribution were checked against the study's index record (title, abstract, metadata); it does **not** mean that the full text was read. PARTLY UNVERIFIED means that at least one cited detail rests only on search-engine excerpts and is unverified.
+- 59 are RECORD-VERIFIED, 11 FULL-TEXT CHECKED and 1 PARTLY UNVERIFIED. RECORD-VERIFIED means that the bibliographic metadata and the cited contribution were checked against the study's index record (title, abstract, metadata); it does **not** mean that the full text was read. FULL-TEXT CHECKED means that, in addition, every claim this chapter cites about the study was checked against its full text (8 December 2026); the study's appraisal was not repeated. PARTLY UNVERIFIED means that at least one cited detail rests only on search-engine excerpts and is unverified (Jackson, 2025).
 
 **Levels of claim verification.** Every claim this chapter makes about a study is at one of four levels:
 
@@ -241,7 +241,7 @@ These categories describe **how much evidence the record makes visible**, which 
 | **F** — full-text verified | The claim was checked against the full text |
 | **U** — unverified | The claim rests on search-engine excerpts or an earlier reading that could not be reproduced |
 
-**No claim in this chapter is at level F**, because no full text was retrieved. Claims at level U are marked "(unverified)" where they are used.
+Claims about the eleven FULL-TEXT CHECKED studies are at level F: AgentTrust, NEXUS, ProvenanceGuard, FinHarness, SafeAgent, C. Zhang et al., H.-H. Chen, AgentDojo, VIGIL, R-Judge and MI9. The checks are documented in `evidence/fulltext_checks_2026-12-08.md`. Other claims are at levels M or A. Claims still at level U are marked "(unverified)" where they are used.
 
 **What the categories measure.** Because full texts were unavailable, the categories measure **how much of each study's evidence could be verified from its record**, not the study's intrinsic quality (`CHAPTER2_QUALITY_APPRAISAL.md`). Items that depend on the full text (Q4 reproducibility, Q7 comparators, Q8 limitations) are most often Not Verified.
 
@@ -552,7 +552,7 @@ A further family uses learned models or LLMs to judge actions or trajectories:
 - **TrustAgent** applies an agent constitution around planning (Hua et al., 2024).
 - **Thought-Aligner** corrects unsafe intermediate thoughts. It raised behavioral safety from about 50% to about 90% on average across six LLMs (Jiang et al., 2025).
 - **ToolSafe** trains a step-level guardrail that judges each tool invocation before execution from the interaction history. Its feedback-driven framework reduced harmful invocations by 65% on average and improved benign completion by about 10% under injection (Mou et al., 2026).
-- **VIGIL** replaces isolation with verify-before-commit. It reduced attack success by over 22% relative to dynamic defenses and more than doubled utility under attack relative to static baselines on its SIREN benchmark (J. Lin et al., 2026; PARTLY UNVERIFIED).
+- **VIGIL** replaces isolation with verify-before-commit. It reduced attack success by over 22% relative to dynamic defenses and more than doubled utility under attack relative to static baselines on its SIREN benchmark (J. Lin et al., 2026; level F).
 - **DRIFT** combines a secure planner, a dynamic validator of plan deviations and privileges, and an injection isolator for the memory stream. It is evaluated on AgentDojo, ASB and AgentDyn (H. Li et al., 2025).
 - **SafeScientist** monitors prompts, agent collaboration and tool use in scientific agents (Zhu, Zhang, et al., 2025).
 
@@ -568,7 +568,7 @@ The family most directly aimed at indirect injection asks whether a proposed act
 
 - **Task Shield** verifies whether each instruction and tool call serves the user's goals. It reduced attack success to 2.07% with 69.79% utility on AgentDojo with GPT-4o (F. Jia et al., 2025).
 - **MELON** re-executes the trajectory with the user's prompt masked and flags an attack when the actions remain similar (Zhu, Yang, et al., 2025).
-- **ProvenanceGuard** asks whether a tool call is supported by traceable evidence in the context. Relative to an LLM-as-judge baseline, it reduced error on misaligned traces from 44.3% to 2.1% on Agent-SafetyBench and from 32.4% to 18.7% on WorkBench (She et al., 2026; preprint). Its reported intervention rate on aligned traces (14.5% against 10.9%) and its extra cost are PARTLY UNVERIFIED.
+- **ProvenanceGuard** asks whether a tool call is supported by traceable evidence in the context. Relative to an LLM-as-judge baseline, it reduced error on misaligned traces from 44.3% to 2.1% on Agent-SafetyBench and from 32.4% to 18.7% on WorkBench (She et al., 2026). On aligned traces of Agent-SafetyBench its unnecessary-intervention rate was 14.5% against 10.9% for the baseline, a difference its authors report as not statistically significant. It used about 3.6 LLM calls and 3,979 input tokens per case, more than twice the baseline (level F, preprint version).
 
 These approaches share one insight: under indirect injection, the useful evidence concerns the *relation* between an action and its sources. They differ in cost. MELON adds an execution, and Task Shield and ProvenanceGuard add LLM reasoning.
 
@@ -596,7 +596,7 @@ Runtime monitors differ along two dimensions that are easily conflated: **decisi
 
 **Sequence-level monitors** judge an action against a model of the trajectory:
 
-- MI9 enforces temporal behavioral patterns through finite-state conformance engines and detects goal-conditioned drift. It reports 99.81% detection across 1,033 *synthetic* scenarios (C. L. Wang et al., 2025; preprint; PARTLY UNVERIFIED).
+- MI9 enforces temporal behavioral patterns through finite-state conformance engines and detects goal-conditioned drift. It reports 99.81% detection across 1,033 *synthetic* scenarios (C. L. Wang et al., 2025; preprint; level F).
 - ProbGuard learns a discrete-time Markov chain over abstract states. It intervenes when the estimated probability of remaining safe falls below a threshold, with PAC-style guarantees on the learned model (H. Wang et al., 2025; preprint).
 - DreamGuard maintains a recurrent latent state and fuses immediate-hazard and prefix-risk scores into PASS, HOLD or BLOCK, at about 25 ms per call (W. Lin et al., 2026; preprint).
 - ToolSafe's guardrail reasons over the interaction history (Mou et al., 2026).
@@ -620,9 +620,9 @@ A second line of evidence concerns *where an action's content comes from*. In an
 
 The review found **conflicting evidence** on whether trajectory and provenance components change outcomes. All three direct tests of a component's contribution are single studies on their authors' own benchmarks.
 
-- **A null result for trajectory evidence (unverified).** According to search-engine excerpts that could not be checked against the abstract or the full text (level U), AgentTrust's ablation found that disabling its session tracker left verdict accuracy unchanged on both of its benchmarks (C. Yang, 2026). Because this result is unverified, the conflict described below rests on one verified and one unverified finding.
+- **A null result for trajectory evidence.** AgentTrust's component ablation found that disabling its session tracker left verdict accuracy unchanged on both of its benchmarks (C. Yang, 2026; level F).
 - **A positive result for cross-step provenance.** In the MCP policy-enforcement point, disabling cross-step label propagation raised the call-level false-negative rate by 26.4 percentage points on the authors' controlled dataset (S. Wang et al., 2026; HIGH EVIDENCE). The authors frame the result as mechanism-coverage evidence, not a deployment estimate.
-- **A positive result for provenance against an LLM judge.** ProvenanceGuard's error reductions relative to an LLM-as-judge baseline indicate that evidence tracing is informative on misaligned tool calls (She et al., 2026; the headline figures are verified at abstract level).
+- **A positive result for provenance against an LLM judge.** ProvenanceGuard's error reductions relative to an LLM-as-judge baseline indicate that evidence tracing is informative on misaligned tool calls (She et al., 2026; level F).
 - **Context for these results:**
   - MI9's evaluation was synthetic;
   - ProbGuard's gains were in autonomous-driving and embodied settings;
@@ -715,8 +715,8 @@ In REM, Platt scaling on the logit is the adopted calibrator. Beta, isotonic and
 
 **Evidence from included studies.**
 
-- **NEXUS** reports that Platt scaling reduced ECE from 0.085 to 0.013 on its benchmark. It also evaluated isotonic regression, and its authors report that Platt was less prone to overfitting on the small calibration split (Hossain et al., 2026; the calibration details are PARTLY UNVERIFIED).
-- **C. Zhang et al. (2026)** caution against over-reading such improvements. In their ALFWorld analysis, Platt scaling reduced a confidence score's ECE from 0.463 to 0.006, while control regret under threshold routing stayed at 0.318 (preprint; figures PARTLY UNVERIFIED). A calibrated risk estimate is not the decision-relevant quantity for choosing an intervention.
+- **NEXUS** reports that Platt scaling reduced ECE from 0.085 to 0.013 on its benchmark. It also evaluated isotonic regression, and its authors report that Platt was less prone to overfitting on the small calibration split (Hossain et al., 2026; level F). Isotonic regression reached a slightly lower ECE (0.012) and Brier score, so the choice of Platt rested on stability rather than on a clear advantage.
+- **C. Zhang et al. (2026)** caution against over-reading such improvements. In their ALFWorld analysis, Platt scaling reduced a confidence score's ECE from 0.463 to 0.006, while control regret under threshold routing stayed at 0.318 (preprint; level F). A calibrated risk estimate is not the decision-relevant quantity for choosing an intervention.
 - **LATTICE** adds independent peer-reviewed evidence in the same direction from a different setting. Across four planner families and 4,000 trajectories, a *confidence-threshold baseline* had a false-allow rate ranging from 0.03 to 0.998 (Calboreanu, 2026). A single threshold on a confidence signal was therefore unstable across the upstream models that produced the actions.
 
 **Implication.** Calibration quality and control quality must be measured and reported separately. A probability, however well calibrated, does not by itself represent whether a trajectory remains recoverable.
@@ -745,7 +745,7 @@ $$a^{*}(x) = \arg\min_{a} \sum_{y \in \{0,1\}} \Pr(y \mid x)\, C(a, y) \qquad (2
 
 **Precedents among included studies.**
 
-- **NEXUS** defines an expected-loss objective with fixed intervention costs and uses it to set loss-optimal thresholds inside a rule-first cascade (Hossain et al., 2026; the cost values and cascade are PARTLY UNVERIFIED).
+- **NEXUS** defines a workload-level expected-loss objective, L(Π) = E[λ~s~u~s~ + λ~o~u~o~ + λ~c~c(Π(P))], with fixed intervention costs (0 allow, 0.1 revise, 0.3 confirm, 1 block). It uses the objective to choose two thresholds on a validation split for a rule-first cascade (Hossain et al., 2026; level F). The verdict for each plan is then given by the cascade, not by minimizing expected loss for that plan, and the authors report that the chosen thresholds did not move across their cost grid.
 - **H.-H. Chen (2026)** prices the consequence of each action deterministically against a reserve.
 - **Kaptein et al. (2026)** formalize a path-conditioned probability of policy violation.
 
@@ -821,7 +821,7 @@ Human participation is also studied directly. An analysis of 21 production agent
 | ToolSafe | Yes | Not Verified | Yes (guardrail feedback to agent) | Not Reported | Not Reported | Not Reported | Not Reported | Per tool invocation |
 | MI9 | Yes | Yes | Not Verified | Not Verified | Yes (graduated containment) | Yes | Not Reported | Continuous, agent-level |
 | PRISM | Yes | Yes | Not Verified | Not Verified | Yes (policy controls) | Not Verified | Not Reported | Per hook, session accumulation |
-| SafeAgent | Yes | Yes | Yes (sanitization, replanning, argument rewriting) | Yes (human escalation) | Not Verified | Yes | Yes (rollback) | Per step over session state (PARTLY UNVERIFIED) |
+| SafeAgent | Yes | Yes | Yes (sanitization, replanning, argument rewriting) | Yes (human escalation) | Not Verified | Yes | Yes (rollback) | Per step over session state |
 | AgentTrust | Yes | Yes | Yes (safer alternatives) | Yes (warn; review) | Not Reported | Not Reported | Not Reported | Per tool call, session chains |
 | NEXUS | Yes | Yes | Yes (request revision) | Yes (request confirmation) | Not Reported | Not Reported | Not Reported | Per plan, before execution |
 | DreamGuard | Yes (PASS) | Yes (BLOCK) | Not Reported | HOLD (semantics Not Verified) | Not Reported | Not Reported | Not Reported | Per action with trajectory state |
@@ -832,16 +832,17 @@ Human participation is also studied directly. An analysis of 21 production agent
 
 ### 2.9.2 AgentTrust: runtime interception with graduated verdicts
 
-AgentTrust (C. Yang, 2026; preprint; MODERATE EVIDENCE; PARTLY UNVERIFIED) is among the closest prior art to REM. It passed the inclusion criteria through the other-methods stream. The protocol asks that its runtime interception, verdicts, monitoring, multi-step handling, mitigation, evaluation, latency and ablation claims each be verified; the verification status of each is given below.
+AgentTrust (C. Yang, 2026; preprint; MODERATE EVIDENCE; FULL-TEXT CHECKED) is among the closest prior art to REM. It passed the inclusion criteria through the other-methods stream. The protocol asks that its runtime interception, verdicts, monitoring, multi-step handling, mitigation, evaluation, latency and ablation claims each be verified; the verification status of each is given below.
 
 **Architecture and verdicts (level A).** AgentTrust intercepts agent tool calls *before execution* and returns one of four verdicts: allow, warn, block or review. Its abstract names a shell deobfuscation normalizer, SafeFix suggestions of safer alternatives, RiskChain detection of multi-step attack chains, and a cache-aware LLM judge for ambiguous inputs.
 
 **Results (level A).** On its 300-scenario internal benchmark, a production-only rule set reached 95.0% verdict accuracy and 73.7% risk-level accuracy. On 630 independently constructed adversarial scenarios, the author reports 96.7% under a *patched* rule set, explicitly not zero-shot.
 
-**Unverified details (level U).** The following rest on search-engine excerpts and are not stated in the abstract retrieved on 28 October 2026: an analyzer with 42 risk patterns; a policy engine with 170 rules; seven order-aware chain detectors; and
+**Further details (level F).** The full text confirms an analyzer with 42 risk patterns, a policy engine with 170 rules and seven order-aware chain detectors, together with:
 
 - an end-to-end latency of about 1.72 ms against about 1.35 s for a zero-shot LLM judge;
-- worst-case aggregation over the normalized variants of an input;
+- maximum-severity aggregation over the normalized variants of an input;
+- a confidence value computed by a step function over three Boolean signals, not a calibrated probability;
 - the judge's five dimensions, one of which is reversibility;
 - the ablation in which disabling the session tracker left accuracy unchanged.
 
@@ -861,28 +862,30 @@ AgentTrust (C. Yang, 2026; preprint; MODERATE EVIDENCE; PARTLY UNVERIFIED) is am
 
 ### 2.9.3 NEXUS: calibrated risk scoring with a four-way intervention set
 
-NEXUS (Hossain et al., 2026; preprint; MODERATE EVIDENCE; PARTLY UNVERIFIED) is the closest prior art to REM's *decision* component. It also passed the inclusion criteria through the other-methods stream. The protocol asks that its logistic risk scoring, calibration, consequence features, expected-loss objective, decision policy, intervention cascade and evaluation each be verified; the verification status of each is given below.
+NEXUS (Hossain et al., 2026; preprint; MODERATE EVIDENCE; FULL-TEXT CHECKED) is the closest prior art to REM's *decision* component. It also passed the inclusion criteria through the other-methods stream. The protocol asks that its logistic risk scoring, calibration, consequence features, expected-loss objective, decision policy, intervention cascade and evaluation each be verified; the verification status of each is given below.
 
 **Architecture (level A).** NEXUS is a structured-plan safety monitor that "applies a formal intervention policy" to select among allow, block, request confirmation and request revision. It combines deterministic safety rules, argument-level inspection and a *calibrated* logistic-regression risk score used for graded escalation.
 
 **Results (level A).** On a 128-instance synthetic benchmark it reports F1 of 0.949 and four-class intervention accuracy of 0.6406, 27.3 percentage points above rule-only selection. On R-Judge it reports F1 0.861 against 0.849 for rule-only; it matches rule-only on AgentHarm; it reports 0% ASR at 99% control allow on an indirect-injection set; F1 0.881 on its rule-blind stress set; and a median latency of 0.205 ms.
 
-**Unverified details (level U).** The following rest on search-engine excerpts or on an earlier reading of the paper that could not be reproduced in the review environment:
+**Decision mechanism (level F).** The full text confirms:
 
-- **Calibration figures.** Platt scaling reducing ECE from 0.085 to 0.013; isotonic regression also evaluated.
-- **Expected-loss objective.** *Fixed* intervention costs (0 allow, 0.1 revise, 0.3 confirm, 1 block) setting loss-optimal thresholds on the calibrated score.
-- **Deployed policy.** A rule-first cascade in which the score decides between block and confirm only in some rule states.
+- **Calibration.** A logistic-regression scorer over nine plan-level features; Platt scaling reduced ECE from 0.085 to 0.013; isotonic regression was also evaluated.
+- **Expected-loss objective.** *Fixed* intervention costs (0 allow, 0.1 revise, 0.3 confirm, 1 block) in a workload-level objective used to select the thresholds (τ~b~, τ~c~) on a validation split.
+- **Deployed policy.** A rule-first cascade evaluated top to bottom. Two or more critical violations give Block. With exactly one, the score decides between Block and Confirm. High-severity violations give Confirm, medium-severity ones Revise, and otherwise a score above τ~c~ gives Confirm.
 - **Consequence features.** Side-effect, irreversibility, sensitivity, permission and cost annotations on each planned tool call, used by the rules.
 - **Session state.** A session manager for cross-turn state.
 
-**What REM cannot claim.** NEXUS already provides (level A) calibrated logistic risk scoring, a formal policy over a four-way intervention set with confirmation and revision routes, and sub-millisecond latency; and, if the level-U description is accurate, consequence annotations used by rules and an expected-loss formulation with loss-optimal thresholds.
+**What REM cannot claim.** NEXUS already provides (level A) calibrated logistic risk scoring, a formal policy over a four-way intervention set with confirmation and revision routes, and sub-millisecond latency; consequence annotations used by rules; and an expected-loss formulation used to select thresholds (level F).
 
-**Where the difference lies.** Two differences rest on level-A evidence:
+**Where the difference lies.** Three differences are supported by the full text:
 
 - **Point of evaluation.** REM evaluates each proposed tool call during execution; NEXUS is described as a structured-*plan* monitor.
 - **Threat model and setting.** REM is evaluated on indirect injection in an executable banking environment; NEXUS's headline results are on a synthetic benchmark, with R-Judge, AgentHarm and an indirect-injection set as additional evaluations.
 
-A third difference, in the decision rule (per-step expected loss with tier-indexed losses in REM; fixed intervention costs inside a rule-first cascade in NEXUS), rests on level-U evidence and must be checked against the full text before it is relied on. Whether any of these differences changes outcomes is an empirical question.
+- **Decision rule.** In REM, each proposed call receives the verdict that minimizes its conditional risk, with losses indexed by consequence tier, after declared predicates. In NEXUS, a rule-first cascade gives the verdict, the calibrated score is consulted in two branches, and expected loss is used only to choose the cascade's thresholds.
+
+Whether any of these differences changes outcomes is an empirical question.
 
 ### 2.9.4 Other decision mechanisms
 
@@ -891,7 +894,7 @@ A third difference, in the decision rule (per-step expected loss with tier-index
 **Consequence-aware control.**
 
 - H.-H. Chen (2026; preprint) prices each side-effect-bearing action, such as a payment or refund, against a safe default and gates it against a reserve capital budget. It does not estimate how likely the action is to have been induced.
-- SafeAgent's decision core instantiates operators for risk encoding, utility-cost evaluation, consequence modeling and policy arbitration over persistent session state (H. Liu et al., 2026; level A). Whether these operators are realized through LLM reasoning is unverified (level U).
+- SafeAgent's decision core instantiates operators for risk encoding, utility-cost evaluation, consequence modeling and policy arbitration over persistent session state (H. Liu et al., 2026; level F). The full text states that the consequence (world-model) operator relies on the reasoning of the underlying model; it does not state how the other operators are implemented.
 - NEXUS encodes consequence in plan annotations and rules.
 
 **Confidence-based escalation.** LATTICE separates deciding from judging, so that no component both proposes and approves an action. It escalates to human operators on confidence, and reports zero unsafe actions across four planner families (Calboreanu, 2026). It achieved this at a conservative operating point that auto-allowed no action. In the same study, a confidence-threshold baseline's false-allow rate varied from 0.03 to 0.998 across planners.
@@ -937,7 +940,7 @@ Four included studies have a primarily financial setting, and none reaches MODER
 - **Castro-Maldonado et al. (2026)**, peer reviewed, study a semantic firewall with online ensemble learning in an agentic retrieval-augmented banking chatbot. The record specifies neither the threat model nor the results (LIMITED EVIDENCE).
 - **Z. Chen, J. Chen, et al. (2025)**, a preprint position paper, argue that accuracy and return metrics give an illusion of reliability for financial agents. They propose model-, workflow- and system-level stress testing, illustrated by an audit of six agents on three tasks (LIMITED EVIDENCE).
 - **H.-H. Chen (2026)**, a preprint, frames consequence pricing actuarially, with payments and refunds as examples (LIMITED EVIDENCE; partial financial focus).
-- **FinHarness** (H. Jia et al., 2026; preprint) is the closest domain-specific runtime system. It combines a query monitor fusing intent with cross-turn drift, a tool monitor for each prospective call, and a cascade routing verification between a lightweight and an advanced LLM judge. It reports attack success falling from 38.3% to 15.0%, with benign approval moving from 41.1% to 39.3%. All of these figures were measured on **FinVault** (Z. Yang et al., 2026). The review record of 25 September 2026 notes that FinVault's arXiv preprint was **withdrawn by its authors**, with a comment citing legal, intellectual-property and affiliation reasons rather than an error in the benchmark; its OpenAlex record carries no retraction flag, and the withdrawal notice could not be re-checked on 28 October 2026 because arXiv was unreachable. A withdrawal for non-scientific reasons does not invalidate measurements made on the benchmark. It does mean that FinHarness's figures cannot be confirmed against a publicly maintained version, so they are reported as author-reported results with that caveat, and FinHarness is appraised LIMITED EVIDENCE by override.
+- **FinHarness** (H. Jia et al., 2026; preprint) is the closest domain-specific runtime system. It combines a query monitor fusing intent with cross-turn drift, a tool monitor for each prospective call, and a cascade routing verification between a lightweight and an advanced LLM judge. It reports attack success falling from 38.3% to 15.0%, with benign approval moving from 41.1% to 39.3%. These main figures were measured on **FinVault** (Z. Yang et al., 2026). A small out-of-distribution check on the financial subset of Agent-SafetyBench (27 attack and 26 benign cases) reduced attack success from 40.7% to 22.2%; its benign subset was noisy, so the authors did not use it for utility (level F). FinVault's arXiv preprint was **withdrawn by its authors** on 30 July 2026, with a comment citing legal, intellectual-property and institutional-affiliation concerns rather than an error in the benchmark (arXiv record checked on 8 December 2026); its OpenAlex record carries no retraction flag. A withdrawal for non-scientific reasons does not invalidate measurements made on the benchmark. It does mean that FinHarness's figures cannot be confirmed against a publicly maintained version, so they are reported as author-reported results with that caveat, and FinHarness is appraised LIMITED EVIDENCE by override.
 
 **Background SoK.** A systematization of LLM-agent security in agentic commerce (Mao et al., 2026) organizes financial threats along five dimensions and derives twelve cross-layer attack vectors. It places *transaction authorization* at the center of the financial threat model. It is a secondary study, cited as background.
 
@@ -996,19 +999,19 @@ Attack, benchmark and analysis studies appear in Tables 2.3 and 2.4.
 | MCP policy-enforcement point | Declarative rules over cross-step labels | NA | NR | NR | Yes (task-level FP 30.0%; 0/30 rule FPs) | Yes (sub-ms) | NR | HIGH |
 | LATTICE | Policy-as-code; deterministic verdicts; confidence-based escalation | NR (confidence baseline analysed) | NR | Yes (human escalation) | Yes (operating point auto-allowed no action) | Yes (µs–ms) | NR | HIGH |
 | Task Shield | LLM verification of task alignment | NR | NR | NR | Yes (69.79% utility) | NR | NR | HIGH |
-| VIGIL | Intent-grounded verification before commit | NR | NR | NR | Yes (utility under attack) | NR | NR | HIGH (PV) |
+| VIGIL | Intent-grounded verification before commit | NR | NR | NR | Yes (utility under attack) | NR | NR | HIGH |
 | ToolSafe | Learned step-level guardrail with feedback | NR | NR | Feedback to agent | Yes (benign completion) | NR | NR | MOD |
-| ProvenanceGuard | Evidence support for tool calls | NR | NR | Intervention | Yes (aligned-trace intervention rate; PV) | Yes (higher than baselines; PV) | NR | MOD (PV) |
-| MI9 | Governance components; agency-risk index | NR | NR | Graduated containment | NV | Overhead noted (PV) | NV | MOD (PV) |
+| ProvenanceGuard | Evidence support for tool calls | NR | NR | Intervention | Yes (aligned-trace intervention rate) | Yes (higher than baselines) | NR | MOD |
+| MI9 | Governance components; agency-risk index | NR | NR | Graduated containment | NV | Overhead noted | NV | MOD |
 | ProbGuard | Probability of remaining safe (learned DTMC) vs threshold | NR (PAC-style bounds on learned model) | NR | NR | Yes (task completion) | NV | NR | MOD |
 | DreamGuard | Calibrated fusion of hazard and prefix-risk scores | Partial ("calibrated fusion"; no calibration metric verified) | NR | HOLD | NV | Yes (~25 ms) | NR | MOD |
-| SafeAgent | LLM operators; policy arbitration | NV | Yes (LLM consequence modelling; PV) | Yes | NV | NV | NR | LIM (PV) |
-| AgentTrust | Rules and analysers; worst-case over normalized variants; LLM judge for ambiguity | NR | Partial (reversibility as a judge dimension; PV) | Yes (warn; review) | NR | Yes (~1.72 ms; PV) | NR | MOD (PV) |
-| NEXUS | Rule-first cascade; calibrated logistic score with loss-optimal thresholds | Yes (Platt; ECE 0.085→0.013; PV) | Yes (plan annotations used by rules); intervention costs fixed (PV) | Yes (confirm; revise) | Yes (paired benign cases) | Yes (0.205 ms median) | NR | MOD (PV) |
+| SafeAgent | LLM operators; policy arbitration | NV | Yes (consequence simulation by the underlying model) | Yes | NV | NV | NR | LIM |
+| AgentTrust | Rules and analysers; maximum severity over normalized variants; LLM judge for ambiguity | NR | Partial (reversibility as a judge dimension) | Yes (warn; review) | NR | Yes (~1.72 ms) | NR | MOD |
+| NEXUS | Rule-first cascade; calibrated logistic score; expected loss used to select thresholds | Yes (Platt; ECE 0.085→0.013) | Yes (plan annotations used by rules); intervention costs fixed; used to select thresholds | Yes (confirm; revise) | Yes (paired benign cases) | Yes (0.205 ms median) | NR | MOD |
 | FinHarness | Monitors and LLM-judge cascade | NR | NR | Escalation to an advanced LLM judge | Yes (benign approval; benchmark withdrawn for non-scientific reasons) | NR (judge-call counts) | Yes | LIM |
 | H.-H. Chen | Deterministic pricing against reserve capital | NA | Yes | NR | NR | NR | Partial | LIM |
 | Jackson | Multi-dimensional risk score; enforcement state machine | NV | NV | Yes (escalate; sanitize) | NV | Qualitative only | NR | LIM (PV) |
-| C. Zhang et al. (analysis) | Action-conditioned intervention value | Analysed (calibration did not reduce regret; PV) | Yes (recoverability) | NA | Regret reported | NR | NR | MOD (PV) |
+| C. Zhang et al. (analysis) | Action-conditioned intervention value | Analysed (calibration did not reduce regret) | Yes (recoverability) | NA | Regret reported | NR | NR | MOD |
 | **REM (this thesis; design, Chapter 3)** | Calibrated per-step probability with consequence-tier losses in an expected-loss rule | Designed | Designed (declared tiers) | Designed (Escalate; Modify) | Exploratory evaluation (Chapter 5) | Measured (Chapter 5) | AgentDojo Banking | — |
 
 *PV = figure or property unverified (level U: search-engine excerpt only).*
@@ -1078,7 +1081,7 @@ This section draws the thematic syntheses together (Table 2.10) and then states 
 
 **Conflicting evidence, presented rather than resolved.**
 
-- **Value of trajectory evidence.** The AgentTrust ablation reportedly found no effect of a session tracker (level U). The MCP policy-enforcement point found a large effect of cross-step labels. The kind of trajectory evidence differs, and both are single studies.
+- **Value of trajectory evidence.** The AgentTrust ablation found no effect of a session tracker (level F). The MCP policy-enforcement point found a large effect of cross-step labels. The kind of trajectory evidence differs, and both are single studies.
 - **Architectural guarantees.** IsolateGPT reports protection against the attacks it tested, and ACE later defeats it with new attacks.
 - **Calibration as a remedy.** NEXUS reports a large ECE improvement. C. Zhang et al. report that a similar improvement left control regret unchanged. LATTICE reports that a confidence threshold's false-allow rate ranged from 0.03 to 0.998 across planners.
 - **Safety figures versus utility.** LATTICE's zero false-allow was obtained at an operating point that auto-allowed no action. The MCP policy-enforcement point's attack-success reduction came with a 30.0% task-level false-positive rate. A safety figure alone is therefore not evidence of a usable defense.
@@ -1156,7 +1159,7 @@ Chapter 3 specifies it. Table 2.12 separates what REM adopts from prior research
 | **Combination of provenance evidence, a calibrated per-step probability, tier-indexed expected-loss verdicts and deterministic mitigation at the action boundary, on an open executable banking benchmark** | Not reported in the examined records (record-level; weak evidence of absence) | **Proposed by this thesis (integrative design)** |
 | **Evaluation that separates attack success, benign utility, intervention behavior, calibration and latency, against a consequence-independent baseline with the same estimator** | Not reported in the examined records | **Proposed by this thesis (empirical)** |
 
-**Relation to AgentTrust and NEXUS.** What REM cannot claim against AgentTrust and NEXUS, and the narrower differences that remain, are set out in Sections 2.9.2 and 2.9.3 and are not repeated here. Several of the properties on which those differences rest are unverified (level U).
+**Relation to AgentTrust and NEXUS.** What REM cannot claim against AgentTrust and NEXUS, and the narrower differences that remain, are set out in Sections 2.9.2 and 2.9.3 and are not repeated here. The properties on which those differences rest were checked against the full texts (level F).
 
 **Relation to other close studies.** REM does not claim:
 
@@ -1173,7 +1176,7 @@ The review is systematic in procedure but **not exhaustive**, and its conclusion
 1. **Database accessibility.** Only OpenAlex was searched. IEEE Xplore, the ACM DL, Scopus and Web of Science, ScienceDirect, SpringerLink, the ACL Anthology, NeurIPS/PMLR, ICLR/OpenReview, USENIX and arXiv could not be reached (DATABASE ACCESS UNAVAILABLE). Elicit access was also unavailable. Their content was reached only through OpenAlex's index.
 2. **Index coverage, ranking and retrieval cap.** OpenAlex's lexical relevance ranking surfaced general surveys ahead of specific recent preprints. Only the top 24–25 records per query page were screened, although index estimates ran to thousands. The database search retrieved only 3 of the 13 named prior-art studies, which shows that relevant studies can be missed.
 3. **Non-independent second stream.** Thirty-one included studies came from the reference list of the previous chapter, which reflects the author's prior reading. This introduces selection bias, which the protocol's requirement to treat named prior art identically mitigates but does not remove.
-4. **No full texts.** Eligibility, extraction and appraisal were performed on records; no full-text screening was performed and no claim is at level F. Nine included studies are PARTLY UNVERIFIED. Appraisal items that depend on full text (reproducibility, comparators, limitations) are mostly Not Verified. A supplementary record check on 28 October 2026 re-examined the closest studies (NEXUS, AgentTrust, ProvenanceGuard, FinHarness, FinVault, SafeAgent, C. Zhang et al., H.-H. Chen): it found a peer-reviewed version of ProvenanceGuard (ASE 2026), a changed title for C. Zhang et al., and several details of NEXUS and AgentTrust that are not supported by their current abstracts, which are now marked level U. Full texts remained unreachable.
+4. **No full-text screening.** Eligibility, extraction and appraisal were performed on records; no full-text screening was performed. After the review, the claims cited about eleven studies were checked against their full texts (level F). One included study (Jackson, 2025) remains PARTLY UNVERIFIED. Appraisal items that depend on full text (reproducibility, comparators, limitations) are mostly Not Verified. A supplementary record check on 28 October 2026 re-examined the closest studies (NEXUS, AgentTrust, ProvenanceGuard, FinHarness, FinVault, SafeAgent, C. Zhang et al., H.-H. Chen): it found a peer-reviewed version of ProvenanceGuard (ASE 2026), a changed title for C. Zhang et al., and several details of NEXUS and AgentTrust that are not supported by their current abstracts, which are now marked level U. On 8 December 2026 the full texts became reachable and the cited claims of those studies were confirmed, with two corrections: FinHarness is not evaluated on FinVault alone, and NEXUS's expected loss selects thresholds rather than deciding each plan.
 5. **Single reviewer.** Screening, extraction and appraisal were each done by one person, with no second screener and no agreement statistic. The appraisal checklist is transparent but is not a validated risk-of-bias instrument.
 6. **Rapidly changing preprint literature.** 35 of the 71 included studies are preprints or working papers, and the field produces new preprints monthly. One source (FinVault) was recorded as withdrawn by its authors for non-scientific reasons. Preprint results may change or be withdrawn.
 7. **Publication bias.** Defenses are usually reported on the authors' own benchmarks with favorable configurations. Negative results appear mainly in attack papers.

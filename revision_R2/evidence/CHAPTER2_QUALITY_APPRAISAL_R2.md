@@ -1,5 +1,8 @@
 > **R2 copy (28 Oct 2026).** Labels renamed: FULLY VERIFIED → RECORD-VERIFIED (metadata and cited contribution checked against the index record; no full text read); PARTIALLY VERIFIED → PARTLY UNVERIFIED. The original file in `chapter2/` is unchanged.
 
+> **Update (8 Dec 2026).** The claims cited in Chapter 2 about eleven studies were checked against their full texts (`fulltext_checks_2026-12-08.md`); their verification status is now FULL-TEXT CHECKED. Their Q1–Q10 items and evidence categories were **not** re-appraised from the full texts and are unchanged. Counts: RECORD-VERIFIED 59, FULL-TEXT CHECKED 11, PARTLY UNVERIFIED 1 (Jackson, 2025).
+
+
 # Chapter 2: Quality Appraisal of Included Studies
 
 **Studies appraised:** 71 (all included studies; none excluded on quality).
@@ -45,8 +48,9 @@ No numeric quality score is computed. Each study's category follows from its cod
 | LIMITED EVIDENCE | 25 |
 | Peer-reviewed (Q10 = Y) | 36 |
 | Preprint or working paper (Q10 = P) | 35 |
-| RECORD-VERIFIED (metadata and cited contribution) | 62 |
-| PARTLY UNVERIFIED | 9 |
+| RECORD-VERIFIED (metadata and cited contribution) | 59 |
+| FULL-TEXT CHECKED (cited claims; 8 Dec 2026) | 11 |
+| PARTLY UNVERIFIED | 1 |
 | Studies with Q4 (reproducibility) = Y | 9 |
 | Studies with Q8 (limitations) = Y | 9 |
 
@@ -71,7 +75,7 @@ No numeric quality score is computed. Each study's category follows from its cod
 | P08 | F. Wu, Cecchetti, & Xiao (2024) | Defense | Y | Y | Y | Y | NV | NV | NV | NV | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
 | P09 | Fu et al. (2024) | Attack | Y | Y | Y | NV | Y | Y | NV | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P10 | Patil et al. (2024) | Design | Y | NV | Y | Y | NA | NA | NA | NV | NA | P | RECORD-VERIFIED | LIMITED EVIDENCE |
-| P11 | Lin et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | Y | PARTLY UNVERIFIED | HIGH EVIDENCE |
+| P11 | Lin et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | Y | FULL-TEXT CHECKED | HIGH EVIDENCE |
 | P12 | E. Li et al. (2026) | Defense | Y | Y | Y | NV | Y | NV | Y | NV | NV | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P13 | T. Liu et al. (2023) | Threat analysis | Y | Y | Y | NV | Y | Y | NA | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P14 | X. Jia et al. (2026) | Attack | Y | Y | Y | NV | NV | NV | Y | NV | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
@@ -91,7 +95,7 @@ No numeric quality score is computed. Each study's category follows from its cod
 | P28 | B. Zhang et al. (2025) | Attack | Y | Y | Y | NV | NV | NV | NV | Y | Y | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P29 | Pedro et al. (2023) | Attack | Y | Y | Y | NV | Y | NV | NA | NV | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
 | P30 | Y. Zhang et al. (2024) | Attack | Y | Y | Y | NV | Y | Y | Y | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
-| P31 | Yuan et al. (2024) | Benchmark | Y | Y | Y | NV | Y | Y | Y | NV | Y | Y | PARTLY UNVERIFIED | HIGH EVIDENCE |
+| P31 | Yuan et al. (2024) | Benchmark | Y | Y | Y | NV | Y | Y | Y | NV | Y | Y | FULL-TEXT CHECKED | HIGH EVIDENCE |
 | P32 | Castro-Maldonado et al. (2026) | Defense | Y | NV | Y | NV | NV | NV | NV | NV | NV | Y | RECORD-VERIFIED (metadata and abstract) | LIMITED EVIDENCE |
 | P33 | Mou et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | NV | NV | Y | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P34 | Storf et al. (2026) | Defense | Y | Y | Y | NV | Y | NV | Y | Y | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
@@ -104,7 +108,7 @@ No numeric quality score is computed. Each study's category follows from its cod
 | P41 | Y. Liu et al. (2024) | Benchmark | Y | Y | Y | NV | Y | Y | Y | NV | NV | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P42 | Andriushchenko et al. (2025) | Benchmark | Y | Y | Y | NV | Y | NV | NV | NV | NV | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P43 | Z. Chen et al. (2024) | Attack | Y | Y | Y | NV | Y | Y | NV | NV | Y | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
-| P44 | Debenedetti et al. (2024) | Benchmark | Y | Y | Y | NV | Y | Y | Y | NV | NV | Y | RECORD-VERIFIED | MODERATE EVIDENCE |
+| P44 | Debenedetti et al. (2024) | Benchmark | Y | Y | Y | NV | Y | Y | Y | NV | NV | Y | FULL-TEXT CHECKED | MODERATE EVIDENCE |
 | P45 | M. Q. Li et al. (2026) | Analysis | Y | NA | Y | NV | Y | Y | NA | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P46 | Y. Wang et al. (2026) | Analysis | Y | NA | Y | NV | Y | Y | Y | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P47 | Hines et al. (2024) | Defense | Y | Y | Y | NV | NV | Y | NV | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
@@ -118,20 +122,20 @@ No numeric quality score is computed. Each study's category follows from its cod
 | P55 | Hua et al. (2024) | Defense | Y | Y | Y | NV | NV | NV | NV | NV | NV | Y | RECORD-VERIFIED | LIMITED EVIDENCE |
 | P56 | Jiang et al. (2025) | Defense | Y | Y | Y | NV | Y | Y | NV | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P57 | Zhu et al. (2025) | Defense | Y | Y | Y | NV | NV | NV | NV | NV | NV | Y | RECORD-VERIFIED | LIMITED EVIDENCE |
-| P58 | She et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | P | PARTLY UNVERIFIED | MODERATE EVIDENCE |
-| P59 | C. L. Wang et al. (2025) | Defense | Y | NV | Y | NV | Y | Y | NV | Y | Y | P | PARTLY UNVERIFIED | MODERATE EVIDENCE |
+| P58 | She et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | P | FULL-TEXT CHECKED | MODERATE EVIDENCE |
+| P59 | C. L. Wang et al. (2025) | Defense | Y | NV | Y | NV | Y | Y | NV | Y | Y | P | FULL-TEXT CHECKED | MODERATE EVIDENCE |
 | P60 | F. Li (2026) | Defense | Y | Y | Y | NV | NV | NV | NV | Y | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
 | P61 | H. Wang et al. (2025) | Defense | Y | Y | Y | NV | Y | Y | NV | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
 | P62 | Lin et al. (2026) | Defense | Y | Y | Y | NV | NV | NV | NV | NV | Y | P | RECORD-VERIFIED | MODERATE EVIDENCE |
-| P63 | H. Liu et al. (2026) | Defense | Y | Y | Y | NV | Y | NV | NV | NV | NV | P | PARTLY UNVERIFIED | LIMITED EVIDENCE |
-| P64 | C. Yang (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | Y | Y | P | PARTLY UNVERIFIED | MODERATE EVIDENCE |
-| P65 | Hossain et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | Y | Y | P | PARTLY UNVERIFIED | MODERATE EVIDENCE |
+| P63 | H. Liu et al. (2026) | Defense | Y | Y | Y | NV | Y | NV | NV | NV | NV | P | FULL-TEXT CHECKED | LIMITED EVIDENCE |
+| P64 | C. Yang (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | Y | Y | P | FULL-TEXT CHECKED | MODERATE EVIDENCE |
+| P65 | Hossain et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | Y | Y | P | FULL-TEXT CHECKED | MODERATE EVIDENCE |
 | P66 | Jackson (2025) | Design | Y | NV | Y | NV | NV | NV | NV | NV | NV | P | PARTLY UNVERIFIED | LIMITED EVIDENCE |
-| P67 | H.-H. Chen (2026) | Design | Y | Y | Y | NV | NA | NA | NA | NV | NA | P | RECORD-VERIFIED | LIMITED EVIDENCE |
+| P67 | H.-H. Chen (2026) | Design | Y | Y | Y | NV | NA | NA | NA | NV | NA | P | FULL-TEXT CHECKED | LIMITED EVIDENCE |
 | P68 | Z. Chen et al. (2026) | Defense | Y | Y | Y | NV | NV | NV | NV | NV | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
-| P69 | C. Zhang et al. (2026) | Analysis | Y | NA | Y | NV | Y | Y | Y | NV | Y | P | PARTLY UNVERIFIED | MODERATE EVIDENCE |
+| P69 | C. Zhang et al. (2026) | Analysis | Y | NA | Y | NV | Y | Y | Y | NV | Y | P | FULL-TEXT CHECKED | MODERATE EVIDENCE |
 | P70 | Z. Chen, J. Chen, et al. (2025) | Analysis | Y | Y | Y | NV | Y | NV | NV | NV | NV | P | RECORD-VERIFIED | LIMITED EVIDENCE |
-| P71 | H. Jia et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | P | RECORD-VERIFIED | LIMITED EVIDENCE |
+| P71 | H. Jia et al. (2026) | Defense | Y | Y | Y | NV | Y | Y | Y | NV | Y | P | FULL-TEXT CHECKED | LIMITED EVIDENCE |
 
 ## 5. Limitations of this appraisal
 

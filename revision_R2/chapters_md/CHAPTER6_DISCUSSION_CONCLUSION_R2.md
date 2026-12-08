@@ -66,19 +66,19 @@ O1 is achieved for the banking setting. O2 and O3 are partly achieved: the evide
 
 ## 6.3 Comparison with Prior Work
 
-The comparison restates design positions documented in Chapter 2 and does not rank systems, because no shared evaluation exists. Properties marked U in Chapter 2 are unverified.
+The comparison restates design positions documented in Chapter 2 and does not rank systems, because no shared evaluation exists. The properties of the systems in Table 6.3 were checked against their full texts (level F, Chapter 2).
 
 **Table 6.3. Design-level comparison with the closest prior work**
 
 | System | Documented design (Chapter 2; verification level) | Relation to REM |
 |---|---|---|
-| NEXUS (Hossain et al., 2026) | Structured-plan monitor; formal policy over allow, block, confirm and revise; rules, argument inspection and a calibrated logistic risk score (A). Fixed intervention costs and a rule-first cascade (U) | Shares calibrated logistic scoring and a four-way intervention set. REM evaluates each call during execution, in an executable banking environment. The difference in decision rule rests partly on unverified evidence |
-| AgentTrust (C. Yang, 2026) | Pre-execution interception; allow, warn, block and review; normalizer, chain detection and LLM judge (A) | Shares interception and a review verdict. REM uses a calibrated probability and declared losses |
-| SafeAgent (H. Liu et al., 2026) | Runtime controller; decision core with operators for risk, utility-cost, consequence and arbitration (A); LLM realization (U) | REM's verdict is a closed-form rule |
-| ProvenanceGuard (She et al., 2026) | Checks whether a proposed call is supported by traceable evidence in context; peer-reviewed (A) | REM's argument-provenance feature asks the same question; in REM's evaluation such action evidence carried most of the separation |
-| H.-H. Chen (2026) | Prices the consequence of side-effecting actions against reserve capital (A) | REM combines consequence with an estimated probability |
-| FinHarness (Jia et al., 2026) | Financial-agent monitors and an LLM-judge cascade; results on a benchmark whose preprint was withdrawn for non-scientific reasons (A) | Shares domain and placement; REM is evaluated on an open benchmark |
-| C. Zhang et al. (2026) | Calibration need not improve control (A) | REM's evaluation observed no calibration effect on decisions |
+| NEXUS (Hossain et al., 2026) | Structured-plan monitor; formal policy over allow, block, confirm and revise; rules, argument inspection and a calibrated logistic risk score; a rule-first cascade; fixed intervention costs in an expected-loss objective used to select two thresholds (F) | Shares calibrated logistic scoring and a four-way intervention set. REM evaluates each call during execution, in an executable banking environment, and chooses each verdict by minimum expected loss with tier-indexed losses, whereas NEXUS uses expected loss only to select its cascade's thresholds |
+| AgentTrust (C. Yang, 2026) | Pre-execution interception; allow, warn, block and review; normalizer, 170 rules, seven chain detectors and an LLM judge; confidence by a step function (F) | Shares interception and a review verdict. REM uses a calibrated probability and declared losses |
+| SafeAgent (H. Liu et al., 2026) | Runtime controller; decision core with operators for risk, utility-cost, consequence and arbitration; consequence simulation by the underlying model (F) | REM's verdict is a closed-form rule |
+| ProvenanceGuard (She et al., 2026) | Checks whether a proposed call is supported by traceable evidence in context; peer-reviewed (F, preprint version) | REM's argument-provenance feature asks the same question; in REM's evaluation such action evidence carried most of the separation |
+| H.-H. Chen (2026) | Prices the consequence of side-effecting actions against reserve capital (F) | REM combines consequence with an estimated probability |
+| FinHarness (Jia et al., 2026) | Financial-agent monitors and an LLM-judge cascade; main results on a benchmark whose preprint was withdrawn for non-scientific reasons, plus a 53-case out-of-distribution check (F) | Shares domain and placement; REM is evaluated on an open benchmark |
+| C. Zhang et al. (2026) | Calibration need not improve control; evaluated by prefix replay and an online handoff test (F) | REM's evaluation observed no calibration effect on decisions |
 
 Each mechanism in REM has precedent. The distinguishing elements are the combination and the evaluation design; neither has been compared with these systems on a shared protocol.
 
@@ -136,7 +136,7 @@ Each mechanism in REM has precedent. The distinguishing elements are the combina
 4. **A reviewer model** with error rate and delay, so that the utility cost of escalation can be estimated between the two bounds.
 5. **Feature revision.** Revise the behavioral features, for example by conditioning privilege escalation on provenance, and add the injection classifier. Then re-run Pilot E0 on new fitting data.
 6. **Elicited costs.** Repeat the decision analysis with costs elicited from a financial-institution context, rather than declared.
-7. **Full-text literature review.** Complete the review by searching the named databases and screening full texts, and re-examine the unverified properties of the closest systems.
+7. **Full-text literature review.** Complete the review by searching the named databases and screening full texts, and repeat the quality appraisal on full texts. The cited properties of the eleven closest studies were checked against their full texts in this revision.
 8. **Further benchmarks and adaptive attacks**, reported per benchmark.
 
 ## 6.7 Conclusion
