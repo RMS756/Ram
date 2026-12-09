@@ -24,11 +24,14 @@ Everything that could be completed with the available files and tools has been c
 
 **Final-submission round (1 December 2026; branch `claude/rem-thesis-final-submission`).** Stage 4 is classified in §4.1 as a development-informed re-evaluation of previously used recordings; a check of all published banking recordings found no unused population with a financial injection goal, so no independent evaluation was possible. The disputed M1/M2 episode was traced: the agent never received the injected text, which is why M3 excludes it (the previous round's 'requested transaction' explanation was wrong and is corrected). New Table C.10 reports M1/M2/M3 with unique-recording counts; Track B is disclosed as a subset of P1. Both abstracts were rewritten; 85 further editing changes; Platt (2000) title corrected. Edition `thesis/REM_Thesis_Submission_2026_FINAL.docx` (144 pages; 126 excluding appendices). Tests rerun: 886 passed. Verdicts unchanged: academic and defense readiness **READY WITH DISCLOSED LIMITATIONS**; official submission **NOT READY** (fonts; 15 placeholders).
 
+**Supervisor revision (9 December 2026; branch `claude/rem-algorithm-implementation-3ktvze`, from `ae59972`).** The supervisor's notes from the review meeting of 6 December 2026 are applied as a logged layer (`tools/apply_supervisor_revision_2026_12_06.py`; 227 S-edits plus passes; `supervisor_revision_edits.json`). The changes: American spelling; no bold run-in labels; every table numbered, titled and introduced (36 tables newly numbered, all renumbered); non-bold captions with table notes; two-line Title Case chapter headings; a chapter overview for every chapter; 'establish' removed; self-diminishing phrasing removed, with the limitations kept neutral in 1.8.2, 3.9, 5.9.5 and 6.3; RQ labels removed from the Chapter Five headings and its sections renumbered (the former 5.1 is now the chapter introduction); RQ1 and RQ2 shortened (decision 6 in `CLAUDE.md`); objectives merged from seven to five; Chapter Three titled 'The Proposed REM Framework' and Chapter Four 'Framework Methodology'; §6.7 deleted; the supervisor's name spelled 'Ahmed'; both abstracts rewritten. No number, result, D1 rule, layer role, protocol or reference entry changed. Edition `thesis/REM_Thesis_Submission_2026_FINAL_v3.docx` (158 pages; 139 excluding appendices). Reports in Arabic: `SUPERVISOR_REVISION_2026-12-06/` (edit log, before/after, open items, verification). Verdicts unchanged: academic and defense readiness **READY WITH DISCLOSED LIMITATIONS**; official submission **NOT READY** (fonts; placeholders; non-bold captions to be confirmed with the Faculty).
+
 ## Contents
 
 | # | Deliverable | Path |
 |---|---|---|
-| 1 | **Editable thesis (DOCX), FINAL_v2 edition**: FINAL plus the editorial-standard revision (explicit rationale, interpretation and traceability; `ACADEMIC_REVIEW/18_EDITORIAL_STANDARD_REVIEW.md`); fonts declared correctly | `thesis/REM_Thesis_Submission_2026_FINAL_v2.docx` |
+| 0 | **Editable thesis (DOCX), FINAL_v3 edition (current)**: FINAL_v2 plus the supervisor revision of 6 December 2026 (`SUPERVISOR_REVISION_2026-12-06/`); preview PDF alongside, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026_FINAL_v3.docx` / `.pdf` |
+| 1 | **Editable thesis (DOCX), FINAL_v2 edition** (kept unchanged): FINAL plus the editorial-standard revision (explicit rationale, interpretation and traceability; `ACADEMIC_REVIEW/18_EDITORIAL_STANDARD_REVIEW.md`); fonts declared correctly | `thesis/REM_Thesis_Submission_2026_FINAL_v2.docx` |
 | 1a | FINAL edition (commit `474a044`), kept unchanged | `thesis/REM_Thesis_Submission_2026_FINAL.docx` / `.pdf` |
 | 2 | **Preview** PDF of the FINAL_v2 edition: layout final, **fonts non-compliant, do not submit** | `thesis/REM_Thesis_Submission_2026_FINAL_v2.pdf` |
 | 2b | Previous revised edition (commit `9dc4047`), kept unchanged | `thesis/REM_Thesis_Submission_2026_HUMANIZED.docx` / `.pdf` |
@@ -51,7 +54,7 @@ Everything that could be completed with the available files and tools has been c
 
 | Item | Result |
 |---|---|
-| Pages | **146** in total; **128 excluding appendices** (limit 250; FINAL_v2 edition) |
+| Pages | **158** in total; **139 excluding appendices** (limit 250; FINAL_v3 edition). FINAL_v2: 146 and 128 |
 | Abstracts | English 398 words, Arabic 396 words, title and name lines included (limit 400) |
 | Fonts (PDF) | **NOT COMPLIANT** (DOCX declares the correct fonts) |
 | References | 52 of 52 verified, 0 flagged. 28 with source content read (7 full text, 20 abstract, 1 repository); 24 checked against bibliographic records only. Progent v3 (14 May 2026) confirmed; CASEL now cited as the preprint read; conference places added |

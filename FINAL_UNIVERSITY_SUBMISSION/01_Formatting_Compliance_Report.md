@@ -36,7 +36,7 @@ Status key:
 | 14 | Abstract page (model 6): logo, "Abstract", title, researcher, supervisor and co-supervisor, centred | English: all present and centred, **logo a placeholder**. Arabic: title, researcher, supervisor and co-supervisor centred; no logo line | **OPEN** (R2). Logo on the Arabic page: **CONFIRM** |
 | 15 | Arabic abstract right-to-left, Simplified Arabic (p. 4) | `w:bidi` and `w:rtl` set; cs font Simplified Arabic in the DOCX. The preview PDF shows correct RTL order with a substitute font | DOCX **PASS**; PDF font **FAIL** (item 2) |
 | 16 | Abbreviations in full at first use; alphabetical list | List of Abbreviations alphabetical; first-use expansion checked in the consolidation (`FINAL_THESIS_CONSOLIDATION/Final_University_Format_Compliance_Report.md`); text unchanged since | **PASS** |
-| 17 | Table captions above the table, bold; figure captions below the figure, bold; sequential numbering | Verified visually on all 29 tables and 4 figures; numbering chapter-based (Table 5.9, Figure 3.1) | **PASS**. Chapter-based numbering: **CONFIRM** |
+| 17 | Table captions above the table, bold; figure captions below the figure, bold; sequential numbering | FINAL_v2 and earlier: bold captions, verified visually. **FINAL_v3 (supervisor revision, 6 December 2026): captions are not bold and have no period after the number** ("Table 2.8 Mechanisms of related studies"), with explanations in table notes below the tables, as the supervisor instructed (note G6). All 66 tables and 4 figures are numbered by chapter, and every one is referred to in the text before it | **DEVIATION from guide item 10 (bold captions), made on the supervisor's instruction; CONFIRM with the Faculty.** Reverting is a one-line change in `build_thesis.py` |
 | 18 | References APA-based; no "et al." in the list; "and" before the last author; conference place (pp. 19–26) | All met. The place was added to all 15 conference entries in this edition (`03_Reference_Verification_Report.md` §3.1) | **PASS** |
 | 19 | In-text citation groups ordered alphabetically; quotations with page numbers | Checked in the consolidation (`Final_University_Format_Compliance_Report.md`); chapter text unchanged except one table note | **PASS** |
 | 20 | "2026a/2026b" for the same author and year | APA convention applied (Zhang *et al.* 2026a/2026b) | **CONFIRM** |
@@ -61,9 +61,10 @@ All 135 pages of the submission build were rendered (the later 136-, 139-, 140- 
 
 ## 3. Items for Faculty confirmation (each change is mechanical)
 
-1. Whether the abstract's title and name lines count toward 400 words. Both abstracts pass either way.
+1. Whether the abstract's title and name lines count toward 400 words. Both abstracts pass either way. In FINAL_v3 the English abstract has 375 body words, 400 with those lines, which is exactly the limit; the Arabic abstract has 396 with its header lines.
 2. Chapter-based table and figure numbering (e.g. Table 5.9) versus whole-thesis sequential numbering.
 3. Heading 3 at 12 pt bold.
 4. The "2026a/2026b" form.
 5. Whether the Arabic abstract page needs the logo and the same layout as model 6.
+6. **FINAL_v3: non-bold table and figure captions** (supervisor's instruction of 6 December 2026) against guide item 10, which requires bold captions. To be confirmed with the Faculty (`SUPERVISOR_REVISION_2026-12-06/03_بنود_مفتوحة.md`, item 1).
 6. Whether the acknowledgement is optional, like the dedication.

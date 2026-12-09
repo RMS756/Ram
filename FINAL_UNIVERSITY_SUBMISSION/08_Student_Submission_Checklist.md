@@ -7,7 +7,7 @@ Tick each item before submitting to the Faculty of Graduate Studies. Guide page 
 ## A. Information to supply (see `09_Required_Personal_and_Institutional_Details.md`)
 
 - [ ] Confirm the English spelling **Rawan Al-Lahham** and the Arabic spelling **«روان اللحام»**.
-- [ ] Confirm the supervisor: **Prof. Omar Ahmad Alzubi** / «أ.د. عمر أحمد الزعبي» (name, title, spelling) against the appointment letter.
+- [ ] Confirm the supervisor: **Prof. Omar Ahmed Alzubi** ("Ahmed" as given by the supervisor on 6 December 2026) / «أ.د. عمر أحمد الزعبي» (name, title, spelling) against the appointment letter.
 - [ ] Confirm the co-supervisor: **Dr. Husam Fakhouri** / «د. حسام فاخوري». Check "Husam" or "Hussam".
 - [ ] Degree title, exactly as the Faculty approved it.
 - [ ] Month and year of submission.

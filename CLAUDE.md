@@ -41,6 +41,18 @@ REM v1.0 sections of this file wherever they conflict.
    - Layer 5 (Mitigation) enforces D1's verdict before execution, at step level: only ALLOW executes;
      ESCALATE withholds the current action pending review; BLOCK prevents it.
 5. **The research questions RQ1–RQ3 (thesis §1.6) are approved and retained without rewording.**
+   (Superseded in one respect by decision 6: the wording of RQ1 and RQ2 was shortened on 6 December 2026.)
+6. **Revision of 6 December 2026** (date of the decision: 6 December 2026).
+   - Source: the supervisor's page-by-page review meeting of 6 December 2026. The meeting recording was transcribed
+     automatically, and the student confirmed the notes on 9 December 2026. Notes report:
+     `revision_R2/supervisor_meeting_2026-12-06/ملاحظات_اجتماع_المشرف_2026-12-06.md` on branch
+     `claude/rem-thesis-revision-r2-j1px4f`. Application and open items: `FINAL_UNIVERSITY_SUBMISSION/SUPERVISOR_REVISION_2026-12-06/`.
+   - Scope: an editorial and structural revision of the thesis (edition FINAL_v3).
+   - RQ1 and RQ2 are shortened. Their meaning and scope are unchanged, and their operational detail (the three outcome
+     measures and the three configurations) moves to the sentence that follows the questions. RQ3 is unchanged.
+   - The objectives are merged from seven to five without dropping content.
+   - Chapter Three is titled "The Proposed REM Framework".
+   - No number, result, statistical conclusion, D1 rule, layer role, protocol or reference entry changes.
 
 What these decisions do NOT change:
 - The REM v1.0 sections below (FROZEN REM PIPELINE, MATHEMATICAL LOCK, MITIGATION LOCK) remain the exact

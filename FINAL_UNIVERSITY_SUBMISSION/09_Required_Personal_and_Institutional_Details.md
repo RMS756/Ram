@@ -6,7 +6,7 @@ Nothing below was invented. "From record" means a repository document supplied b
 |---|---|---|---|---|---|
 | 1 | Student name (English) | Rawan Al-Lahham | From record; confirm | Student | `front.json` → `student` |
 | 2 | Student name (Arabic) | «روان اللحام» | From record (N-3); **not changed**; confirm | Student | `tools/abstracts/abstract_ar_submission.md` |
-| 3 | Supervisor (English / Arabic) | Prof. Omar Ahmad Alzubi / «أ.د. عمر أحمد الزعبي» | From record (N-1, N-3); confirm name and title | Student, from the appointment letter | `front.json` → `supervisor`; Arabic abstract |
+| 3 | Supervisor (English / Arabic) | Prof. Omar Ahmed Alzubi (spelling "Ahmed" given by the supervisor, 6 December 2026; applied in FINAL_v3) / «أ.د. عمر أحمد الزعبي» | From record (N-1, N-3); confirm name and title | Student, from the appointment letter | `front.json` → `supervisor`; Arabic abstract |
 | 4 | Co-supervisor (English / Arabic) | Dr. Husam Fakhouri / «د. حسام فاخوري» | From record; **check "Husam" or "Hussam"** | Student | `front.json` → `cosupervisor`; Arabic abstract |
 | 5 | Degree title | — | **Missing** | Faculty / student | `front.json` → `degree` |
 | 6 | Month and year of submission | — | **Missing** | Student | `front.json` → `month_year` |
