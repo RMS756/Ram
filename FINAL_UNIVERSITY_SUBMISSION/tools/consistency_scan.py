@@ -34,8 +34,8 @@ for f, t in allt.items():
 body = "\n".join(chap.values())
 heads = set(re.findall(r"^#+\s+(\d+(?:\.\d+)*)\s", body, re.M))
 heads |= {m for m in re.findall(r"^#+\s+(?:CHAPTER|Chapter)\s+\w+", body, re.M)}
-tables = set(re.findall(r"Table (\d+\.\d+)\.", body))
-figs = set(re.findall(r"Figure (\d+\.\d+)\.", body))
+tables = set(re.findall(r"^Table: Table (\d+\.\d+)\.? ", body, re.M))
+figs = set(re.findall(r"^!\[Figure (\d+\.\d+)\.? ", body, re.M))
 apps = set(re.findall(r"^#+\s+Appendix ([A-Z])", body, re.M))
 bad = []
 for f, t in allt.items():

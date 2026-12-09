@@ -1,9 +1,9 @@
 FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py:115: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
-  setfont(st[n], 12, bold=True, italic=False)
+  setfont(st[n], 12, bold=False, italic=False)   # supervisor, 6 Dec 2026 (G6): captions not bold; deviation from guide item 10 recorded
 FINAL_UNIVERSITY_SUBMISSION/thesis/tools/build_thesis.py:116: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.
   pf = st[n].paragraph_format
-pass 1 {'pdf_pages': 146, 'preliminary_pages': 13, 'chapter1_pdf_index': 14, 'pages_excluding_appendices': 128, 'pages_including_appendices': 146, 'appendix_pages': 18, 'references_start_label': '106'}
-pass 2 {'pdf_pages': 146, 'preliminary_pages': 13, 'chapter1_pdf_index': 14, 'pages_excluding_appendices': 128, 'pages_including_appendices': 146, 'appendix_pages': 18, 'references_start_label': '106'}
+pass 1 {'pdf_pages': 158, 'preliminary_pages': 14, 'chapter1_pdf_index': 15, 'pages_excluding_appendices': 139, 'pages_including_appendices': 158, 'appendix_pages': 19, 'references_start_label': '116'}
+pass 2 {'pdf_pages': 158, 'preliminary_pages': 14, 'chapter1_pdf_index': 15, 'pages_excluding_appendices': 139, 'pages_including_appendices': 158, 'appendix_pages': 19, 'references_start_label': '116'}
 unlocated entries: []
-tables set in a smaller font: {'Study Level Arg. prov. Det. enf. Learned risk Live model Oracle policy Banking Layer abl.': 9.0, 'Configuration Layers on the enforcement path Attack success Benign completion Completed under attack Legitimate calls withheld (FPR) Attack-labelled payments': 10.0}
+tables set in a smaller font: {'Study Level Arg. prov. Det. enf. Learned risk Live model Oracle policy Banking Layer abl.': 9.0, 'Configuration Layers on the enforcement path Attack success Benign completion Completed under attack Legitimate calls withheld (FPR) Attack-labeled payments': 10.0}
 tables whose unbreakable words cannot all fit: []

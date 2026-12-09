@@ -1,0 +1,63 @@
+{
+ "1_establish": {
+  "ok": true,
+  "detail": {
+   "sources": [],
+   "pdf": []
+  }
+ },
+ "2_american_spelling": {
+  "ok": true,
+  "detail": {
+   "sources": [],
+   "pdf_outside_references": []
+  }
+ },
+ "3_captions": {
+  "ok": true,
+  "detail": {
+   "problems": [],
+   "bold_caption_styles": []
+  }
+ },
+ "4_referred_before_position": {
+  "ok": true,
+  "detail": []
+ },
+ "5_heading_followed_by_text": {
+  "ok": true,
+  "detail": []
+ },
+ "6_runin_and_questions": {
+  "ok": true,
+  "detail": {
+   "runin": [],
+   "question_openers": []
+  }
+ },
+ "7_no_RQ_in_ch5_headings": {
+  "ok": true,
+  "detail": []
+ },
+ "8_references_resolve": {
+  "ok": true,
+  "detail": []
+ },
+ "10_cited_works_unchanged": {
+  "ok": true,
+  "detail": {
+   "removed": [],
+   "added": []
+  }
+ },
+ "C3-2_no_broken_identifiers": {
+  "ok": true,
+  "detail": []
+ },
+ "A1_name": {
+  "ok": true,
+  "detail": {
+   "Ahmad_in_pdf": false
+  }
+ }
+}

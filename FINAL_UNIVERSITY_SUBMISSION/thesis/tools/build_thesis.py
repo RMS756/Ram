@@ -42,7 +42,7 @@ PROJ = os.path.abspath(os.path.join(TH, ".."))
 ROOT = os.path.abspath(os.path.join(PROJ, ".."))
 SRC, FRONT, BUILD = os.path.join(TH, "src"), os.path.join(TH, "front"), os.path.join(TH, "build")
 os.makedirs(BUILD, exist_ok=True)
-OUT = os.path.join(TH, "REM_Thesis_Submission_2026_FINAL_v2")
+OUT = os.path.join(TH, "REM_Thesis_Submission_2026_FINAL_v3")
 ARFONT = "Simplified Arabic"
 P = pypandoc.get_pandoc_path()
 FONT = "Times New Roman"
@@ -112,7 +112,7 @@ for n, sz in (("Heading 1", 14), ("Heading 2", 14), ("Heading 3", 12), ("Heading
     pf.first_line_indent = Cm(0)
     pf.alignment = WD_ALIGN_PARAGRAPH.CENTER if n == "Heading 1" else WD_ALIGN_PARAGRAPH.LEFT
 for n in ("Table Caption", "Image Caption", "Caption"):
-    setfont(st[n], 12, bold=True, italic=False)
+    setfont(st[n], 12, bold=False, italic=False)   # supervisor, 6 Dec 2026 (G6): captions not bold; deviation from guide item 10 recorded
     pf = st[n].paragraph_format
     pf.line_spacing = 1.15
     pf.space_before, pf.space_after = Pt(6), Pt(6)
@@ -269,16 +269,16 @@ def collect():
     for c in CHAPTERS:
         for m in re.finditer(r"^(#{1,2}) (.+)$", chap_md[c], flags=re.M):
             toc.append((strip_attr(m.group(2)), len(m.group(1)) - 1))
-        for m in re.finditer(r"^Table: (Table (\d+\.\d+)\. .+)$", chap_md[c], flags=re.M):
-            lot.append((m.group(2), m.group(1).split(". ", 1)[1].strip()))
-        for m in re.finditer(r"^!\[(Figure (\d+\.\d+)\. [^\]]+)\]", chap_md[c], flags=re.M):
-            lof.append((m.group(2), m.group(1).split(". ", 1)[1].strip()))
+        for m in re.finditer(r"^Table: Table (\d+\.\d+) (.+)$", chap_md[c], flags=re.M):
+            lot.append((m.group(1), m.group(2).strip()))
+        for m in re.finditer(r"^!\[Figure (\d+\.\d+) ([^\]]+)\]", chap_md[c], flags=re.M):
+            lof.append((m.group(1), m.group(2).strip()))
     toc.append(("References", 0))
     toc.append(("Appendices", 0))
     for m in re.finditer(r"^## (Appendix ([A-Z])[:.] .+)$", appx_md, flags=re.M):
         loa.append((m.group(2), strip_attr(m.group(1)).split(": ", 1)[1]))
-    for m in re.finditer(r"^Table: (Table ([A-Z]\.\d+)\. .+)$", appx_md, flags=re.M):
-        lot.append((m.group(2), m.group(1).split(". ", 1)[1].strip()))
+    for m in re.finditer(r"^Table: Table ([A-Z]\.\d+) (.+)$", appx_md, flags=re.M):
+        lot.append((m.group(1), m.group(2).strip()))
     toc.append(("Abstract (in Arabic)", 0))
     return toc, lot, lof, loa
 
@@ -415,7 +415,7 @@ def widths(md, budget=88):
                 need = []
                 for k in range(n):
                     m = max([text_pt(t, bold=True) for t in unbreakable(rows[0][k])] +
-                            [text_pt(t) for r in rows[1:] for t in unbreakable(r[k])] + [0])
+                            [text_pt(t, bold=r[k].startswith("**")) for r in rows[1:] for t in unbreakable(r[k])] + [0])
                     need.append(100 * (m + CELL_PAD_PT) / TEXT_W_PT)
                 size = TABLE_PT
                 while sum(need) > 100 and size > 8.5:
@@ -423,7 +423,7 @@ def widths(md, budget=88):
                     need = []
                     for k in range(n):
                         m = max([text_pt(t, bold=True, size=size) for t in unbreakable(rows[0][k])] +
-                                [text_pt(t, size=size) for r in rows[1:] for t in unbreakable(r[k])] + [0])
+                                [text_pt(t, bold=r[k].startswith("**"), size=size) for r in rows[1:] for t in unbreakable(r[k])] + [0])
                         need.append(100 * (m + CELL_PAD_PT) / TEXT_W_PT)
                 if size < TABLE_PT:
                     SMALL_TABLES[re.sub(r"[*`]", "", " ".join(rows[0]))] = size
@@ -454,7 +454,7 @@ def pandoc(md, out):
     src = os.path.join(BUILD, "thesis.md")
     open(src, "w", encoding="utf-8").write(md)
     subprocess.run([P, "-f", "markdown+pipe_tables+raw_attribute+fenced_divs+bracketed_spans+lists_without_preceding_blankline", src, "--resource-path", ":".join([TH, PROJ, ROOT]),
-                    "--reference-doc", REF, "--columns", "20", "-M", "lang=en-GB", "-o", out], check=True, cwd=TH)
+                    "--reference-doc", REF, "--columns", "20", "-M", "lang=en-US", "-o", out], check=True, cwd=TH)
 
 
 SECT_RE = re.compile(r"<w:p>(?:(?!<w:p>).)*?@@SECT:(\w+)@@.*?</w:p>", re.S)
@@ -544,6 +544,49 @@ def finalize(path):
             _cap = _cap.getprevious()
         if _cap is not None and _cap.tag == qn("w:p") and "".join(_cap.itertext()).strip().startswith("Table "):
             _P(_cap, None).paragraph_format.keep_with_next = True
+    from docx.enum.text import WD_BREAK   # supervisor revision, 6 Dec 2026
+    for _q in d.paragraphs:               # G8: "Chapter Three" on one line, the title on the next
+        _m = re.match(r"^(Chapter (?:One|Two|Three|Four|Five|Six)): (.+)$", _q.text.strip())
+        if _m and _q.style.name.startswith("Heading 1") and _q.runs:
+            for _r in _q.runs[1:]:
+                _r._r.getparent().remove(_r._r)
+            _q.runs[0].text = _m.group(1)
+            _q.runs[0].add_break(WD_BREAK.LINE)
+            _q.runs[0].add_text(_m.group(2))
+    for _tbl in d.tables:                 # G6: table notes, 10 pt, justified, with a rule under the table
+        _n = _tbl._tbl.getnext()
+        while _n is not None and _n.tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
+            _n = _n.getnext()
+        if _n is not None and _n.tag == qn("w:p") and "".join(_n.itertext()).startswith("Note:"):
+            _np = _P(_n, None)
+            _np.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            _np.paragraph_format.first_line_indent = Cm(0)
+            _np.paragraph_format.line_spacing = 1.0
+            _np.paragraph_format.space_before, _np.paragraph_format.space_after = Pt(3), Pt(12)
+            for _r in _np.runs:
+                _r.font.size = Pt(10)
+            _tp = _tbl._tbl.tblPr
+            _b = _tp.find(qn("w:tblBorders"))
+            if _b is None:
+                _b = OxmlElement("w:tblBorders")
+                _after = [e for e in _tp if e.tag in {qn(x) for x in ("w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook", "w:tblCaption", "w:tblDescription")}]
+                _after[0].addprevious(_b) if _after else _tp.append(_b)
+            for _e in _b.findall(qn("w:bottom")):
+                _b.remove(_e)
+            _bot = OxmlElement("w:bottom")
+            for _k, _v in (("w:val", "single"), ("w:sz", "6"), ("w:space", "0"), ("w:color", "000000")):
+                _bot.set(qn(_k), _v)
+            _b.append(_bot)
+    _inref = False
+    for _q in d.paragraphs:               # C3-12: Algorithm 1 caption stays with its pseudocode; R-1: references justified
+        _tx = _q.text.strip()
+        if _tx.startswith("Algorithm 1 "):
+            _q.paragraph_format.keep_with_next = True
+            _q.paragraph_format.first_line_indent = Cm(0)
+        if _q.style.name.startswith("Heading 1"):
+            _inref = _tx == "References"
+        elif _inref and _tx:
+            _q.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     try:                                             # pandoc adds "Source Code" only at conversion time
         sc = d.styles["Source Code"]
         setfont(sc, 10.5)
@@ -677,24 +720,27 @@ def locate(pdf):
     head = {}
     for t, p in outline:
         head.setdefault(t, p)
-    ch1 = next(p for t, p in outline if t.startswith("CHAPTER ONE"))
+    ch1 = next(p for t, p in outline if t.startswith("Chapter One"))
+    norm = lambda s: re.sub(r"[\s:]+", " ", s).strip().lower()  # noqa: E731
+    for t, p in outline:                     # two-line chapter headings (G8): match without the colon
+        head.setdefault(norm(t), p)
     lab = lambda p: roman(p + 1) if p < ch1 else str(p - ch1 + 1)  # noqa: E731
     pages = {}
     for t, _ in FRONT_TOC + TOC:
         key = t if t != "Abstract (in Arabic)" else "الملخص"
-        if key in head:
-            pages["H:" + t] = lab(head[key])
+        if key in head or norm(key) in head:
+            pages["H:" + t] = lab(head[key] if key in head else head[norm(key)])
     for kind, items in (("T", LOT), ("F", LOF)):
         word = "Table" if kind == "T" else "Figure"
         for num, cap in items:   # submission edition: match the caption itself, not the first in-text mention
             words = re.sub(r"[*`_]", "", cap).split()[:3]
-            pat = f"{word} {num}. " + " ".join(words)
+            pat = f"{word} {num} " + " ".join(words)
             for p in range(ch1, n):
                 if pat in texts[p].replace("_", ""):
                     pages[f"{kind}:{num}"] = lab(p)
                     break
             else:
-                pat = f"{word} {num}."
+                pat = f"{word} {num} "
                 for p in range(ch1, n):
                     if pat in texts[p]:
                         pages[f"{kind}:{num}"] = lab(p)

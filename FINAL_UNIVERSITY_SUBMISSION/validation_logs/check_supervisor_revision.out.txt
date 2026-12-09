@@ -1,0 +1,11 @@
+PASS 1_establish
+PASS 2_american_spelling
+FAIL 3_captions
+PASS 4_referred_before_position
+PASS 5_heading_followed_by_text
+PASS 6_runin_and_questions
+PASS 7_no_RQ_in_ch5_headings
+PASS 8_references_resolve
+PASS 10_cited_works_unchanged
+PASS C3-2_no_broken_identifiers
+PASS A1_name

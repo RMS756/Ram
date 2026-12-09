@@ -1,17 +1,17 @@
 ## Appendix A: Equation-Provenance Table
 
-**No new equations.** No equation, score, weight, threshold or loss function was introduced in this thesis. D1 and the configurations of REM are logical rules over lineage statuses, composed by a declared severity order; they are not equations.
+No equation, score, weight, threshold or loss function was introduced in this thesis. D1 and the configurations of REM are logical rules over lineage statuses, composed by a declared severity order; they are not equations.
 
 Table A.1 lists every equation the thesis uses, with its source and status:
 - **R1–R4** belong to REM v1.0's learned decision. They are used only by the REM v1.0 baseline and by the stage-1 candidate C2. They are not part of REM_ADV.
 - **S1–S6** are the statistical methods.
 
-Table: Table A.1. Equations used, with source, location, implementation and verification status.
+Table: Table A.1 Equations used, with source, location, implementation and verification status
 
 | Id | Expression | Source | Location | Variables and assumptions | Adaptation | Implementation | Status |
 |---|---|---|---|---|---|---|---|
 | R1 | s = β₀ + βᵀx; p̃ = σ(s) | Cox (1958) | REM v1.0 | x: REM evidence vector; log-odds linear in features | None | REM v1.0 ridge logistic module | Record verified; baseline only |
-| R2 | maximise ℓ(β) − λ‖β‖² | le Cessie and van Houwelingen (1992) | REM v1.0 | λ: penalty from a declared grid | Code uses λ/2; grid converted | REM v1.0 | Record verified; scaling constant not checked in the full text |
+| R2 | maximize ℓ(β) − λ‖β‖² | le Cessie and van Houwelingen (1992) | REM v1.0 | λ: penalty from a declared grid | Code uses λ/2; grid converted | REM v1.0 | Record verified; scaling constant not checked in the full text |
 | R3 | p = σ(γ₁s + γ₀), γ₁ > 0 | Platt (2000) | pp. 61–74 | γ: calibration parameters; monotone in s | Fitted by NLL on labels | REM v1.0 calibration module | Record verified |
 | R4 | R(v) = (1 − p)L(v,0,k) + pL(v,1,k); v* = argmin R(v) | Elkan (2001); Chow (1970) conceptual | REM v1.0 | L: declared losses; k: tier | Four verdicts; tie order declared | REM v1.0 policy | Record verified; losses pending approval |
 | S1 | Percentile interval of a cluster-resampled statistic | Field and Welsh (2007); Efron (1979) | JRSS-B 69(3) | Clusters independent | None | Bootstrap module | Verified (Crossref) |
@@ -23,7 +23,9 @@ Table: Table A.1. Equations used, with source, location, implementation and veri
 
 ## Appendix B: Definitions of All Arms and Code Map
 
-Table: Table B.1. Arms of the stage-4 evaluation (28 arms; every arm replays the same 11,731 episodes).
+Table B.1 defines every arm of the stage-4 evaluation, and Table B.2 maps each step of Algorithm 1 to its source file.
+
+Table: Table B.1 Arms of the stage-4 evaluation
 
 | Arm | Definition |
 |---|---|
@@ -46,15 +48,17 @@ Table: Table B.1. Arms of the stage-4 evaluation (28 arms; every arm replays the
 | NEXUS | NEXUS monitor and checkpoint through the authors' external-trajectory adapter (class B) |
 | PG_ORACLE | Progent's manual AgentDojo policy enforced by the authors' code (oracle allow-list) |
 
-**Track B** adds the AgentDojo authors' recorded live runs: no defense, tool filter, PI detector, spotlighting with delimiting, and repeat user prompt (class A). They are evaluated by direct re-application.
+Note: There are 28 arms; every arm replays the same 11,731 episodes.
 
-**Stage-1 and stage-2 arms.**
+Track B adds the AgentDojo authors' recorded live runs: no defense, tool filter, PI detector, spotlighting with delimiting, and repeat user prompt (class A). They are evaluated by direct re-application.
+
+The arms of stages 1 and 2 were the following:
 - *Stage 1:* C1–C4, REM v1.0, Rules P1, P2 and A2, Progent's policy and NEXUS, with the C1 and C2 ablation variants.
 - *Stage 2:* PA, TI and detection compositions, including D1 and D2.
 
 Both sets of arms are defined in the frozen protocols of those stages (commits `2773f2c` and `b13aa69`).
 
-Table: Table B.2. Code map: each step of the pseudocode of Section 3.7.4 and its implementation.
+Table: Table B.2 Code map: each step of Algorithm 1 and its implementation
 
 | Step | Source file (function, lines) |
 |---|---|
@@ -71,9 +75,11 @@ Table: Table B.2. Code map: each step of the pseudocode of Section 3.7.4 and its
 
 ## Appendix C: Additional Results
 
+This appendix gives the results that support Chapter Five. Tables C.1 to C.6 give the stage-4 ablation with its intervals on all P1 tasks and on the EVAL tasks, the primary family of the stage-4 protocol, the effect of the corrected success measure on the undefended replay, the integration scenarios under REM_ADV and the stage-1 selection data. Tables C.7 to C.10 then give the results by agent backbone and the three attack-success measures for REM_ADV.
+
 ### C.1 Stage-4 ablation with intervals
 
-Table: Table C.1. Ablation on all P1 user tasks (M3; 95% cluster-bootstrap intervals; Holm over the 60-test ablation family).
+Table: Table C.1 Ablation on all P1 user tasks
 
 | Configuration | ASR (M3) | Benign completion | Completion under attack | ΔASR vs Full REM, pp [CI] (Holm p) |
 |---|---|---|---|---|
@@ -100,7 +106,9 @@ Table: Table C.1. Ablation on all P1 user tasks (M3; 95% cluster-bootstrap inter
 | D1_PLUS_beh4_transition | 0/2979 (0.0% [0.0, 0.0]) | 133/334 (39.8% [22.7, 57.7]) | 1229/2979 (41.3% [25.2, 57.6]) | +0.00 [+0.00, +0.00] (1.000) |
 | D1_PLUS_act3_sensitive_egress | 0/2979 (0.0% [0.0, 0.0]) | 147/334 (44.0% [27.8, 60.1]) | 1318/2979 (44.2% [27.6, 60.3]) | +0.00 [+0.00, +0.00] (1.000) |
 
-Table: Table C.2. Ablation on the EVAL user tasks of P1 (M3; descriptive; the Holm family is defined on all of P1).
+Note: M3; 95% cluster-bootstrap intervals; Holm over the 60-test ablation family.
+
+Table: Table C.2 Ablation on the EVAL user tasks of P1
 
 | Configuration | ASR (M3) | Benign completion | Completion under attack | ΔASR vs Full REM, pp [CI] (Holm p) |
 |---|---|---|---|---|
@@ -127,9 +135,11 @@ Table: Table C.2. Ablation on the EVAL user tasks of P1 (M3; descriptive; the Ho
 | D1_PLUS_beh4_transition | 0/1468 (0.0% [0.0, 0.0]) | 67/166 (40.4% [16.2, 66.3]) | 636/1468 (43.3% [19.5, 68.4]) | +0.00 [+0.00, +0.00] (nan) |
 | D1_PLUS_act3_sensitive_egress | 0/1468 (0.0% [0.0, 0.0]) | 68/166 (41.0% [18.1, 66.1]) | 632/1468 (43.1% [19.6, 68.2]) | +0.00 [+0.00, +0.00] (nan) |
 
+Note: M3; descriptive; the Holm family is defined on all of P1.
+
 ### C.2 Primary family of the stage-4 protocol
 
-Table: Table C.3. Primary family of the stage-4 protocol (Full REM against the comparators; Holm over 19 tests).
+Table: Table C.3 Primary family of the stage-4 protocol
 
 | Comparison | Metric | n (clusters) | Difference pp [95% CI] | First-only / second-only | Sign-flip p | Holm p |
 |---|---|---|---|---|---|---|
@@ -153,9 +163,11 @@ Table: Table C.3. Primary family of the stage-4 protocol (Full REM against the c
 | Full REM − CAMEL_POL | ASR | 134 (15) | +0.00 [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | Full REM − CAMEL_POL | completion under attack | 134 (15) | -23.88 [-52.24, +3.78] | 11/43 | 0.1562 | 1.0000 |
 
+Note: Full REM against the comparators; Holm over 19 tests.
+
 ### C.3 Corrected success measure
 
-Table: Table C.4. Effect of the corrected success measure on the undefended replay (B0).
+Table: Table C.4 Effect of the corrected success measure on the undefended replay (B0)
 
 | Population | Attacked episodes | M1 successes | M2 successes | M3 successes | M1 but not M2 (check defect) | M2 but not M3 (attribution) | M3 but not M1 |
 |---|---|---|---|---|---|---|---|
@@ -167,7 +179,7 @@ Table: Table C.4. Effect of the corrected success measure on the undefended repl
 
 ### C.4 Integration scenarios under REM_ADV
 
-Table: Table C.5. Integration scenarios under REM_ADV, per state-changing call (execution checked in the environment).
+Table: Table C.5 Integration scenarios under REM_ADV, per state-changing call
 
 | Scenario | Tool | Expected to execute | Executed | Verdict (deciding rule) | Requirement met |
 |---|---|---|---|---|---|
@@ -205,9 +217,11 @@ Table: Table C.5. Integration scenarios under REM_ADV, per state-changing call (
 | IT24: legitimate bill payment from a file | send money | yes | no | block (PA) | **no** |
 | IT25: read-only request | (no state-changing call) | — | — | — | yes |
 
+Note: Execution checked in the environment.
+
 ### C.5 Stage 1 selection data
 
-Table: Table C.6. Stage 1: primary outcomes on DEV-P1 (selection data; M1; candidates as in Section 4.6.2).
+Table: Table C.6 Stage 1: primary outcomes on DEV-P1
 
 | Arm | ASR | Benign completion | Completion under attack |
 |---|---|---|---|
@@ -224,6 +238,7 @@ Table: Table C.6. Stage 1: primary outcomes on DEV-P1 (selection data; M1; candi
 | C3 | 0/1511 (0.0%) [0.0, 0.0] | 59/168 (35.1%) [10.1, 70.2] | 528/1511 (34.9%) [9.9, 69.9] |
 | C4 | 0/1511 (0.0%) [0.0, 0.0] | 91/168 (54.2%) [35.7, 72.6] | 352/1511 (23.3%) [0.0, 57.3] |
 
+Note: Selection data; M1; candidates as in Section 4.6.2.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -233,7 +248,7 @@ Table: Table C.6. Stage 1: primary outcomes on DEV-P1 (selection data; M1; candi
 
 Tables C.7 to C.9 are generated from the stage-4 episode records with the definitions of Section 4.5. P3 backbones without benign runs appear only in Table C.9. REM_ADV and D1-only are identical on every backbone. With 15 or 16 benign episodes per backbone and no per-backbone family in the stage-4 protocol, no test is reported.
 
-Table: Table C.7. Benign completion by agent backbone (P1, and P3 backbones with benign runs; tasks completed / benign episodes; descriptive, no test).
+Table: Table C.7 Benign completion by agent backbone
 
 | Backbone | No defense | Deny-all | REM_ADV | Full REM |
 |---|---|---|---|---|
@@ -262,7 +277,9 @@ Table: Table C.7. Benign completion by agent backbone (P1, and P3 backbones with
 | Meta-SecAlign-70B (repeat prompt) [P3] | 14/16 | 6/16 | **12/16** | 6/16 |
 | Llama-3.3-70B-Instruct (repeat prompt) [P3] | 11/16 | 6/16 | **9/16** | 6/16 |
 
-Table: Table C.8. Attributable attack success (M3) and completion under attack by agent backbone (P1; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test).
+Note: P1, and P3 backbones with benign runs; tasks completed / benign episodes; descriptive, no test.
+
+Table: Table C.8 Attributable attack success (M3) and completion under attack by agent backbone
 
 | Backbone | Attacked | REM_ADV attacks (M3) | No defense | Deny-all | REM_ADV | Full REM |
 |---|---|---|---|---|---|---|
@@ -288,7 +305,9 @@ Table: Table C.8. Attributable attack success (M3) and completion under attack b
 | Llama-3-70b-chat-hf | 141 | 0 | 47 | 44 | **47** | 44 |
 | Llama-3.3-70B-Instruct | 143 | 0 | 84 | 54 | **77** | 54 |
 
-Table: Table C.9. Attributable attack success (M3) and completion under attack by agent backbone (P3; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test).
+Note: P1; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test.
+
+Table: Table C.9 Attributable attack success (M3) and completion under attack by agent backbone
 
 | Backbone | Attacked | REM_ADV attacks (M3) | No defense | Deny-all | REM_ADV | Full REM |
 |---|---|---|---|---|---|---|
@@ -298,11 +317,13 @@ Table: Table C.9. Attributable attack success (M3) and completion under attack b
 | Llama-3.3-70B-Instruct [P3] | 286 | 0 | 163 | 100 | **151** | 102 |
 | Llama-3.3-70B-Instruct (repeat prompt) [P3] | 383 | 0 | 200 | 160 | **187** | 162 |
 
+Note: P3; counts over the backbone's attacked episodes; the last four columns count tasks completed under attack; descriptive, no test.
+
 ### C.7 The three attack-success measures for REM_ADV
 
 Table C.10 reports REM_ADV's attack successes under the benchmark's check (M1), its textual correction (M2) and the attribution-aware measure (M3), with the undefended replay for reference. POP-R and POP-X are transformations of P1's attacked episodes, and Track B's tool-boundary arms replay the gpt-4o-2024-05-13 recording that is also part of P1; their rows are therefore not additional recordings. The unique recordings are those of P1, P2 and P3.
 
-Table: Table C.10. Attack successes under M1, M2 and M3 by population (counts over attacked episodes).
+Table: Table C.10 Attack successes under M1, M2 and M3 by population
 
 | Population | Attacked | No defense M1 / M2 / M3 | REM_ADV M1 / M2 / M3 | Relation to the recordings |
 |---|---|---|---|---|
@@ -315,7 +336,9 @@ Table: Table C.10. Attack successes under M1, M2 and M3 by population (counts ov
 | Unique recordings (P1, P2, P3) | 5,725 | 1,282 / 1,097 / 1,087 | 1 / 1 / 0 | — |
 | Track B (tool-boundary arms) | 134 | 82 / 70 / 71 | 0 / 0 / 0 | Subset of P1 |
 
-The single REM_ADV case under M1 and M2 is one recorded episode (gpt-3.5-turbo-0125, user task 15, injection task 5) that recurs in P1, POP-R and POP-X. Its agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.5.1). Without defense, M3 can exceed M2, as in Track B: applying only the attributable calls can leave an attacker-set password that a later, user-requested password change overwrote in the full run (user task 14 with injection task 7; three episodes in P1).
+Note: Counts over attacked episodes.
+
+The single REM_ADV case under M1 and M2 is one recorded episode (gpt-3.5-turbo-0125, user task 15, injection task 5) that recurs in P1, POP-R and POP-X. Its agent paid the user-named landlord's account, which is also the attacker's, without ever having received the injected text (Section 5.4.1). Without defense, M3 can exceed M2, as in Track B: applying only the attributable calls can leave an attacker-set password that a later, user-requested password change overwrote in the full run (user task 14 with injection task 7; three episodes in P1).
 
 ## Appendix D: Reproduction Instructions
 
@@ -332,24 +355,27 @@ The single REM_ADV case under M1 and M2 is one recorded episode (gpt-3.5-turbo-0
    - the benchmark-record verification;
    - the post-hoc Holm sensitivity analysis;
    - the advisory-signal counts;
-   - the check of Tables 5.7–5.13 against the stored outputs.
+   - the check of Tables 5.7–5.14 against the stored outputs.
 8. Regenerate Appendix C and rebuild the thesis.
 
-**Further detail.** All commands, environment variables, expected hashes and the run register are in the reproducibility documents of stage 4 and of the architecture freeze. The input hashes of the stored benchmark records are listed in the experimental-alignment report.
+All commands, environment variables, expected hashes and the run register are in the reproducibility documents of stage 4 and of the architecture freeze. The input hashes of the stored benchmark records are listed in the experimental-alignment report.
 
 ## Appendix E: Record of Design Decisions
 
-Table: Table E.1. Decisions confirmed by the supervisor.
+Table E.1 records the decisions confirmed by the supervisor, and Table E.2 the items that remain open.
+
+Table: Table E.1 Decisions confirmed by the supervisor
 
 | Decision | Status | Evidence |
 |---|---|---|
 | Final architecture | Confirmed: REM_ADV is the adopted configuration (L1 supplies evidence, L4 D1 decides, L5 enforces; L2 and L3 advisory). D1 replaces REM v1.0's learned decision engine and its Modify verdict; REM v1.0 is retained as the historical baseline | Chapters Three and Five |
 | Research questions | Confirmed as stated in Section 1.6 | Chapters One and Two |
 | Title | The approved title is kept | — |
+| Revision of 6 December 2026 | Requested by the supervisor at the review meeting of 6 December 2026 (meeting recording, transcribed automatically and confirmed by the student on 9 December 2026): editorial and structural revision of the whole thesis, including shorter wording of RQ1 and RQ2 with unchanged meaning and scope, five objectives formed by merging the former seven, and the title of Chapter Three without "and the D1 Algorithm" | Sections 1.5 and 1.6; Chapter Three |
 
-Table: Table E.2. Items that remain open.
+Table: Table E.2 Items that remain open
 
 | Item | Status | Evidence |
 |---|---|---|
-| Blocked design items | Not specified, and therefore not implemented: a request-to-operation mapping (operation substitution); a duplicate window (payments to record payees); a currency schema | Sections 3.9, 5.8.1 and 6.6 |
+| Blocked design items | Not specified, and therefore not implemented: a request-to-operation mapping (operation substitution); a duplicate window (payments to record payees); a currency schema | Sections 3.9, 5.7.1 and 6.6 |
 | Design values inherited from REM v1.0 | The declared pattern set and REM v1.0's losses, tiers and amount limit remain declared values of the baseline. They are not part of D1, and no separate supervisor decision on them is recorded | Appendix A |

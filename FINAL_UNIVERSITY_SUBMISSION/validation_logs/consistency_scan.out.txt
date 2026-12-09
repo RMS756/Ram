@@ -1,10 +1,10 @@
 {
- "overclaim_hits": 21,
+ "overclaim_hits": 20,
  "unlabelled_significance": 4,
  "unresolved_crossrefs": 0,
  "counts": {
-  "section_heads": 118,
-  "tables": 30,
+  "section_heads": 116,
+  "tables": 66,
   "figures": 4,
   "appendices": [
    "A",
@@ -15,8 +15,8 @@
   ]
  },
  "abstract_words": {
-  "abstract_ar.md": 393,
-  "abstract_en.md": 372
+  "abstract_ar.md": 396,
+  "abstract_en.md": 375
  },
  "placeholders": 9
 }

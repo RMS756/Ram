@@ -54,7 +54,7 @@ def section_of(lines, i, default):
 
 
 def auto_class(sec):
-    s = re.sub(r"^CHAPTER \w+: ", "", sec)
+    s = re.sub(r"^(?:CHAPTER|Chapter) \w+: ", "", sec)
     for pats, c in ((HIST, 1), (EXPER, 2), (FINAL, 3)):
         if any(re.match(p, s) for p in pats):
             return c

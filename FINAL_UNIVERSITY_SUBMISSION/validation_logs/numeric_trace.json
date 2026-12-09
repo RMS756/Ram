@@ -295,7 +295,7 @@
      ]
     ]
    ],
-   "thesis_wording": "post-hoc Holm over 16 tests",
+   "thesis_wording": "post-hoc Holm adjustment over 16 tests",
    "found_in": {
     "ch5.md": true
    },

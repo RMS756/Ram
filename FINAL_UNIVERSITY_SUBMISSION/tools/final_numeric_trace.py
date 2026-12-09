@@ -86,7 +86,7 @@ check("Benign difference 12.87 pp (P1 ALL, 16 clusters)", "benchmark_verificatio
 sig = sorted((x["second"], round(x["holm_p_posthoc"], 4)) for x in HOLM if x["holm_p_posthoc"] < 0.05)
 check("Post-hoc family: 16 tests; significant ASR differences", "holm_sensitivity_rem_adv.json",
       (len(HOLM), sig), (16, [("AD_REPEAT", 0.0034), ("AD_SPOTLIGHT", 0.0018), ("NEXUS", 0.001)]),
-      "post-hoc Holm over 16 tests", ["ch5.md"], "post-hoc sensitivity analysis")
+      "post-hoc Holm adjustment over 16 tests", ["ch5.md"], "post-hoc sensitivity analysis")
 # --- runtime and memory (offline measurements)
 FIRST = RUNTIME_MD.split("Per-layer values")[0]
 rt = {m.group(1): m.group(2) for m in re.finditer(r"\| (REM_FULL|REM_ADV|D1_ONLY) \| ([0-9.]+) \|", FIRST)}

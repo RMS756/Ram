@@ -7,7 +7,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
-PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_FINAL_v2") + ".pdf")
+PDF = D / "thesis" / (os.environ.get("REM_THESIS_NAME", "REM_Thesis_Submission_2026_FINAL_v3") + ".pdf")
 pm = json.loads((D / "validation_logs" / "page_map.json").read_text())
 pages, stats = pm["pages"], pm["stats"]
 n, off = stats["pdf_pages"], stats["chapter1_pdf_index"] - 1
@@ -22,9 +22,9 @@ def idx(label):
 
 CAPS = {}
 for f in sorted((D / "thesis" / "src").glob("*.md")):
-    for m in re.finditer(r"^Table: Table ([A-Z0-9]+\.\d+)\. (.+)$", f.read_text(encoding="utf-8"), re.M):
+    for m in re.finditer(r"^Table: Table ([A-Z0-9]+\.\d+)\.? (.+)$", f.read_text(encoding="utf-8"), re.M):
         CAPS[("Table", m.group(1))] = m.group(2)
-    for m in re.finditer(r"^!\[Figure ([0-9]+\.\d+)\. ([^\]]+)\]", f.read_text(encoding="utf-8"), re.M):
+    for m in re.finditer(r"^!\[Figure ([0-9]+\.\d+)\.? ([^\]]+)\]", f.read_text(encoding="utf-8"), re.M):
         CAPS[("Figure", m.group(1))] = m.group(2)
 res, bad = [], []
 for k, v in pages.items():
@@ -34,11 +34,11 @@ for k, v in pages.items():
         if name == "Abstract (in Arabic)":
             ok = i == n - 1 or i == n  # Arabic text extraction is unreliable; the Arabic abstract is the last section
         else:
-            ok = name[:40].lower() in txt[i].lower()
+            ok = name.replace(":", "")[:40].lower() in txt[i].replace(":", "").lower()   # two-line chapter headings
     elif kind in ("T", "F"):
         word = "Table" if kind == "T" else "Figure"
         cap = " ".join(re.sub(r"[*`_]", "", CAPS.get((word, name), "")).split()[:3])
-        pat = f"{word} {name}. {cap}"
+        pat = f"{word} {name} {cap}"   # FINAL_v3 caption format (no period after the number)
         ok = pat in txt[i].replace("_", "")
         first = next((p for p in range(stats["chapter1_pdf_index"], n + 1) if pat in txt[p].replace("_", "")), None)
         ok = ok and first == i

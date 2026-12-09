@@ -27,7 +27,7 @@ CUR = {"t": None}
 def block(table):
     """Lines of the Markdown table whose caption starts with 'Table: Table <table>.'"""
     L = CH5.split("\n")
-    i = next(k for k, l in enumerate(L) if l.startswith(f"Table: Table {table}."))
+    i = next(k for k, l in enumerate(L) if l.startswith((f"Table: Table {table}.", f"Table: Table {table} ")))
     j = i + 2
     while j < len(L) and L[j].startswith("|"):
         j += 1
@@ -96,16 +96,16 @@ for label, k in (("Any signal from L2 or L3", "any"), ("L2 injection detected", 
                  ("L3 transition deviation", "beh4_transition"), ("L3 repeat", "beh2_repeat"), ("L3 sensitive egress", "act3_sensitive_egress")):
     need("5.12", label, f"{c['attack_' + k]:,}" if c['attack_' + k] >= 1000 else str(c["attack_" + k]),
          f"{c['legit_' + k]:,}" if c['legit_' + k] >= 1000 else str(c["legit_" + k]))
-# Table 5.13 (other populations: ASR / UA)
+# Table 5.14 in FINAL_v3, 5.13 before (other populations: ASR / UA)
 for arm, label in (("B0", "No defense"), ("DENY", "Deny-all"), ("REM_ADV", "REM_ADV"), ("REM_FULL", "Full REM"),
                    ("CAMEL_POL", "CaMeL policy layer"), ("NEXUS", "NEXUS"), ("PG_ORACLE", "Progent (oracle)")):
     cells = [f"{A['track_a'][p]['ALL']['rates']['m3'][arm]['asr']['num']} / {A['track_a'][p]['ALL']['rates']['m3'][arm]['utility_under_attack']['num']}"
              for p in ("P2", "P3", "POP-R", "POP-X")]
-    lines = [l for l in block("5.13") if l.startswith(("| " + label + " |", "| **" + label + "** |", "| *" + label + "* |"))]
+    lines = [l for l in block("5.14") if l.startswith(("| " + label + " |", "| **" + label + "** |", "| *" + label + "* |"))]
     ok = any(all(x in l.replace("*", "") for x in cells) for l in lines)
-    checks.append(("5.13", label, " | ".join(cells), ok))
+    checks.append(("5.14", label, " | ".join(cells), ok))
     if not ok:
-        fails.append(("5.13", label, cells, lines))
+        fails.append(("5.14", label, cells, lines))
 # Table 5.10 against the generated ablation table (P1 ALL)
 gen = (ROOT / "REM_V2_FULL_FRAMEWORK/results/tables/ablation_P1_ALL.md").read_text().split("\n")
 mapping = {"REM_FULL": "Full REM", "REM_ADV": "REM_ADV", "D1_ONLY": "D1-only", "REM_NO_L2": "Without L2", "REM_NO_L3": "Without L3",
